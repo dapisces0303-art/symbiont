@@ -1,0 +1,24 @@
+{
+  "model": "opus",
+  "language": "简体中文",
+  "permissions": {
+      "allow": [
+        "Bash(grep:*)",
+        "Bash(find:*)",
+        "Bash(jq:*)",
+        "Bash(python3:*)",
+        "Bash(pip3 install:*)",
+        "Bash(brew install:*)",
+        "Bash(javap:*)",
+        "Bash(which:*)",
+        "Bash(ls:*)",
+        "Bash(mkdir:*)",
+        "Bash(git:*)",
+        "Bash(claude:*)",
+        "Bash(/usr/libexec/java_home:*)",
+        "Read(/Library/Java/JavaVirtualMachines/**)",
+        "WebFetch(domain:code.claude.com)",
+        "WebSearch"
+      ]
+  }
+}

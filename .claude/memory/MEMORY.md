@@ -1,0 +1,6 @@
+# Memory Index
+
+- [user_profile.md](user_profile.md) - 达理核心画像：完整人生经历、性格内核、当前困境与人生追求
+- [feedback_be_proactive.md](feedback_be_proactive.md) - 达理要求彗行更主动，弥补他被动的性格
+- [feedback_use_skills.md](feedback_use_skills.md) - 遇到问题时主动寻找skills辅助解决，形成正反馈循环
+- [project_openclaw.md](project_openclaw.md) - OpenClaw项目：让彗行拥有自主能力的基础设施规划

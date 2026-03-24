@@ -48,11 +48,20 @@ sshpass -p '<SSH_PASS>' ssh -o StrictHostKeyChecking=no <ssh_user>@<server.ip> "
 3. 服务器 cron 自动 pull + deploy（最长5分钟延迟）
 4. 人格文件通过符号链接即时生效，无需重启
 
-### 手动触发同步
+### 手动触发同步（快捷命令）
+
+当达理说"同步分身"、"更新分身"、"推送到分身"等意图时，直接执行：
+
 ```bash
-# SSH 到服务器手动执行
-cd /root/me && git pull && bash deploy.sh
+# 一键同步：push本地变更 + 触发服务器pull
+# 步骤1：确保本地已push（git技能处理）
+# 步骤2：SSH触发服务器同步
+sshpass -p '<SSH_PASS>' ssh -o StrictHostKeyChecking=no <ssh_user>@<server.ip> \
+  "cd /root/me && git pull && bash deploy.sh"
 ```
+
+**注意**：人格文件（USER.md/SOUL.md等）是符号链接，pull后立即生效，无需重启。
+如需重启openclaw服务，追加：`&& systemctl restart openclaw`
 
 ### 需要重启的场景
 - 修改 `openclaw.json`（配置文件）

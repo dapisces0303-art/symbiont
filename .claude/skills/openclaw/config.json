@@ -1,0 +1,44 @@
+{
+  "_description": "OpenClaw 技能参数化配置 — 服务器、渠道、模型等可变参数",
+
+  "server": {
+    "ip": "39.98.60.193",
+    "ssh_user": "root",
+    "ssh_auth": "password",
+    "gateway_port": 18789,
+    "repo_path": "/root/me",
+    "openclaw_home": "/root/.openclaw"
+  },
+
+  "sync": {
+    "method": "git",
+    "remote": "https://gitee.com/dapisces/me.git",
+    "cron_interval": "*/5 * * * *",
+    "deploy_script": "deploy.sh"
+  },
+
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "user_id": "user:ou_a1bef0173e59b1783d25c3df4bc82452"
+    },
+    "dingtalk": {
+      "enabled": true,
+      "bridge_path": "/root/dingtalk-bridge"
+    }
+  },
+
+  "models": {
+    "primary": "volcengine-plan/ark-code-latest",
+    "claude_sonnet": "lanyi/claude-sonnet-4-6",
+    "claude_opus": "lanyi/claude-opus-4-6",
+    "spawn_claude_only_when_requested": true
+  },
+
+  "heartbeat": {
+    "interval": "30m",
+    "active_hours": { "start": "08:00", "end": "22:00" }
+  },
+
+  "secrets_note": "敏感信息不在此文件中。服务器密码见 server-proxy/instances/openclaw-server.env（已gitignore），API密钥见服务器上的 ~/.openclaw/openclaw.json"
+}

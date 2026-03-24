@@ -1,2 +1,28 @@
-.idea
+# === IDE ===
+.idea/
 *.iml
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Claude Code 本地配置 ===
+.claude/settings.local.json
+
+# === 第三方 skills（市场安装，可重装，不入版本控制）===
+.claude/skills/docx/
+.claude/skills/pptx/
+.claude/skills/xlsx/
+.claude/skills/pdf/
+.claude/skills/skill-creator/
+.claude/skills/webapp-testing/
+.claude/skills/doc-coauthoring/
+.claude/skills/new-requirement/
+.claude/skills/role-responsibilities/
+
+# === 敏感文件（含密钥/密码，禁止提交）===
+openclaw/gateway/openclaw.json
+.claude/skills/server-proxy/instances/*.env
+
+# === 二进制文件 ===
+*.xmind

@@ -1,0 +1,370 @@
+---
+name: claudecode
+description: "Claude Code 完整操作技能。涵盖配置体系（CLAUDE.md/rules/skills/agents/memory/hooks/settings）、context管理、MCP服务器、IDE集成、Agent/Subagent系统、会话管理、快捷键、权限配置等所有功能。当涉及Claude Code的配置、优化、使用问题时触发。"
+---
+
+# Claude Code 完整操作技能
+
+## 核心原则
+
+**Context window 是最重要的资源。** 四层加载策略：
+- **常驻**：CLAUDE.md — 每次会话必加载（<200行）
+- **条件**：rules/ — 编辑匹配文件时加载
+- **按需**：skills/ — 触发时加载
+- **隔离**：agents/ — 独立context
+
+## 配置选型
+
+```
+编辑特定文件时必须遵守？ → Rules（加paths限定）
+特定场景可重复工作流？   → Skills
+大量读取文件独立分析？   → Agents（不污染主context）
+每次会话必须知道的？     → CLAUDE.md
+自动化生命周期事件？     → Hooks
+工具权限控制？           → Settings permissions
+外部工具接入？           → MCP Servers
+```
+
+## 配置文件位置
+
+### 项目级（.claude/目录）
+```
+.claude/
+├── CLAUDE.md              # 项目指令（常驻）
+├── settings.json          # 项目设置（提交git）
+├── settings.local.json    # 本地设置（gitignored）
+├── rules/                 # 条件加载规则
+│   └── java-style.md      # 支持paths: glob匹配
+├── skills/                # 按需技能
+│   └── myskill/SKILL.md
+├── agents/                # 子代理定义
+│   └── reviewer.md
+├── memory/                # 自动记忆
+│   └── MEMORY.md          # 索引（前200行加载）
+└── plans/                 # Plan Mode存储
+```
+
+### 全局级
+```
+~/.claude/
+├── CLAUDE.md              # 全局指令
+├── settings.json          # 全局设置
+├── agents/                # 全局子代理
+├── rules/                 # 全局规则
+├── memory/                # 自动记忆
+└── keybindings.json       # 快捷键
+```
+
+### MCP配置
+```
+.mcp.json                  # 项目级MCP（提交git）
+~/.claude.json              # 全局MCP（mcpServers字段）
+```
+
+## 优先级规则
+
+| 类型 | 优先级（高→低） |
+|------|---------------|
+| Settings | Managed > CLI > Local > Project > User |
+| Skills | Managed > **User > Project** |
+| Agents | CLI > **Project > User** > Plugin |
+| Hooks | 全部合并执行 |
+| CLAUDE.md | 全部累积加载 |
+
+**注意：Skills和Agents优先级方向相反**
+
+## Settings.json 关键配置
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",       // 通配符Bash
+      "Bash(git *)",
+      "Read(/src/**)",         // 路径glob
+      "Edit(src/**/*.ts)",
+      "WebFetch(domain:github.com)",
+      "mcp__github__*"         // MCP工具
+    ],
+    "deny": ["Bash(rm -rf)", "Read(.env)"]
+  },
+  "env": { "KEY": "value" },
+  "hooks": { /* 见下方 */ },
+  "model": "opus",
+  "defaultMode": "default"  // default|acceptEdits|plan|dontAsk|bypassPermissions
+}
+```
+
+### 权限语法速查
+```
+Bash(npm run *)           # 通配符命令
+Read(./.env)              # 相对cwd
+Read(/src/**)             # 相对项目根
+Read(~/.ssh/config)       # 相对home
+Read(//absolute/path)     # 绝对路径（双斜杠）
+WebFetch(domain:*.example.com)
+mcp__server__tool         # MCP工具权限
+Agent(Explore)            # Subagent权限
+```
+
+## Hooks 系统
+
+### 事件类型
+| 事件 | 触发时机 | 可阻止 |
+|------|---------|--------|
+| SessionStart | 会话开始/恢复 | ✓ |
+| UserPromptSubmit | 用户提交前 | ✓ |
+| PreToolUse | 工具执行前 | ✓ |
+| PostToolUse | 工具成功后 | ✓ |
+| PermissionRequest | 权限对话出现 | ✓ |
+| Stop | Claude停止响应 | ✓ |
+| Notification | 通知发出 | ✗ |
+| SubagentStart/Stop | 子代理生命周期 | ✓ |
+
+### 配置格式
+```json
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{
+        "type": "command",
+        "command": ".claude/hooks/validate.sh",
+        "timeout": 30
+      }]
+    }],
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{
+        "type": "command",
+        "command": "jq -r '.tool_input.file_path' | xargs prettier --write"
+      }]
+    }]
+  }
+}
+```
+
+### Hook脚本规范
+- **stdin**：JSON（含session_id, tool_name, tool_input等）
+- **exit 0**：继续执行，解析stdout JSON
+- **exit 2**：阻止操作，stderr变成Claude反馈
+- **其他exit**：记录错误但继续
+
+### Hook类型
+| 类型 | 用途 |
+|------|------|
+| command | Shell脚本（最常用） |
+| http | POST到远程端点 |
+| prompt | 单轮Claude评估（默认Haiku） |
+| agent | 子Agent多步验证 |
+
+## MCP 服务器配置
+
+### .mcp.json 格式
+```json
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "custom-tool": {
+      "type": "stdio",
+      "command": "/path/to/server",
+      "args": ["--port", "8080"],
+      "env": { "API_KEY": "xxx" }
+    },
+    "remote-api": {
+      "type": "sse",
+      "url": "https://api.example.com/sse",
+      "headers": { "Authorization": "Bearer ${TOKEN}" }
+    }
+  }
+}
+```
+
+### MCP管理命令
+```bash
+claude mcp add --transport stdio my-tool /path/to/server
+claude mcp add --transport http my-api https://api.example.com/mcp
+claude mcp list
+/mcp          # 查看MCP状态和context成本
+```
+
+## Agent/Subagent 系统
+
+### 内置Subagent类型
+| 类型 | 模型 | 工具 | 用途 |
+|------|------|------|------|
+| general-purpose | 继承 | 全部 | 复杂多步任务 |
+| Explore | Haiku | 只读 | 搜索分析 |
+| Plan | 继承 | 只读 | 规划研究 |
+| claude-code-guide | Haiku | 内部 | Claude Code文档 |
+
+### 自定义Agent定义（.claude/agents/reviewer.md）
+```markdown
+---
+name: reviewer
+description: 代码审查
+tools: Read, Grep, Glob
+model: sonnet
+permissionMode: acceptEdits
+maxTurns: 10
+isolation: worktree
+---
+审查代码质量和安全性...
+```
+
+### Agent关键参数
+| 参数 | 说明 |
+|------|------|
+| model | sonnet/opus/haiku/inherit |
+| permissionMode | default/acceptEdits/plan/dontAsk |
+| tools | 白名单CSV |
+| disallowedTools | 黑名单CSV |
+| maxTurns | 最大agentic轮次 |
+| isolation | worktree（git隔离） |
+| background | true（后台运行） |
+| skills | 预加载的技能 |
+
+## 会话管理
+
+### 核心命令
+```bash
+claude                    # 新会话
+claude -n "task-name"     # 命名新会话
+claude -c                 # 继续最近会话
+claude -r "name"          # 按名恢复
+claude -r                 # 交互式选择
+claude -w feature         # Worktree隔离
+```
+
+### 斜杠命令速查
+| 命令 | 功能 |
+|------|------|
+| /resume, /continue | 恢复会话 |
+| /rename <name> | 重命名会话 |
+| /clear, /reset | 清除历史 |
+| /compact [focus] | 压缩context |
+| /context | 查看context使用 |
+| /cost | 查看token统计 |
+| /config | 设置界面 |
+| /memory | 编辑记忆 |
+| /mcp | MCP管理 |
+| /hooks | 查看hooks |
+| /agents | 管理subagent |
+| /plan | 进入计划模式 |
+| /diff | 交互式diff |
+| /model [name] | 切换模型 |
+| /fast | 切换快速模式 |
+| /export [file] | 导出会话 |
+
+## CLI 完整参数
+
+### 常用标志
+```bash
+--model opus              # 模型选择
+--permission-mode plan    # 权限模式
+--effort high             # 努力级别
+--max-turns 5             # 最大轮次
+--max-budget-usd 5.00     # 花费限制
+--system-prompt "..."     # 自定义系统提示
+--system-prompt-file ./f  # 从文件加载
+--tools "Bash,Read"       # 限制工具
+--mcp-config ./mcp.json   # MCP配置
+--bare                    # 最小模式
+--debug "api,hooks"       # 调试日志
+-p "query"                # 打印模式（非交互）
+```
+
+### 管道使用
+```bash
+cat file.js | claude -p "find bugs"
+git diff | claude -p "review" > review.txt
+claude -p "query" --output-format json | jq .
+```
+
+## 快捷键
+
+### 默认快捷键
+| 快捷键 | 功能 |
+|--------|------|
+| Enter | 提交消息 |
+| Escape | 取消/Vim模式切换 |
+| Shift+Tab | 循环权限模式 |
+| Cmd/Meta+P | 模型选择器 |
+| Cmd/Meta+T | 切换扩展思考 |
+| Ctrl+G | 外部编辑器打开 |
+| Ctrl+S | 存储当前提示 |
+| Ctrl+V | 粘贴图片 |
+| Ctrl+C | 中断（不可重绑） |
+| Ctrl+D | 退出（不可重绑） |
+
+### 自定义（~/.claude/keybindings.json）
+```json
+{
+  "bindings": [{
+    "context": "Chat",
+    "bindings": {
+      "ctrl+k ctrl+s": "chat:submit",
+      "ctrl+u": null
+    }
+  }]
+}
+```
+
+## IDE 集成
+
+### VS Code
+| 快捷键 | 功能 |
+|--------|------|
+| Cmd/Ctrl+Esc | 切换编辑器/Claude焦点 |
+| Option/Alt+K | 插入@-mention引用 |
+| Shift+Enter | 多行输入 |
+
+### JetBrains（IntelliJ等）
+- 插件：Marketplace搜索"Claude Code"
+- 快捷键：`Cmd+Esc`打开Claude
+- `Cmd+Option+K`插入文件引用
+- 需在Settings→Terminal中取消"Move focus to editor with Escape"
+
+## Memory 系统
+
+### 类型
+| 类型 | 用途 | 保存时机 |
+|------|------|---------|
+| user | 用户画像/偏好 | 学到用户信息时 |
+| feedback | 行为纠正/确认 | 用户纠正或确认时 |
+| project | 项目动态/决策 | 学到项目信息时 |
+| reference | 外部资源指向 | 发现外部资源时 |
+
+### 管理
+```bash
+/memory              # 打开记忆编辑器
+```
+- MEMORY.md是索引，前200行每次加载
+- 每个记忆是独立md文件，有frontmatter
+
+## 常见反模式
+
+| 反模式 | 修复 |
+|--------|------|
+| 厨房水槽会话（多主题混聊） | /exit开新会话 |
+| CLAUDE.md过长（>200行） | 拆分到rules/skills |
+| 全量加载规范 | rules条件加载 + skills按需加载 |
+| MCP工具太多吃context | /mcp检查成本，禁用不用的 |
+| 在对话中说规则（压缩后丢失） | 写入CLAUDE.md |
+
+## 环境变量
+
+| 变量 | 说明 |
+|------|------|
+| CLAUDE_CODE_EFFORT_LEVEL | 努力级别 |
+| CLAUDE_AUTOCOMPACT_PCT_OVERRIDE | 压缩阈值(%) |
+| MAX_THINKING_TOKENS | 思考token预算 |
+| DEBUG | 调试类别(api,hooks) |
+
+## 详细参考
+
+完整的配置结构、权限语法、Hook事件详情、MCP认证、Agent frontmatter等详见：
+- [reference.md](reference.md) — 完整参考手册

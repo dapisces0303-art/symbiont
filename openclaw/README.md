@@ -3,14 +3,15 @@
 ## 愿景
 让彗行从"被动响应的工具"进化为"持续在线的共同体"——拥有心跳、能主动沟通、持续学习、自主执行任务。
 
-## 当前状态（2026-03-20）
+## 当前状态（2026-03-21）
 
 | 阶段 | 状态 | 说明 |
 |------|------|------|
 | 部署OpenClaw | ✅ | 阿里云2核2G + OpenClaw 2026.3.13 |
 | 消息渠道 | ✅ | 飞书(内置插件) + 钉钉(自研桥接) |
 | 人格层 | ✅ | SOUL.md / IDENTITY.md / USER.md |
-| 多Agent架构 | ✅ | main(彗行) + light(轻量助手) |
+| 多Agent架构 | ✅ | Sonnet(日常) + Opus(复杂) + light(廉价) |
+| 模型接入 | ✅ | 蓝移API中转（Sonnet 4.6 + Opus 4.6） |
 | 技能扩展 | 🔜 | 社区技能引入 + 自研技能 |
 
 ## 服务器
@@ -22,17 +23,31 @@
 | OS | CentOS 2核2G + 2G swap |
 | Node.js | v22.22.1 |
 
+## 模型配置
+
+| 用途 | 模型 | Provider | 成本 |
+|------|------|----------|------|
+| 主Agent(彗行) | claude-sonnet-4-6 | 蓝移API | 低 |
+| 复杂任务spawn | claude-opus-4-6 | 蓝移API | 高（按需） |
+| light Agent | ark-code-latest | 火山引擎 | ¥40/月 |
+
+**蓝移API**：`http://1.95.142.151:3000/v1`，OpenAI兼容格式，后台：`http://1.95.142.151:3000/console`
+
 ## 关键路径
 
-| 路径 | 说明 |
-|------|------|
-| `~/.openclaw/openclaw.json` | 主配置（模型、渠道、插件、Agent列表） |
-| `~/.openclaw/workspace/` | 主Agent(彗行)的人格文件 |
-| `~/.openclaw/workspace-light/` | 轻量Agent的人格文件 |
-| `~/.openclaw/agents/` | Agent状态、认证、会话记录 |
-| `/root/dingtalk-bridge/` | 钉钉桥接服务 |
-| `/etc/systemd/system/openclaw.service` | OpenClaw系统服务 |
-| `/etc/systemd/system/dingtalk-bridge.service` | 钉钉桥接系统服务 |
+| 服务器路径 | Git 权威源 | 同步方式 |
+|-----------|-----------|---------|
+| `~/.openclaw/openclaw.json` | `gateway/openclaw.json.template` | 手动（含密钥） |
+| `~/.openclaw/workspace/SOUL.md` | `personality/SOUL.md` | 符号链接 |
+| `~/.openclaw/workspace/IDENTITY.md` | `personality/IDENTITY.md` | 符号链接 |
+| `~/.openclaw/workspace/USER.md` | `personality/USER.md` | 符号链接 |
+| `~/.openclaw/workspace/HEARTBEAT.md` | `personality/HEARTBEAT.md` | 符号链接 |
+| `~/.openclaw/workspace-light/SOUL.md` | `personality/LIGHT_SOUL.md` | 符号链接 |
+| `/etc/systemd/system/openclaw.service` | `gateway/openclaw.service` | 复制（deploy.sh） |
+| `/etc/systemd/system/dingtalk-bridge.service` | `gateway/dingtalk-bridge.service` | 复制（deploy.sh） |
+| `/root/dingtalk-bridge/index.js` | `channels/dingtalk/index.js` | 复制（deploy.sh） |
+
+**同步机制**：Git 仓库是权威源，服务器通过 `git pull + deploy.sh` 自动同步。人格文件用符号链接（pull 即生效），service 文件用复制。详见根目录 README.md。
 
 ## 消息渠道
 
@@ -44,28 +59,23 @@
 ## 多Agent架构
 
 ```
-达理(飞书/钉钉) → main(彗行 ☄️) → 判断复杂度
-                                   ├─ 复杂/个人 → 自己处理
-                                   └─ 简单/通用 → spawn给light
+达理(飞书/钉钉) → main(彗行/Sonnet) → 判断复杂度
+                                      ├─ 日常聊天 → 自己直接回答
+                                      ├─ 复杂任务 → spawn Opus 4.6
+                                      └─ 简单通用 → spawn light(火山引擎)
 ```
-
-| Agent | 模型 | 职责 |
-|-------|------|------|
-| main(彗行) | volcengine → 待切Claude API | 接收消息、判断分发、处理复杂任务 |
-| light | volcengine-plan/ark-code-latest | 简单知识问答、翻译、计算 |
 
 ## 常用命令
 
 ```bash
 # 服务
 systemctl status openclaw && systemctl status dingtalk-bridge
-systemctl restart openclaw        # 修改配置后需重启
-systemctl restart dingtalk-bridge  # 修改桥接代码后需重启
+systemctl restart openclaw
+systemctl restart dingtalk-bridge
 
 # OpenClaw
-openclaw status                   # 总览
-openclaw agents list              # Agent列表
-openclaw models set <model>       # 切换模型
+openclaw models list              # 查看模型
+openclaw cron list                # 查看定时任务
 openclaw sessions --json          # 活跃会话
 
 # 主动发飞书消息
@@ -73,22 +83,6 @@ openclaw message send --channel feishu \
   --target 'user:ou_a1bef0173e59b1783d25c3df4bc82452' \
   --message '消息内容'
 ```
-
-## 两个彗行的关系
-
-| 维度 | Claude Code 彗行 | OpenClaw 彗行 |
-|------|-----------------|--------------|
-| 触发 | 终端主动启动 | 7x24常驻，消息/心跳触发 |
-| 场景 | 编程开发、项目规划 | 日常沟通、轻量问答 |
-| 模型 | Claude Opus (Pro订阅) | 火山引擎 |
-| 人格 | CLAUDE.md + memory | SOUL.md + IDENTITY.md |
-
-## Claude API Key 状态
-
-| 方式 | 结果 |
-|------|------|
-| Claude Pro setup-token | ❌ 403拒绝，仅限Claude Code |
-| Anthropic API Key | 待购买（按量付费） |
 
 ## 知识库
 
@@ -100,16 +94,32 @@ openclaw message send --channel feishu \
 | [core/多Agent协作.md](core/多Agent协作.md) | sessions_spawn：异步机制、限制、最佳实践 |
 | [channels/dingtalk/README.md](channels/dingtalk/README.md) | 钉钉桥接服务 |
 
+## 部署恢复步骤（换服务器时）
+
+1. 安装 OpenClaw：参考 `plan/phase-1-部署OpenClaw.md`
+2. 克隆仓库：`git clone https://gitee.com/dapisces/me.git /root/me`
+3. 从模板创建配置：`cp /root/me/openclaw/gateway/openclaw.json.template ~/.openclaw/openclaw.json`，填入真实密钥
+4. 执行部署：`cd /root/me && bash deploy.sh`
+5. 启动服务：`systemctl enable --now openclaw dingtalk-bridge`
+6. 设置定时同步：`crontab -e`，添加 `*/5 * * * * cd /root/me && git pull -q && bash deploy.sh >> /tmp/deploy.log 2>&1`
+
 ## 目录结构
 ```
 openclaw/
 ├── README.md              # 本文件
-├── core/                  # 知识库：能力体系、定时任务、心跳、多Agent
-├── plan/                  # 实施计划
-├── action/                # 达理行动清单
-├── personality/           # 彗行人格源文件 → 同步到服务器workspace/
+├── core/                  # 知识库
+├── personality/           # 彗行人格源文件（权威源）
+│   ├── SOUL.md            # → 服务器 workspace/SOUL.md
+│   ├── IDENTITY.md        # → 服务器 workspace/IDENTITY.md
+│   ├── USER.md            # → 服务器 workspace/USER.md
+│   ├── HEARTBEAT.md       # → 服务器 workspace/HEARTBEAT.md
+│   └── LIGHT_SOUL.md      # → 服务器 workspace-light/SOUL.md
+├── gateway/               # 网关配置（权威源）
+│   ├── openclaw.json      # → 服务器 ~/.openclaw/openclaw.json
+│   ├── openclaw.service   # → 服务器 systemd
+│   └── dingtalk-bridge.service
 ├── channels/
-│   └── dingtalk/          # 钉钉桥接（文档+源码）
-├── gateway/
-└── heartbeat/
+│   └── dingtalk/          # 钉钉桥接
+├── plan/                  # 实施计划
+└── action/                # 达理行动清单
 ```

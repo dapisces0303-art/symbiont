@@ -1,0 +1,15 @@
+[Unit]
+Description=DingTalk Bridge for OpenClaw
+After=network.target openclaw.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/dingtalk-bridge
+Environment=NODE_OPTIONS=--max-old-space-size=256
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

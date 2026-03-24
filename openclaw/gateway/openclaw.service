@@ -1,0 +1,20 @@
+[Unit]
+Description=OpenClaw Gateway - HuiXing AI Agent
+After=network.target docker.service mihomo.service
+
+[Service]
+Type=simple
+User=root
+Environment=NODE_OPTIONS=--max-old-space-size=1024
+Environment=NODE_COMPILE_CACHE=/var/tmp/openclaw-compile-cache
+Environment=OPENCLAW_NO_RESPAWN=1
+Environment=VOLCANO_ENGINE_API_KEY=f05f117b-8627-4ff3-8f1f-3baf27b0deb8
+Environment=GEMINI_API_KEY=AIzaSyDLbKYI7s7QTUAfDFUOIrheSBjSTYvFFRs
+Environment=HTTPS_PROXY=http://127.0.0.1:7890
+Environment=NO_PROXY=localhost,127.0.0.1
+ExecStart=/usr/bin/openclaw gateway --port 18789
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

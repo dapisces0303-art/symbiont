@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.13",
+    "lastTouchedAt": "2026-03-20T02:16:28.508Z"
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "volcengine-plan/ark-code-latest"
+      },
+      "models": {
+        "volcengine-plan/ark-code-latest": {},
+        "lanyi/claude-sonnet-4-6": {},
+        "lanyi/claude-opus-4-6": {}
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "model": "volcengine-plan/ark-code-latest"
+      },
+      "subagents": {
+        "model": "volcengine-plan/ark-code-latest",
+        "maxConcurrent": 3
+      },
+      "bootstrapMaxChars": 15000,
+      "bootstrapTotalMaxChars": 50000,
+      "heartbeat": {
+        "every": "30m",
+        "activeHours": {
+          "start": "08:00",
+          "end": "22:00"
+        }
+      }
+    },
+    "list": [
+      {
+        "id": "main"
+      },
+      {
+        "id": "light",
+        "name": "light",
+        "workspace": "/root/.openclaw/workspace-light",
+        "agentDir": "/root/.openclaw/agents/light/agent",
+        "model": "volcengine-plan/ark-code-latest"
+      }
+    ]
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "channels": {
+    "feishu": {
+      "accounts": {
+        "default": {
+          "appId": "${FEISHU_APP_ID}",
+          "appSecret": "${FEISHU_APP_SECRET}",
+          "domain": "feishu",
+          "connection": "websocket",
+          "name": "彗行"
+        }
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_TOKEN}"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "feishu": {
+        "enabled": true
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "lanyi": {
+        "baseUrl": "${LANYI_BASE_URL}",
+        "apiKey": "${LANYI_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "claude-sonnet-4-6",
+            "name": "Claude Sonnet 4.6 (蓝移)",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          },
+          {
+            "id": "claude-opus-4-6",
+            "name": "Claude Opus 4.6 (蓝移)",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "deny": [
+      "browser",
+      "image_generate",
+      "pdf",
+      "tts",
+      "nodes"
+    ]
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  }
+}

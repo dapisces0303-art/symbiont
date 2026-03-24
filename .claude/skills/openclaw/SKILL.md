@@ -209,6 +209,8 @@ for i in 1 2 3; do sleep 2 && openclaw cron list --token $OPENCLAW_GATEWAY_TOKEN
 | SOUL.md被截断 | 超过bootstrapMaxChars | 增大限额或精简 |
 | web_search不可用 | 搜索引擎被墙 | 使用 server-proxy 技能配置代理 |
 | 配置被gateway自动覆盖 | gateway检测变更自动添加字段 | 修改后检查实际配置 |
+| 人格文件更新后分身无感知 | symlink指向workspace外部被静默忽略 | deploy.sh必须用cp复制，不能用ln符号链接 |
+| bootstrap文件未注入 | OpenClaw只认workspace内的真实文件 | 确保文件是cp复制而非symlink |
 
 ```bash
 # 日志关键词速查
@@ -219,9 +221,9 @@ journalctl -u openclaw --no-pager | grep -i "error\|cron\|truncat\|dispatch\|del
 
 ### 修改人格文件
 1. 本地 `openclaw/personality/` 修改 → commit + push
-2. 等待服务器 cron 同步（或手动 `cd /root/me && git pull`）
-3. 符号链接直读，**无需重启**
-4. 验证日志无截断警告
+2. 等待服务器 cron 同步（或手动 `cd /root/me && git pull && bash deploy.sh`）
+3. deploy.sh 会复制文件到 workspace（**不能用 symlink，OpenClaw 会静默忽略**）
+4. bootstrap 每轮注入，无需重启服务或重置 session
 
 ### 修改配置
 1. 本地修改 `openclaw/gateway/openclaw.json.template`（模板）

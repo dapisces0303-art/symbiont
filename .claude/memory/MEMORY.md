@@ -5,3 +5,4 @@
 - [feedback_use_skills.md](feedback_use_skills.md) - 遇到问题时主动寻找skills辅助解决，形成正反馈循环
 - [feedback_architecture_thinking.md](feedback_architecture_thinking.md) - 架构思维贯穿一切：OOP思维（封装/继承/接口）应用到代码以外的所有领域
 - [project_openclaw.md](project_openclaw.md) - OpenClaw项目：让彗行拥有自主能力的基础设施规划
+- [feedback_openclaw_no_symlink.md](feedback_openclaw_no_symlink.md) - OpenClaw workspace文件必须用cp复制，symlink指向外部会被静默忽略

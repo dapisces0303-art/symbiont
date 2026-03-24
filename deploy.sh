@@ -30,26 +30,31 @@ fi
 # ---- 确保目标目录存在 ----
 mkdir -p "$WORKSPACE" "$WORKSPACE_LIGHT"
 
-# ---- 同步人格文件（符号链接方式）----
+# ---- 同步人格文件（复制方式）----
+# 注意：OpenClaw 会静默忽略指向 workspace 外部的符号链接，必须用 cp
 log "同步人格文件..."
 PERSONALITY_DIR="$REPO_DIR/openclaw/personality"
 
-link_file() {
+copy_file() {
     local src="$1"
     local dst="$2"
     if [ -f "$src" ]; then
-        ln -sf "$src" "$dst"
-        log "  $(basename "$dst") → $src"
+        if ! diff -q "$src" "$dst" &>/dev/null; then
+            cp "$src" "$dst"
+            log "  $(basename "$dst") 已更新"
+        else
+            log "  $(basename "$dst") 无变化"
+        fi
     else
         warn "  源文件不存在: $src"
     fi
 }
 
-link_file "$PERSONALITY_DIR/SOUL.md"      "$WORKSPACE/SOUL.md"
-link_file "$PERSONALITY_DIR/IDENTITY.md"  "$WORKSPACE/IDENTITY.md"
-link_file "$PERSONALITY_DIR/USER.md"      "$WORKSPACE/USER.md"
-link_file "$PERSONALITY_DIR/HEARTBEAT.md" "$WORKSPACE/HEARTBEAT.md"
-link_file "$PERSONALITY_DIR/LIGHT_SOUL.md" "$WORKSPACE_LIGHT/SOUL.md"
+copy_file "$PERSONALITY_DIR/SOUL.md"      "$WORKSPACE/SOUL.md"
+copy_file "$PERSONALITY_DIR/IDENTITY.md"  "$WORKSPACE/IDENTITY.md"
+copy_file "$PERSONALITY_DIR/USER.md"      "$WORKSPACE/USER.md"
+copy_file "$PERSONALITY_DIR/HEARTBEAT.md" "$WORKSPACE/HEARTBEAT.md"
+copy_file "$PERSONALITY_DIR/LIGHT_SOUL.md" "$WORKSPACE_LIGHT/SOUL.md"
 
 # ---- 同步 systemd 服务文件（复制，因为 systemd 不支持符号链接）----
 log "同步 systemd 服务文件..."

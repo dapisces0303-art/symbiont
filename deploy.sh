@@ -54,6 +54,7 @@ copy_file "$PERSONALITY_DIR/SOUL.md"      "$WORKSPACE/SOUL.md"
 copy_file "$PERSONALITY_DIR/IDENTITY.md"  "$WORKSPACE/IDENTITY.md"
 copy_file "$PERSONALITY_DIR/USER.md"      "$WORKSPACE/USER.md"
 copy_file "$PERSONALITY_DIR/HEARTBEAT.md" "$WORKSPACE/HEARTBEAT.md"
+copy_file "$PERSONALITY_DIR/MEMORY.md"    "$WORKSPACE/MEMORY.md"
 copy_file "$PERSONALITY_DIR/LIGHT_SOUL.md" "$WORKSPACE_LIGHT/SOUL.md"
 
 # ---- 同步 systemd 服务文件（复制，因为 systemd 不支持符号链接）----

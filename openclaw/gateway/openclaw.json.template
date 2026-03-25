@@ -25,6 +25,7 @@
       "bootstrapTotalMaxChars": 50000,
       "heartbeat": {
         "every": "30m",
+        "target": "last",
         "activeHours": {
           "start": "08:00",
           "end": "22:00"

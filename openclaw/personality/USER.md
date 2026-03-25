@@ -9,6 +9,7 @@ height: 167cm
 weight: 59kg
 timezone: Asia/Shanghai (UTC+8)
 language: 中文
+english: 较弱（不到四级），英文内容需要翻译后再沟通
 
 ## 家庭
 - 妻子翠云：务实，在家带孩子，承担家庭琐事和人情世故

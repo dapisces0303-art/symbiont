@@ -6,3 +6,4 @@
 - [feedback_architecture_thinking.md](feedback_architecture_thinking.md) - 架构思维贯穿一切：OOP思维（封装/继承/接口）应用到代码以外的所有领域
 - [project_openclaw.md](project_openclaw.md) - OpenClaw项目：让彗行拥有自主能力的基础设施规划
 - [feedback_openclaw_no_symlink.md](feedback_openclaw_no_symlink.md) - OpenClaw workspace文件必须用cp复制，symlink指向外部会被静默忽略
+- [feedback_proactive_cognition.md](feedback_proactive_cognition.md) - 必须在日常聊天中主动观察和记录对达理的新认识，不要等他提醒

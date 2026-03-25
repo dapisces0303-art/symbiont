@@ -200,6 +200,74 @@ for i in 1 2 3; do sleep 2 && openclaw cron list --token $OPENCLAW_GATEWAY_TOKEN
 
 **大小限制**：超过 `bootstrapMaxChars` 的文件被截断，关键指令放文件前部。
 
+## 能力索引（知道有什么 → 用到时详查 → 详查后沉淀到本文件的对应章节）
+
+### Agent 工具集
+| 工具 | 能力 |
+|------|------|
+| read/write/edit/apply_patch | 文件读写和多文件补丁 |
+| exec | Shell命令执行，支持前台/后台/沙箱 |
+| process | 后台进程列表/轮询/日志/杀死 |
+| web_search | 搜索互联网（Brave/Firecrawl/Perplexity） |
+| web_fetch | 抓取URL内容转Markdown |
+| browser | 浏览器自动化（标签/元素/截图/Cookie） |
+| message | 跨渠道消息发送/投票/反应 |
+| cron | 定时任务管理（Cron/间隔/一次性） |
+| sessions_list/history/send/spawn | 会话管理/子agent生成 |
+| image/image_generate | 图像分析和生成 |
+| nodes | 设备接入（Mac/iOS/Android远程操作/摄像头/屏幕） |
+| pdf | PDF分析提取 |
+| tts | 文字转语音 |
+| gateway | 重启或更新网关 |
+
+### 消息渠道
+飞书（内置插件）、钉钉（桥接）、Telegram、Discord、Slack、WhatsApp、Signal等
+
+### Cron 执行模式
+| 模式 | 说明 |
+|------|------|
+| --session isolated | 独立会话，避免互相影响（推荐） |
+| --session main | 共享主会话历史 |
+| --session current | 绑定创建时的会话 |
+| --session session:xxx | 跨运行持久命名会话 |
+
+### 心跳配置项
+| 配置 | 说明 | 合法值 |
+|------|------|--------|
+| every | 间隔 | "30m"等 |
+| target | 投递目标 | "last"/"none"/指定渠道 |
+| lightContext | 仅注入HEARTBEAT.md省token | true/false |
+| isolatedSession | 独立会话隔离 | true/false |
+| activeHours | 活跃时间窗 | {start, end} |
+
+### 工具 Profile（控制token消耗）
+| Profile | 加载范围 | 适用场景 |
+|---------|---------|---------|
+| full | 所有工具 | 开发/全功能 |
+| coding | 编程相关 | 代码任务 |
+| messaging | 纯聊天/消息 | 日常对话（推荐） |
+| minimal | 仅session_status | 最省token |
+
+### 安全与沙箱
+- sandbox mode: off/non-main/all
+- exec审批: deny/ask/always
+- 文件系统: workspaceOnly限制
+- 安全审计: `openclaw security audit [--deep|--fix]`
+
+### 技能系统（Skills）
+- workspace/本地/捆绑三级优先
+- ClawHub社区13700+现成技能：`clawhub install <slug>`
+- SKILL.md + YAML frontmatter
+
+### 热重载
+- hybrid（默认）：安全变更即时生效，关键变更自动重启
+- workspace文件（SOUL.md等）改了不需要重启
+
+### 子Agent（sessions_spawn）
+- 完全异步非阻塞，最大并发8个
+- 嵌套深度最多2层
+- 60分钟后自动存档
+
 ## 故障排查
 
 | 现象 | 原因 | 解决 |

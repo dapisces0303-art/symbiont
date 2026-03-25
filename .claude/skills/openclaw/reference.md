@@ -215,7 +215,7 @@ openclaw logs --follow    # 追踪日志
       token: "xxx"
     },
     controlUi: {
-      allowedOrigins: ["http://localhost:18789"],
+      allowedOrigins: ["http://localhost:18789"], // 本机访问:ssh -L 18789:127.0.0.1:18789 root@39.98.60.193    password:
       basePath: "/"
     }
   },

@@ -345,6 +345,83 @@ claude -p "query" --output-format json | jq .
 - MEMORY.md是索引，前200行每次加载
 - 每个记忆是独立md文件，有frontmatter
 
+## 能力索引（知道有什么 → 用到时详查 → 详查后沉淀到本文件的对应章节）
+
+### Hook 完整事件类型（21种）
+| 事件 | 触发时机 |
+|------|---------|
+| SessionStart | 会话开始/恢复（matcher: startup/resume/clear/compact） |
+| SessionEnd | 会话终止（matcher: clear/resume/logout等） |
+| InstructionsLoaded | CLAUDE.md/rules加载时 |
+| UserPromptSubmit | 用户提交prompt时 |
+| PreToolUse | 工具执行前（matcher: 工具名） |
+| PostToolUse | 工具成功后 |
+| PostToolUseFailure | 工具失败后 |
+| PermissionRequest | 权限对话出现时 |
+| Stop | Claude完成响应时 |
+| StopFailure | 响应因API错误终止 |
+| SubagentStart/Stop | 子Agent生命周期 |
+| PreCompact/PostCompact | 上下文压缩前后（matcher: manual/auto） |
+| Notification | 通知发出时 |
+| TeammateIdle | Agent团队成员即将空闲 |
+| TaskCompleted | 任务标记完成时 |
+| ConfigChange | 配置文件变更时 |
+| WorktreeCreate/Remove | 工作树创建/删除时 |
+| Elicitation/ElicitationResult | MCP请求用户输入时 |
+
+### 权限模式（6种）
+| 模式 | 行为 |
+|------|------|
+| default | 标准提示 |
+| acceptEdits | 自动接受文件编辑 |
+| plan | 只读分析，不执行 |
+| auto | AI分类器自动审批（研究预览） |
+| dontAsk | 自动拒绝除白名单外 |
+| bypassPermissions | 跳过提示（危险） |
+
+### 计划任务调度方式
+| 方式 | 运行位置 | 适用场景 |
+|------|---------|---------|
+| /loop | 当前会话 | 会话内轮询 |
+| CronCreate | 当前会话 | 会话内一次性/周期 |
+| Cloud tasks | Anthropic云 | 电脑关机也能跑 |
+| GitHub Actions | CI管道 | Cron驱动的仓库任务 |
+
+### Computer Use / Cowork
+- Chrome集成：--chrome 启用浏览器自动化
+- 桌面自动化：鼠标/键盘/截图控制（仅Apple Silicon Mac）
+- GIF录制：记录多步浏览器交互
+
+### 插件系统
+- Plugin marketplace：官方和自定义市场
+- 组件：skills + agents + hooks + MCP servers + LSP servers 打包
+- LSP支持：Go to definition / Find references / Type info / Symbol listing
+
+### Git 集成
+- PR自动关联：gh pr create 自动链接会话
+- Worktree隔离：claude --worktree name
+- PR状态指示：Footer彩色标记审核状态
+- GitHub Actions / GitLab CI/CD 集成
+
+### CLI 高级参数
+| 参数 | 用途 |
+|------|------|
+| --from-pr N | 恢复关联到PR的会话 |
+| --fork-session | 从检查点分支新会话 |
+| --bare | 最小模式（跳过hooks/skills/plugins/MCP） |
+| --json-schema | 结构化输出验证 |
+| --fallback-model | 主模型过载时降级 |
+| --remote | 创建云端会话 |
+| --remote-control | 启用远程控制 |
+| --teleport | 从web会话切到终端 |
+| --channels | 订阅MCP推送通道（实验） |
+
+### 企业与部署
+- 认证：Claude订阅 / Console API / SSO
+- 云提供商：Amazon Bedrock / Google Vertex / Azure Foundry / LiteLLM
+- 托管设置：组织级指令、权限、MCP白名单
+- 沙箱：文件系统隔离 + 网络隔离 + 进程沙箱
+
 ## 常见反模式
 
 | 反模式 | 修复 |

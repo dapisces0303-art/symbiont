@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat .claude/compact-recovery.txt",
+            "statusMessage": "压缩后恢复行为纪律..."
+          }
+        ]
+      }
+    ]
+  }
+}

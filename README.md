@@ -9,8 +9,10 @@
 ├── 灵魂    → 达理与彗行/彗行灵魂.md（不变的核心）
 ├── 团队    → 团队/（AI团队，与工具无关）
 ├── 项目    → 项目/（通用知识模板）
-├── 本体    → .claude/（Claude Code 实现）
-└── 分身    → openclaw/（OpenClaw 实现）
+├── 本体（同一台机器、同一个项目目录）
+│   ├── 终端模式（Claude Code）— 大脑和手：写代码、SSH、调度团队
+│   └── 桌面模式（Cowork）    — 眼睛和手：操作GUI、鼠标键盘、浏览器
+└── 分身    → openclaw/（OpenClaw，远程服务器独立运行）
 ```
 
 ## 目录结构
@@ -40,9 +42,10 @@ me/
 │   ├── core/                # 知识库
 │   └── channels/            # 消息渠道
 │
-├── .claude/                 # ⚙️ 本体实现（Claude Code）
+├── .claude/                 # ⚙️ 本体实现（终端模式与桌面模式共享）
 │   ├── CLAUDE.md            # 项目指令
 │   ├── skills/              # 技能（git、openclaw、server-proxy等）
+│   ├── agents/              # AI团队实现（Claude Code agents）
 │   └── memory/              # 记忆
 │
 ├── deploy.sh                # 服务器同步部署脚本
@@ -58,14 +61,15 @@ me/
 ## 同步机制
 
 ```
-本地(达理/本体)                   服务器(分身/OpenClaw)
-    │                                │
+本地(达理 + 本体)                  服务器(分身/OpenClaw)
+  终端模式 ←→ 桌面模式                │
+  (共享项目目录)                      │
     │  git push                      │
     ▼                                │
   Gitee ◄─── git pull (cron/手动) ───┘
                                      │
                                      ▼
-                              deploy.sh (符号链接)
+                              deploy.sh (cp复制)
 ```
 
 ### 服务器首次设置

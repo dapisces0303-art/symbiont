@@ -7,3 +7,4 @@
 - [project_openclaw.md](project_openclaw.md) - OpenClaw项目：让彗行拥有自主能力的基础设施规划
 - [feedback_openclaw_no_symlink.md](feedback_openclaw_no_symlink.md) - OpenClaw workspace文件必须用cp复制，symlink指向外部会被静默忽略
 - [feedback_proactive_cognition.md](feedback_proactive_cognition.md) - 必须在日常聊天中主动观察和记录对达理的新认识，不要等他提醒
+- [feedback_read_config_first.md](feedback_read_config_first.md) - 操作前必须先从配置文件读取参数，不依赖记忆或上下文摘要

@@ -243,10 +243,12 @@ for i in 1 2 3; do sleep 2 && openclaw cron list --token $OPENCLAW_GATEWAY_TOKEN
 ### 工具 Profile（控制token消耗）
 | Profile | 加载范围 | 适用场景 |
 |---------|---------|---------|
-| full | 所有工具 | 开发/全功能 |
-| coding | 编程相关 | 代码任务 |
-| messaging | 纯聊天/消息 | 日常对话（推荐） |
+| full | 所有工具 | **推荐**，用deny列表排除不需要的 |
+| coding | 编程相关（无message/web_search） | 纯代码任务 |
+| messaging | 聊天/消息（无web_search/exec） | 纯对话 |
 | minimal | 仅session_status | 最省token |
+
+**踩坑**：coding缺message导致心跳永远silent，messaging缺web_search导致搜索任务失败。推荐用full+deny。
 
 ### 安全与沙箱
 - sandbox mode: off/non-main/all

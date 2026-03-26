@@ -113,7 +113,7 @@
     }
   },
   "tools": {
-    "profile": "coding",
+    "profile": "full",
     "deny": [
       "browser",
       "image_generate",

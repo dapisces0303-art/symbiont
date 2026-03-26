@@ -8,3 +8,4 @@
 - [feedback_openclaw_no_symlink.md](feedback_openclaw_no_symlink.md) - OpenClaw workspace文件必须用cp复制，symlink指向外部会被静默忽略
 - [feedback_proactive_cognition.md](feedback_proactive_cognition.md) - 必须在日常聊天中主动观察和记录对达理的新认识，不要等他提醒
 - [feedback_read_config_first.md](feedback_read_config_first.md) - 操作前必须先从配置文件读取参数，不依赖记忆或上下文摘要
+- [feedback_persist_before_new_session.md](feedback_persist_before_new_session.md) - 事做完先沉淀再开新会话，会话可丢认知不能丢

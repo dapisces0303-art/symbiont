@@ -25,6 +25,43 @@ description: "Claude Code 完整操作技能。涵盖配置体系（CLAUDE.md/ru
 外部工具接入？           → MCP Servers
 ```
 
+## Skills 技能配置详解
+
+### SKILL.md Frontmatter 配置项
+
+| 配置 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `name` | string (max 64字符) | 目录名 | 技能标识，同时作为 `/slash-command` 名称，仅小写字母、数字、连字符 |
+| `description` | string (max 200字符) | 正文第一段 | Claude据此判断是否自动触发，同时作为摘要加载到系统提示 |
+| `disable-model-invocation` | boolean | false | **设为true后描述从系统提示中完全移除**，Claude无法自动触发，仅用户手动 `/name` 调用 |
+| `user-invocable` | boolean | true | 控制是否出现在用户 `/` 菜单。设为false后用户看不到，但Claude仍可自动触发 |
+| `allowed-tools` | CSV string | 无 | 技能激活时Claude可免授权使用的工具白名单 |
+| `model` | string | 继承会话 | 技能激活时使用的模型 |
+| `effort` | string | 继承会话 | 努力级别：low/medium/high/max |
+| `context` | string | 无 | 设为 `fork` 时在隔离子代理中运行 |
+| `agent` | string | general-purpose | context:fork时使用的子代理类型 |
+| `paths` | string/list | 无 | Glob模式，限制仅操作匹配文件时才自动激活 |
+| `argument-hint` | string | 无 | 自动补全时显示的参数提示，如 `[issue-number]` |
+
+### 关键行为矩阵
+
+| 配置 | 描述进系统提示？ | Claude自动触发？ | 用户手动触发？ |
+|------|:---:|:---:|:---:|
+| 默认（无配置） | 是 | 是 | 是 |
+| `disable-model-invocation: true` | **否** | 否 | 是 |
+| `user-invocable: false` | 是 | 是 | **否** |
+
+### Context 预算
+- 所有技能描述总量上限为 context window 的 **2%**（回退值 16,000 字符）
+- 超出时部分技能被静默排除
+- 可通过 `SLASH_COMMAND_TOOL_CHAR_BUDGET` 环境变量覆盖
+- `/context` 命令可查看警告
+
+### 注意事项
+- frontmatter 字段名用**连字符**（`user-invocable`），不是下划线
+- `disable-model-invocation: true` 是唯一能从系统提示中移除描述的配置
+- 已知bug(#26251)：用户手动调用时模型可能错误拒绝执行
+
 ## 配置文件位置
 
 ### 项目级（.claude/目录）

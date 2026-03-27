@@ -9,3 +9,5 @@
 - [feedback_proactive_cognition.md](feedback_proactive_cognition.md) - 必须在日常聊天中主动观察和记录对达理的新认识，不要等他提醒
 - [feedback_read_config_first.md](feedback_read_config_first.md) - 操作前必须先从配置文件读取参数，不依赖记忆或上下文摘要
 - [feedback_persist_before_new_session.md](feedback_persist_before_new_session.md) - 事做完先沉淀再开新会话，会话可丢认知不能丢
+- [feedback_prefer_native_mechanisms.md](feedback_prefer_native_mechanisms.md) - 优先用系统原生机制，不叠加自定义方案，保持天然性
+- [feedback_consult_skill_before_guessing.md](feedback_consult_skill_before_guessing.md) - 不确定时先查技能文档再回答，不凭猜测

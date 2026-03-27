@@ -2,6 +2,7 @@
 name: webapp-testing
 description: 使用 Playwright 与本地 Web 应用交互和测试的工具包。支持验证前端功能、调试 UI 行为、捕获浏览器截图和查看浏览器日志。
 license: Complete terms in LICENSE.txt
+disable-model-invocation: true
 ---
 
 # Web 应用测试

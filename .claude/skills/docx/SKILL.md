@@ -2,6 +2,7 @@
 name: docx
 description: "当用户需要创建、读取、编辑或操作 Word 文档（.docx 文件）时使用此技能。触发条件包括：提到 'Word 文档'、'.docx'，或要求生成带有目录、标题、页码、信头等格式的专业文档。也适用于从 .docx 文件提取或重组内容、插入或替换文档中的图片、在 Word 文件中执行查找替换、处理修订标记或批注、将内容转换为精美的 Word 文档。当用户要求以 Word 或 .docx 格式交付报告、备忘录、信函、模板等时触发。不适用于 PDF、电子表格、Google Docs 或与文档生成无关的通用编程任务。"
 license: Proprietary. LICENSE.txt has complete terms
+disable-model-invocation: true
 ---
 
 # DOCX 创建、编辑与分析

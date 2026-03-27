@@ -1,6 +1,7 @@
 ---
 name: migrate-sessions
 description: 将其他项目的Claude Code会话迁移到当前项目，使其在/resume中可见
+disable-model-invocation: true
 ---
 
 # 迁移会话（migrate-sessions）

@@ -1,6 +1,7 @@
 ---
 name: role-responsibilities
 description: 角色功能职责汇总，包含产品经理、前端开发、后端开发、技术总监、测试人员等角色的功能职责和协作关系
+disable-model-invocation: true
 ---
 
 ## 角色功能职责汇总

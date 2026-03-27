@@ -2,6 +2,7 @@
 name: xlsx
 description: "当电子表格文件是主要输入或输出时使用此技能。包括：打开、读取、编辑或修复已有的 .xlsx、.xlsm、.csv 或 .tsv 文件（如添加列、计算公式、格式化、制图、清洗数据）；从零或其他数据源创建新的电子表格；在表格文件格式之间转换。当用户提到电子表格文件名或路径时触发——即使是随口提及（如\"下载目录里的那个xlsx\"）。也适用于清洗或重组混乱的表格数据文件（畸形行、错位表头、脏数据）。最终交付物必须是电子表格文件。当主要交付物是 Word 文档、HTML 报告、独立 Python 脚本、数据库管道或 Google Sheets API 集成时不触发，即使涉及表格数据。"
 license: Proprietary. LICENSE.txt has complete terms
+disable-model-invocation: true
 ---
 
 # 输出要求

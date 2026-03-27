@@ -2,6 +2,7 @@
 name: pptx
 description: "当涉及 .pptx 文件时使用此技能——无论是作为输入、输出还是两者兼有。包括：创建幻灯片、演示文稿或路演材料；读取、解析或提取任何 .pptx 文件中的文本（即使提取的内容将用于其他地方，如邮件或摘要）；编辑、修改或更新现有演示文稿；合并或拆分幻灯片文件；使用模板、布局、演讲者备注或批注。当用户提到\"幻灯片\"、\"PPT\"、\"演示文稿\"或引用 .pptx 文件名时触发，无论用户之后打算如何使用内容。只要需要打开、创建或操作 .pptx 文件，就使用此技能。"
 license: Proprietary. LICENSE.txt has complete terms
+disable-model-invocation: true
 ---
 
 # PPTX 技能

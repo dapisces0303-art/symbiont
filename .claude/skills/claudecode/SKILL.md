@@ -146,17 +146,25 @@ Agent(Explore)            # Subagent权限
 
 ## Hooks 系统
 
-### 事件类型
+### 事件类型（共27种，以下为常用核心事件）
 | 事件 | 触发时机 | 可阻止 |
 |------|---------|--------|
 | SessionStart | 会话开始/恢复 | ✓ |
 | UserPromptSubmit | 用户提交前 | ✓ |
 | PreToolUse | 工具执行前 | ✓ |
-| PostToolUse | 工具成功后 | ✓ |
+| PostToolUse | 工具成功后（exit 2仅反馈给Claude，不阻止） | ✗ |
 | PermissionRequest | 权限对话出现 | ✓ |
 | Stop | Claude停止响应 | ✓ |
+| SubagentStop | 子代理完成 | ✓ |
+| SubagentStart | 子代理启动（exit 2非阻止） | ✗ |
+| TeammateIdle | 团队成员空闲 | ✓ |
+| TaskCreated | 任务创建 | ✓ |
+| TaskCompleted | 任务完成 | ✓ |
+| ConfigChange | 配置变化 | ✓ |
 | Notification | 通知发出 | ✗ |
-| SubagentStart/Stop | 子代理生命周期 | ✓ |
+| SessionEnd/StopFailure | 会话结束/API错误 | ✗ |
+
+完整27种事件见reference.md。
 
 ### 配置格式
 ```json
@@ -262,7 +270,60 @@ isolation: worktree
 | maxTurns | 最大agentic轮次 |
 | isolation | worktree（git隔离） |
 | background | true（后台运行） |
-| skills | 预加载的技能 |
+| skills | 预加载的技能（不继承父级，需显式列出） |
+| memory | user/project/local（持久记忆范围） |
+| effort | low/medium/high/max |
+| initialPrompt | --agent模式下自动提交的首轮prompt |
+
+## Agent Teams（实验性，多实例协作）
+
+**启用**：`settings.json` 中设 `"env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }`
+
+### 与 Subagents 的区别
+| | Subagents | Agent Teams |
+|---|-----------|-------------|
+| 上下文 | 独立，结果返回调用者 | 完全独立 |
+| 通信 | 只能向主agent汇报 | 队友间可直接互发消息 |
+| 协调 | 主agent管理所有工作 | 共享任务列表+自协调 |
+| Token成本 | 低（结果摘要回传） | 高（每个队友独立实例） |
+| 适合 | 聚焦任务，只需结果 | 需要讨论、挑战、协作的复杂工作 |
+
+### 架构
+| 组件 | 职责 |
+|------|------|
+| Team Lead | 创建团队、派生队友、协调工作的主会话 |
+| Teammates | 独立的 Claude Code 实例 |
+| Task List | 共享任务列表（pending→in progress→completed，支持依赖） |
+| Mailbox | 智能体间通信系统 |
+
+存储：`~/.claude/teams/{name}/config.json` + `~/.claude/tasks/{name}/`
+
+### 显示模式
+- **in-process**（默认）：所有队友在主终端内，Shift+Up/Down 切换
+- **split panes**：每个队友独立窗格（需 tmux 或 iTerm2）
+- 配置：`~/.claude.json` 中 `"teammateMode": "in-process"` 或 CLI `--teammate-mode`
+
+### 关键操作
+- 自然语言描述任务和团队结构即可创建
+- Shift+Down 切换队友，Enter 查看会话，Escape 中断当前轮次
+- Ctrl+T 查看任务列表
+- Shift+Tab 启用 Delegate Mode（Lead 只调度不写码）
+- 可要求队友先制定计划等 Lead 审批后再执行
+- 始终由 Lead 执行 `Clean up the team`
+
+### 最佳使用场景
+- 多维度审查（安全/性能/测试覆盖同时进行）
+- 并行开发独立模块
+- 竞争假设调试（多理论并行验证+互相挑战）
+- 跨层协调（前端/后端/测试分工）
+- **不适合**：顺序任务、同文件编辑、高依赖工作
+
+### 限制
+- 实验性功能，默认关闭
+- /resume 不能恢复 in-process 队友
+- 一个会话只管一个团队，不支持嵌套
+- Lead 不可转移
+- VS Code集成终端、Windows Terminal、Ghostty 不支持 split pane
 
 ## 会话管理
 
@@ -384,27 +445,33 @@ claude -p "query" --output-format json | jq .
 
 ## 能力索引（知道有什么 → 用到时详查 → 详查后沉淀到本文件的对应章节）
 
-### Hook 完整事件类型（21种）
-| 事件 | 触发时机 |
-|------|---------|
-| SessionStart | 会话开始/恢复（matcher: startup/resume/clear/compact） |
-| SessionEnd | 会话终止（matcher: clear/resume/logout等） |
-| InstructionsLoaded | CLAUDE.md/rules加载时 |
-| UserPromptSubmit | 用户提交prompt时 |
-| PreToolUse | 工具执行前（matcher: 工具名） |
-| PostToolUse | 工具成功后 |
-| PostToolUseFailure | 工具失败后 |
-| PermissionRequest | 权限对话出现时 |
-| Stop | Claude完成响应时 |
-| StopFailure | 响应因API错误终止 |
-| SubagentStart/Stop | 子Agent生命周期 |
-| PreCompact/PostCompact | 上下文压缩前后（matcher: manual/auto） |
-| Notification | 通知发出时 |
-| TeammateIdle | Agent团队成员即将空闲 |
-| TaskCompleted | 任务标记完成时 |
-| ConfigChange | 配置文件变更时 |
-| WorktreeCreate/Remove | 工作树创建/删除时 |
-| Elicitation/ElicitationResult | MCP请求用户输入时 |
+### Hook 完整事件类型（27种，已核实）
+| 事件 | 触发时机 | 可阻止 |
+|------|---------|--------|
+| SessionStart | 会话开始/恢复（matcher: startup/resume/clear/compact） | ✓ |
+| SessionEnd | 会话终止（observability only） | ✗ |
+| InstructionsLoaded | CLAUDE.md/rules加载时（observability only） | ✗ |
+| UserPromptSubmit | 用户提交prompt时 | ✓ |
+| PreToolUse | 工具执行前（matcher: 工具名） | ✓ |
+| PostToolUse | 工具成功后（exit 2仅反馈Claude，不阻止） | ✗ |
+| PostToolUseFailure | 工具失败后 | ✗ |
+| PermissionRequest | 权限对话出现时 | ✓ |
+| Stop | Claude完成响应时 | ✓ |
+| StopFailure | 响应因API错误终止（exit code忽略） | ✗ |
+| SubagentStart | 子Agent启动（exit 2非阻止） | ✗ |
+| SubagentStop | 子Agent完成 | ✓ |
+| PreCompact/PostCompact | 上下文压缩前后（matcher: manual/auto） | ✗ |
+| Notification | 通知发出时 | ✗ |
+| TeammateIdle | Agent团队成员即将空闲 | ✓ |
+| TaskCreated | 任务创建时（TaskCreate工具） | ✓ |
+| TaskCompleted | 任务标记完成时 | ✓ |
+| ConfigChange | 配置文件变更时（policy_settings不可阻止） | ✓ |
+| CwdChanged | 工作目录变化 | ✗ |
+| FileChanged | 监视文件变化（matcher: 文件名basename） | ✗ |
+| WorktreeCreate | 工作树创建 | ✓ |
+| WorktreeRemove | 工作树删除 | ✗ |
+| Elicitation | MCP请求用户输入时 | ✓ |
+| ElicitationResult | 用户响应MCP请求后 | ✓ |
 
 ### 权限模式（6种）
 | 模式 | 行为 |
@@ -475,7 +542,11 @@ claude -p "query" --output-format json | jq .
 |------|------|
 | CLAUDE_CODE_EFFORT_LEVEL | 努力级别 |
 | CLAUDE_AUTOCOMPACT_PCT_OVERRIDE | 压缩阈值(%) |
-| MAX_THINKING_TOKENS | 思考token预算 |
+| ANTHROPIC_MODEL | 模型覆盖 |
+| CLAUDE_CODE_SUBAGENT_MODEL | 子agent模型覆盖 |
+| CLAUDE_CODE_DISABLE_AUTO_MEMORY | 禁用自动记忆 |
+| CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS | 启用Agent Teams |
+| BASH_DEFAULT_TIMEOUT_MS | Bash默认超时(ms) |
 | DEBUG | 调试类别(api,hooks) |
 
 ## 详细参考

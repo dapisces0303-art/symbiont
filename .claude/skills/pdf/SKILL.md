@@ -2,6 +2,7 @@
 name: pdf
 description: 当用户需要对 PDF 文件进行任何操作时使用此技能。包括：读取或提取 PDF 中的文本/表格、合并多个 PDF、拆分 PDF、旋转页面、添加水印、创建新 PDF、填写 PDF 表单、加密/解密 PDF、提取图片、对扫描件进行 OCR 使其可搜索。当用户提到 .pdf 文件或要求生成 PDF 时触发。
 license: Proprietary. LICENSE.txt has complete terms
+disable-model-invocation: true
 ---
 
 # PDF 处理指南

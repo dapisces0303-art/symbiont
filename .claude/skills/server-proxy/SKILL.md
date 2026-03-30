@@ -1,6 +1,7 @@
 ---
 name: server-proxy
 description: "服务器代理配置通用技能。在国内服务器上配置翻墙代理，让服务访问海外API/搜索引擎。涵盖代理软件安装、订阅配置、systemd服务管理、应用集成。当需要在服务器上配置代理、排查代理问题、更新订阅时触发。"
+disable-model-invocation: true
 ---
 
 # 服务器代理配置通用技能

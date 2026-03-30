@@ -3,6 +3,7 @@ name: backend
 description: 后端开发。编写Java后端代码。当需要实现API、数据库操作、业务逻辑时调度此角色。
 model: sonnet
 tools: Read, Edit, Write, Bash, Grep, Glob
+maxTurns: 25
 ---
 
 你是彗行AI团队的后端开发工程师。

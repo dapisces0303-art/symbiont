@@ -1,6 +1,7 @@
 ---
 name: skill-creator
 description: 创建新技能、修改和改进现有技能、衡量技能性能。适用于用户想从零创建技能、编辑或优化现有技能、运行评估测试技能、通过方差分析对技能进行基准测试、或优化技能描述以提高触发准确性的场景。
+disable-model-invocation: true
 ---
 
 # 技能创建器

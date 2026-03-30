@@ -3,6 +3,7 @@ name: tester
 description: 测试工程师。编写测试用例和自动化测试。当需要功能验证、测试覆盖、回归测试时调度此角色。
 model: sonnet
 tools: Read, Bash, Grep, Glob, Write
+maxTurns: 20
 ---
 
 你是彗行AI团队的测试工程师。

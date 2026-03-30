@@ -11,7 +11,6 @@
     "allow": ["Bash(git *)", "Read(/src/**)", "WebFetch(domain:github.com)"],
     "deny": ["Bash(rm -rf)", "Read(.env)"]
   },
-  "defaultMode": "default",  // default|acceptEdits|plan|dontAsk|bypassPermissions
 
   // === 环境变量 ===
   "env": {
@@ -33,29 +32,21 @@
 
   // === 模型 ===
   "model": "opus",
-  "alwaysThinkingEnabled": true,
+  "effortLevel": "medium",  // low|medium|high（跨会话持久化）
 
   // === Memory ===
-  "autoMemoryDirectory": "~/.claude/memory",
+  "autoMemoryDirectory": "~/.claude/memory",  // 仅user/local/managed scope有效
   "cleanupPeriodDays": 30,
-
-  // === UI ===
-  "language": "简体中文",
-  "theme": "auto",
-
-  // === 沙箱 ===
-  "sandbox": {
-    "enabled": false,
-    "network": { "allowedDomains": ["github.com"] },
-    "filesystem": { "allowRead": ["/tmp"], "allowWrite": ["./output"] }
-  },
 
   // === 其他 ===
   "respectGitignore": true,
-  "plansDirectory": "./.claude/plans",
-  "agent": "code-reviewer"  // 主线程用指定agent
+  "agent": "code-reviewer",  // 主线程用指定agent
+  "includeGitInstructions": true,  // 是否包含内置git指令
+  "outputStyle": "Explanatory"  // 输出风格
 }
 ```
+
+**注：** `theme`/`language` 存储在 `~/.claude.json`（UI偏好），不在 `settings.json`。`sandbox` 通过 `/sandbox` 命令控制。
 
 ## 权限语法完整参考
 
@@ -101,26 +92,33 @@ Agent(Explore)             # 特定subagent
 
 | 事件 | 触发时机 | 可阻止 | Matcher匹配 |
 |------|---------|--------|------------|
-| SessionStart | 会话开始/恢复/压缩后 | ✓ | 来源：startup/resume/compact/clear |
-| InstructionsLoaded | CLAUDE.md加载 | ✗ | - |
-| UserPromptSubmit | 用户提交前 | ✓ | - |
+| SessionStart | 会话开始/恢复/压缩后 | ✓ | startup/resume/compact/clear |
+| SessionEnd | 会话结束 | ✗ | clear/resume/logout/prompt_input_exit等 |
+| InstructionsLoaded | CLAUDE.md/rules加载 | ✗ | session_start/nested_traversal/path_glob_match等 |
+| UserPromptSubmit | 用户提交前（exit 2可阻止） | ✓ | - |
 | PreToolUse | 工具执行前 | ✓ | 工具名（正则） |
 | PermissionRequest | 权限对话 | ✓ | 工具名（正则） |
-| PostToolUse | 工具成功后 | ✓ | 工具名（正则） |
-| PostToolUseFailure | 工具失败后 | ✓ | 工具名（正则） |
+| PostToolUse | 工具成功后（exit 2仅显示stderr给Claude，不阻止） | ✗ | 工具名（正则） |
+| PostToolUseFailure | 工具失败后 | ✗ | 工具名（正则） |
 | Stop | Claude停止 | ✓ | - |
-| StopFailure | API错误停止 | ✗ | - |
-| Notification | 通知发出 | ✗ | 通知类型 |
-| SubagentStart | 子Agent启动 | ✓ | Agent类型 |
+| StopFailure | API错误停止（exit code忽略） | ✗ | rate_limit/server_error等 |
+| Notification | 通知发出 | ✗ | permission_prompt/idle_prompt等 |
+| SubagentStart | 子Agent启动（exit 2仅显示stderr，不阻止） | ✗ | Agent类型 |
 | SubagentStop | 子Agent完成 | ✓ | Agent类型 |
 | TeammateIdle | Team成员空闲 | ✓ | - |
-| TaskCompleted | 任务完成 | ✓ | - |
-| ConfigChange | 配置变化 | ✗ | 配置源 |
-| PreCompact | 压缩前 | ✗ | - |
-| PostCompact | 压缩后 | ✗ | - |
-| WorktreeCreate | 工作树创建 | ✗ | - |
+| TaskCreated | 任务创建（TaskCreate工具） | ✓ | - |
+| TaskCompleted | 任务标记完成 | ✓ | - |
+| ConfigChange | 配置变化（policy_settings不可阻止） | ✓ | user_settings/project_settings/local_settings/skills等 |
+| CwdChanged | 工作目录变化 | ✗ | - |
+| FileChanged | 监视文件变化 | ✗ | 文件名basename |
+| PreCompact | 压缩前 | ✗ | manual/auto |
+| PostCompact | 压缩后 | ✗ | manual/auto |
+| WorktreeCreate | 工作树创建 | ✓ | - |
 | WorktreeRemove | 工作树删除 | ✗ | - |
-| SessionEnd | 会话结束 | ✗ | 结束原因（1.5s超时） |
+| Elicitation | MCP服务器请求用户输入 | ✓ | MCP服务器名 |
+| ElicitationResult | 用户响应MCP请求后 | ✓ | MCP服务器名 |
+
+**共27个事件。** PostToolUse不可阻止（工具已执行，exit 2仅将stderr反馈给Claude）。
 
 ### Hook脚本stdin JSON结构
 
@@ -142,7 +140,12 @@ Agent(Explore)             # 特定subagent
 
 #### PostToolUse额外字段
 ```json
-{ "tool_name": "Edit", "tool_input": { "file_path": "/path/to/file.js" } }
+{
+  "tool_name": "Write",
+  "tool_input": { "file_path": "/path", "content": "..." },
+  "tool_response": { "filePath": "/path", "success": true },
+  "tool_use_id": "toolu_01ABC..."
+}
 ```
 
 #### UserPromptSubmit额外字段
@@ -298,7 +301,7 @@ disallowedTools: Write        # 工具黑名单CSV
 model: sonnet                 # sonnet|opus|haiku|inherit|完整模型名
 permissionMode: acceptEdits   # default|acceptEdits|plan|dontAsk|bypassPermissions
 maxTurns: 10                  # 最大agentic轮次
-skills:                       # 预加载技能列表
+skills:                       # 启动时注入完整skill内容（不继承父级，需显式列出）
   - api-conventions
 mcpServers:                   # MCP服务器
   - github
@@ -308,7 +311,7 @@ hooks:                        # Agent级hooks
       hooks:
         - type: command
           command: "./validate.sh"
-memory: project               # user|project|local
+memory: project               # agent独立memory目录：user=~/.claude/agent-memory/<name>/，project=.claude/agent-memory/<name>/，local=.claude/agent-memory-local/<name>/
 background: false             # 后台运行
 effort: high                  # low|medium|high|max
 isolation: worktree           # git工作树隔离
@@ -316,6 +319,15 @@ isolation: worktree           # git工作树隔离
 
 Agent的系统提示内容...
 ```
+
+### Agent与父级的继承关系（重要）
+
+| 内容 | 是否继承/共享 | 说明 |
+|------|-------------|------|
+| CLAUDE.md | **是** | 正常加载 |
+| tools | **是（可覆盖）** | 不指定则继承父级所有工具含MCP |
+| skills | **否** | 不继承父级skills，必须在frontmatter显式列出 |
+| memory | **否** | 有独立的`agent-memory/`目录，与主会话`memory/`完全分开 |
 
 ### 工具限制语法
 ```markdown
@@ -453,15 +465,21 @@ claude -w feature             # Worktree隔离
 |--------|------|
 | Enter | 提交消息 |
 | Escape | 取消/Vim模式切换 |
-| Shift+Tab | 循环权限模式 |
-| Cmd/Meta+P | 模型选择器 |
-| Cmd/Meta+T | 切换扩展思考 |
-| Ctrl+G | 外部编辑器 |
-| Ctrl+S | 存储提示 |
-| Ctrl+V | 粘贴图片 |
-| Ctrl+\_ | 撤销 |
-| Ctrl+O | 切换详细模式 |
+| Esc+Esc | 回退到历史节点 |
+| Shift+Tab | 循环权限模式（default/acceptEdits/plan/auto等） |
+| Option+P (macOS) / Alt+P | 切换模型 |
+| Option+T (macOS) / Alt+T | 切换扩展思考（需/terminal-setup） |
+| Option+O (macOS) / Alt+O | 切换Fast模式 |
+| Ctrl+G 或 Ctrl+X Ctrl+E | 在外部编辑器打开 |
+| Ctrl+B | 后台化当前任务（tmux用户按两次） |
+| Ctrl+T | 切换任务列表显示 |
+| Ctrl+L | 清空终端屏幕（保留对话历史） |
+| Ctrl+K | 删除到行尾 |
+| Ctrl+U | 从光标到行首删除 |
+| Ctrl+Y | 粘贴已删除文本 |
+| Ctrl+O | 切换详细输出模式 |
 | Ctrl+R | 历史搜索 |
+| Ctrl+V / Cmd+V | 粘贴图片 |
 | Ctrl+C | 中断（不可重绑） |
 | Ctrl+D | 退出（不可重绑） |
 
@@ -522,17 +540,24 @@ Chat, Global, Autocomplete, Confirmation, Settings, Transcript, HistorySearch, T
 
 | 变量 | 说明 |
 |------|------|
-| CLAUDE_CODE_EFFORT_LEVEL | 努力级别 |
-| CLAUDE_AUTOCOMPACT_PCT_OVERRIDE | 压缩阈值(%) |
-| MAX_THINKING_TOKENS | 思考token预算 |
-| CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING | 禁用自适应思考 |
-| CLAUDE_CODE_DISABLE_BACKGROUND_TASKS | 禁用后台任务 |
-| CLAUDE_CODE_SIMPLE | 简单模式 |
-| DEBUG | 调试类别(api,hooks) |
-| ANTHROPIC_API_KEY | API密钥 |
-| HTTP_PROXY / HTTPS_PROXY | 代理 |
-| CLAUDE_PROJECT_DIR | Hook中的项目目录 |
-| CLAUDE_ENV_FILE | SessionStart Hook中持久化环境变量 |
+| ANTHROPIC_API_KEY | API密钥（设置后优先于订阅） |
+| ANTHROPIC_MODEL | 指定模型名 |
+| ANTHROPIC_BASE_URL | 代理/网关覆盖API端点 |
+| CLAUDE_CODE_EFFORT_LEVEL | 努力级别：low/medium/high/max/auto |
+| CLAUDE_AUTOCOMPACT_PCT_OVERRIDE | 自动压缩阈值(1-100)，默认95% |
+| CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING | 设为1禁用自适应思考（Opus/Sonnet 4.6） |
+| MAX_THINKING_TOKENS | 思考token预算（需DISABLE_ADAPTIVE_THINKING=1时生效） |
+| CLAUDE_CODE_DISABLE_BACKGROUND_TASKS | 设为1禁用后台任务 |
+| CLAUDE_CODE_SIMPLE | 设为1启用最小化模式（--bare同效） |
+| CLAUDE_CODE_SUBAGENT_MODEL | 覆盖subagent使用的模型 |
+| CLAUDE_ENV_FILE | Shell脚本路径，每次Bash命令前source（用于virtualenv持久化） |
+| CLAUDE_CODE_DISABLE_AUTO_MEMORY | 设为1禁用自动记忆 |
+| CLAUDE_CODE_DISABLE_BACKGROUND_TASKS | 设为1禁用后台任务（含Ctrl+B） |
+| BASH_DEFAULT_TIMEOUT_MS | Bash命令默认超时 |
+| BASH_MAX_TIMEOUT_MS | Bash命令最大超时 |
+| HTTP_PROXY / HTTPS_PROXY | 代理设置 |
+
+**注：** `CLAUDE_PROJECT_DIR` 未在官方环境变量文档中确认，慎用。
 
 ## Memory 系统参考
 

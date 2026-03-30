@@ -2,6 +2,7 @@
 name: git
 description: "Git 操作通用技能。涵盖提交规范、push策略、分支管理等。执行 git commit、git push 或任何 git 操作时自动触发。配置参数见 config.json。"
 user-invocable: true
+allowed-tools: Bash(git:*), Read
 ---
 
 # Git 操作技能

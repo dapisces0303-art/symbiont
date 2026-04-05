@@ -575,3 +575,36 @@ type: user|feedback|project|reference
 ### 什么该存/不该存
 **该存**：用户画像、行为纠正、项目决策、外部资源指向
 **不该存**：代码模式（看代码）、git历史（git log）、调试方案（在代码中）、CLAUDE.md已有的、临时任务状态
+
+---
+
+## Bootstrap 启动流程（内部架构参考）
+
+Claude Code 启动时经历 7 个阶段（来源：社区对内部架构的分析）：
+
+| 阶段 | 内容 |
+|------|------|
+| 1 | **预取副作用**：并行预热 MDM 原始读取、钥匙串、项目扫描 |
+| 2 | **环境守卫**：警告处理 + 环境变量检查 |
+| 3 | **CLI 解析 + Trust Gate**：解析参数，判断是否受信任（此处有信任门） |
+| 4 | **并行加载**：`setup()` + commands/agents 同时加载（无编译依赖） |
+| 5 | **延迟初始化**：Trust Gate 通过后激活 plugin_init / skill_init / mcp_prefetch / session_hooks |
+| 6 | **模式路由**：local / remote / ssh / teleport / direct-connect / deep-link |
+| 7 | **QueryEngine 主循环**：启动 prompt 提交循环 |
+
+**关键意义**：
+- Trust Gate 在 CLI 解析后、延迟初始化前 — 未受信任时 plugin/skill/MCP 不会加载
+- `--bare` 模式跳过发现阶段（stages 4-5），适合最小化启动
+- remote/ssh/teleport/direct-connect/deep-link 是并列的模式分支，不是嵌套关系
+
+## 权限处理器架构（内部参考）
+
+Claude Code 的工具权限系统有三种处理器模式（对应 hooks/toolPermission/ 子系统）：
+
+| 处理器 | 适用场景 | 行为特征 |
+|--------|---------|---------|
+| coordinatorHandler | Coordinator / Orchestrator Agent | 作为调度者，可向下授权给 worker |
+| interactiveHandler | 标准交互式会话 | 弹出权限对话，等待用户确认 |
+| swarmWorker | Agent Teams 中的 Worker 角色 | 继承 coordinator 的授权，减少弹窗 |
+
+**实践意义**：Agent Teams 中 worker 使用 swarmWorker 处理器，这解释了为什么 Teams 模式下 worker agent 权限行为与普通 subagent 不同。

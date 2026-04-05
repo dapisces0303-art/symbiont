@@ -436,12 +436,39 @@ claude -p "query" --output-format json | jq .
 | project | 项目动态/决策 | 学到项目信息时 |
 | reference | 外部资源指向 | 发现外部资源时 |
 
+### 内部机制
+- **MEMORY.md 是索引**：前200行每次加载，作为召回入口
+- **相关性检索**：不是全量加载所有记忆文件，而是根据当前对话的相关性按需召回
+- **时间衰减**：旧记忆在检索时权重会降低；超过 `cleanupPeriodDays`（默认30天）的记忆会被自动清理
+- **团队记忆**：Agent Teams 模式下有独立的团队共享记忆路径，与个人记忆分开
+- 每个记忆是独立md文件，有frontmatter（name/description/type必填）
+
 ### 管理
 ```bash
 /memory              # 打开记忆编辑器
 ```
-- MEMORY.md是索引，前200行每次加载
-- 每个记忆是独立md文件，有frontmatter
+
+## 官方内置技能（Bundled Skills）
+
+以下是 Claude Code 原生内置的技能（无需用户安装，`/skillname` 即可触发）：
+
+| 技能名 | 用途 |
+|--------|------|
+| loop | 循环执行命令（会话内轮询） |
+| schedule（scheduleRemoteAgents）| 云端定时任务（关机也能跑） |
+| update-config | 通过自然语言配置 settings.json / hooks |
+| claude-api | 调用 Anthropic API / Agent SDK |
+| claude-in-chrome | 浏览器自动化集成 |
+| keybindings | 自定义快捷键（~/.claude/keybindings.json） |
+| simplify | 审查代码冗余并重构简化 |
+| debug | 交互式调试辅助 |
+| verify / verifyContent | 验证工作成果是否符合预期 |
+| remember | 将当前对话的关键信息持久化到记忆 |
+| stuck | 当陷入困境时寻求分析和突破 |
+| batch | 批量并行执行多个独立任务 |
+| skillify | 将重复工作流自动生成为新技能 |
+
+*来源：社区对 Claude Code 内部架构的分析（claw-code），官方未完整公开列表。*
 
 ## 能力索引（知道有什么 → 用到时详查 → 详查后沉淀到本文件的对应章节）
 

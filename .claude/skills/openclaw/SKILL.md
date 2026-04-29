@@ -270,6 +270,32 @@ for i in 1 2 3; do sleep 2 && openclaw cron list --token $OPENCLAW_GATEWAY_TOKEN
 - 嵌套深度最多2层
 - 60分钟后自动存档
 
+## 平台近期更新（2026.3 → 2026.4，已核实 2026-04-29）
+
+### 安全硬化（必看）
+2026.3 起的多个版本聚焦于 privilege containment、workspace 完整性、网络防御、跨组件信任。**生产/多用户环境视为必需升级**。
+- **Host environment sanitization**：OpenClaw 现在屏蔽一组特定的环境变量被 untrusted workspace 注入或覆盖。如果分身依赖某些自定义 env，部署前需 review 是否在 sanitize 黑名单内。
+- 影响：systemd service 中通过 `Environment=` / `EnvironmentFile=` 注入的密钥不受影响（来自 trusted 源）。但 workspace 内 `.env` 文件不再覆盖系统层级。
+
+### 模型催化
+- **DeepSeek V4 Flash / V4 Pro** 进入 bundled catalog，**V4 Flash 成为新装的 onboarding 默认**。
+- 当前彗行用火山（包月不限量）—— DeepSeek V4 Flash 可作为火山降级时的 fallback 候选，需评估 function calling 兼容性（火山的 cron/apply_patch 不支持，DeepSeek 表现需测试）。
+
+### CLI 迁移工具
+```bash
+openclaw migrate plan          # 预览迁移
+openclaw migrate --dry-run     # 干跑
+openclaw migrate --json        # 结构化输出
+# 内置 Claude importer 可从 Claude Desktop 配置迁入凭证
+```
+迁移前会自动备份。
+
+### 插件
+- **Google Meet** bundled 插件：personal Google auth + Chrome/Twilio 实时通道 + 出席/转录/会议笔记 artifact。当前彗行不需要。
+
+### 方向性变化
+重点是**运维可见 / 可信赖**，不是堆功能。改造分身时优先考虑健康监控、日志可追溯、安全沙箱配置。
+
 ## 故障排查
 
 | 现象 | 原因 | 解决 |

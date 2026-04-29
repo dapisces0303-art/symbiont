@@ -146,25 +146,23 @@ Agent(Explore)            # Subagent权限
 
 ## Hooks 系统
 
-### 事件类型（共27种，以下为常用核心事件）
+### 事件类型（共29种，常用速览）
 | 事件 | 触发时机 | 可阻止 |
 |------|---------|--------|
-| SessionStart | 会话开始/恢复 | ✓ |
+| SessionStart | 会话开始/恢复 | ✗ |
 | UserPromptSubmit | 用户提交前 | ✓ |
 | PreToolUse | 工具执行前 | ✓ |
-| PostToolUse | 工具成功后（exit 2仅反馈给Claude，不阻止） | ✗ |
+| PostToolUse | 工具成功后 | ✓ |
+| PostToolUseFailure | 工具失败后（block 可截断错误） | ✓ |
 | PermissionRequest | 权限对话出现 | ✓ |
-| Stop | Claude停止响应 | ✓ |
-| SubagentStop | 子代理完成 | ✓ |
-| SubagentStart | 子代理启动（exit 2非阻止） | ✗ |
-| TeammateIdle | 团队成员空闲 | ✓ |
-| TaskCreated | 任务创建 | ✓ |
-| TaskCompleted | 任务完成 | ✓ |
-| ConfigChange | 配置变化 | ✓ |
-| Notification | 通知发出 | ✗ |
-| SessionEnd/StopFailure | 会话结束/API错误 | ✗ |
+| PermissionDenied | auto 模式拒绝时（可让模型 retry） | ✗ |
+| PreCompact / PostCompact | 上下文压缩前后（PreCompact 可阻止） | ✓/✗ |
+| CwdChanged | 工作目录变化 | ✗ |
+| FileChanged | 监视文件变化（matcher 用字面文件名） | ✗ |
+| Stop | Claude 停止响应 | ✓ |
+| SubagentStop / TeammateIdle | 子代理或队友完成/空闲 | ✓ |
 
-完整27种事件见reference.md。
+完整 29 种事件 + `if` 条件字段语法见下文"能力索引"段落。
 
 ### 配置格式
 ```json
@@ -337,25 +335,37 @@ claude -r                 # 交互式选择
 claude -w feature         # Worktree隔离
 ```
 
-### 斜杠命令速查
+### 斜杠命令速查（已对齐 v2.1.123）
 | 命令 | 功能 |
 |------|------|
 | /resume, /continue | 恢复会话 |
 | /rename <name> | 重命名会话 |
 | /clear, /reset | 清除历史 |
 | /compact [focus] | 压缩context |
+| /recap | 回到会话时显示离开期间发生了什么（v2.1.108+） |
 | /context | 查看context使用 |
-| /cost | 查看token统计 |
+| /usage | token+成本统计（合并旧 /cost+/stats，v2.1.118+） |
 | /config | 设置界面 |
 | /memory | 编辑记忆 |
 | /mcp | MCP管理 |
 | /hooks | 查看hooks |
 | /agents | 管理subagent |
+| /skills | 查看可用 skills（v2.1.121+ 支持 type-to-filter 搜索） |
 | /plan | 进入计划模式 |
 | /diff | 交互式diff |
 | /model [name] | 切换模型 |
-| /fast | 切换快速模式 |
+| /effort [low\|medium\|high\|xhigh\|max] | 努力级别滑块（v2.1.111+） |
+| /tui [fullscreen] | 切换全屏无闪烁渲染（v2.1.110+） |
+| /focus | 切换 focus 视图（仅显示 prompt+工具摘要+回复） |
+| /theme | 选/编辑主题（v2.1.114+ 支持 custom themes） |
+| /fast | 切换快速模式（Opus 4.6） |
 | /export [file] | 导出会话 |
+| /powerup | 交互式新功能演示（v2.1.90+） |
+| /ultrareview [PR#] | 云端多 agent 并行代码审查（v2.1.111+ public preview） |
+| /security-review | 当前分支待提交变更的安全审查 |
+| /team-onboarding | 把当前 Claude Code 用法打包成 teammate 引导（v2.1.101+） |
+| /autofix-pr | 终端开关 PR 自动修复（v2.1.92+ 区间） |
+| /less-permission-prompts | 扫描历史生成权限白名单（v2.1.111+） |
 
 ## CLI 完整参数
 
@@ -448,57 +458,118 @@ claude -p "query" --output-format json | jq .
 /memory              # 打开记忆编辑器
 ```
 
-## 官方内置技能（Bundled Skills）
+## 官方内置技能（Bundled Skills，已核实 2026-04-29）
 
-以下是 Claude Code 原生内置的技能（无需用户安装，`/skillname` 即可触发）：
+以下是 Claude Code 当前会话实际可见的内置技能（系统加载时自动列出）。每次会话注入的 system reminder 是真实来源，下表反映 2.1.123 的现状：
 
 | 技能名 | 用途 |
 |--------|------|
-| loop | 循环执行命令（会话内轮询） |
-| schedule（scheduleRemoteAgents）| 云端定时任务（关机也能跑） |
-| update-config | 通过自然语言配置 settings.json / hooks |
-| claude-api | 调用 Anthropic API / Agent SDK |
-| claude-in-chrome | 浏览器自动化集成 |
-| keybindings | 自定义快捷键（~/.claude/keybindings.json） |
+| init | 为代码库初始化 CLAUDE.md（带文档扫描） |
+| review | 审查一个 pull request |
+| security-review | 对当前分支待提交变更做安全审查 |
 | simplify | 审查代码冗余并重构简化 |
-| debug | 交互式调试辅助 |
-| verify / verifyContent | 验证工作成果是否符合预期 |
-| remember | 将当前对话的关键信息持久化到记忆 |
-| stuck | 当陷入困境时寻求分析和突破 |
-| batch | 批量并行执行多个独立任务 |
-| skillify | 将重复工作流自动生成为新技能 |
+| update-config | 自然语言配置 settings.json / hooks / permissions |
+| keybindings-help | 自定义快捷键 `~/.claude/keybindings.json` |
+| fewer-permission-prompts | 扫描历史并生成 settings.json 白名单 |
+| loop | 会话内循环执行命令（支持 self-paced 模式） |
+| schedule | 云端定时 routines（关机也能跑） |
+| claude-api | Anthropic API / SDK 开发与版本迁移 |
+| skill-creator | 创建/优化技能、运行评估、基准测试 |
 
-*来源：社区对 Claude Code 内部架构的分析（claw-code），官方未完整公开列表。*
+**核实方法**：每次会话开始时系统会通过 `<system-reminder>` 注入当前可用 skills 列表，以那份为准。本表仅供方向性参考，不要作为权威源。
 
 ## 能力索引（知道有什么 → 用到时详查 → 详查后沉淀到本文件的对应章节）
 
-### Hook 完整事件类型（27种，已核实）
-| 事件 | 触发时机 | 可阻止 |
-|------|---------|--------|
-| SessionStart | 会话开始/恢复（matcher: startup/resume/clear/compact） | ✓ |
-| SessionEnd | 会话终止（observability only） | ✗ |
-| InstructionsLoaded | CLAUDE.md/rules加载时（observability only） | ✗ |
-| UserPromptSubmit | 用户提交prompt时 | ✓ |
-| PreToolUse | 工具执行前（matcher: 工具名） | ✓ |
-| PostToolUse | 工具成功后（exit 2仅反馈Claude，不阻止） | ✗ |
-| PostToolUseFailure | 工具失败后 | ✗ |
-| PermissionRequest | 权限对话出现时 | ✓ |
-| Stop | Claude完成响应时 | ✓ |
-| StopFailure | 响应因API错误终止（exit code忽略） | ✗ |
-| SubagentStart | 子Agent启动（exit 2非阻止） | ✗ |
-| SubagentStop | 子Agent完成 | ✓ |
-| PreCompact/PostCompact | 上下文压缩前后（matcher: manual/auto） | ✗ |
-| Notification | 通知发出时 | ✗ |
-| TeammateIdle | Agent团队成员即将空闲 | ✓ |
-| TaskCreated | 任务创建时（TaskCreate工具） | ✓ |
-| TaskCompleted | 任务标记完成时 | ✓ |
-| ConfigChange | 配置文件变更时（policy_settings不可阻止） | ✓ |
-| CwdChanged | 工作目录变化 | ✗ |
-| FileChanged | 监视文件变化（matcher: 文件名basename） | ✗ |
-| WorktreeCreate | 工作树创建 | ✓ |
-| WorktreeRemove | 工作树删除 | ✗ |
-| Elicitation | MCP请求用户输入时 | ✓ |
-| ElicitationResult | 用户响应MCP请求后 | ✓ |
+### Hook 完整事件类型（29种，已核实 2026-04-29）
+
+| 事件 | matcher | 可阻止 | 支持`if` | 触发时机 |
+|------|--------|:------:|:------:|---------|
+| SessionStart | `startup`/`resume`/`clear`/`compact` | ✗ | ✗ | 会话开始/恢复 |
+| Setup | `init`/`maintenance` | ✗ | ✗ | `--init-only` 或 `-p --init/--maintenance` |
+| SessionEnd | exit 原因 | ✗ | ✗ | 会话终止（observability） |
+| InstructionsLoaded | 加载原因 | ✗ | ✗ | CLAUDE.md/rules 加载时 |
+| UserPromptSubmit | — | ✓ | ✓ | 用户提交 prompt |
+| UserPromptExpansion | 命令名 | ✓ | ✓ | 斜杠命令展开时 |
+| PreToolUse | 工具名 | ✓ | ✓ | 工具执行前 |
+| PostToolUse | 工具名 | ✓ | ✓ | 工具成功后 |
+| PostToolUseFailure | 工具名 | ✓ | ✓ | 工具失败后（block 可截断错误不传给 Claude） |
+| PostToolBatch | — | ✓ | ✗ | 一批并行工具调用之后 |
+| PermissionRequest | 工具名 | ✓ | ✓ | 权限对话出现时 |
+| PermissionDenied | 工具名 | ✗ | ✓ | auto 模式分类器拒绝时（可返回 `{retry:true}`） |
+| Stop | — | ✓ | ✗ | Claude 响应完成时 |
+| StopFailure | error 类型 | ✗ | ✗ | 因 API 错误终止 |
+| PreCompact | `manual`/`auto` | ✓ | ✗ | 压缩前（block 可阻止压缩） |
+| PostCompact | `manual`/`auto` | ✗ | ✗ | 压缩后 |
+| CwdChanged | — | ✗ | ✗ | 工作目录变化（cd） |
+| FileChanged | 字面文件名 `.envrc\|.env` | ✗ | ✗ | 监视文件变化 |
+| Notification | 通知类型 | ✗ | ✗ | 通知发出时 |
+| SubagentStart | agent 类型 | ✗ | ✗ | 子 Agent 启动 |
+| SubagentStop | agent 类型 | ✗ | ✗ | 子 Agent 完成 |
+| TeammateIdle | — | ✓ | ✗ | Agent 团队成员空闲 |
+| TaskCreated | — | ✓ | ✗ | TaskCreate 创建任务时 |
+| TaskCompleted | — | ✓ | ✗ | 任务标记完成时 |
+| ConfigChange | source（policy 不可阻止） | ✓ | ✗ | 配置文件变更 |
+| WorktreeCreate | — | ✓ | ✗ | worktree 创建中 |
+| WorktreeRemove | — | ✗ | ✗ | worktree 删除中 |
+| Elicitation | MCP server 名 | ✓ | ✗ | MCP 请求用户输入 |
+| ElicitationResult | MCP server 名 | ✓ | ✗ | 用户响应 MCP 请求后 |
+
+#### Matcher 语法
+- `"*"` / `""` / 省略 → 匹配全部
+- 仅字母数字下划线 + `|` → 精确串或竖线列表，如 `Bash` 或 `Edit|Write`
+- 含其他字符 → JS 正则，如 `^Notebook`、`mcp__memory__.*`
+
+#### `if` 条件字段（v2.1.85+）
+
+仅在工具相关事件（PreToolUse/PostToolUse/PostToolUseFailure/PermissionRequest/PermissionDenied/UserPromptSubmit/UserPromptExpansion）支持。
+**只能放一个权限规则，不支持 `&&` / `||` / 列表。**
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{
+        "type": "command",
+        "if": "Bash(rm -rf *)",
+        "command": ".claude/hooks/block-destructive.sh"
+      }]
+    }],
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{
+        "type": "command",
+        "if": "Edit(*.ts)",
+        "command": "./scripts/lint-typescript.sh"
+      }]
+    }]
+  }
+}
+```
+
+Bash 规则匹配每个子命令（先剥离前导 `VAR=value`）；文件工具规则按 glob 匹配 file_path。
+
+#### 常用决策返回
+
+```json
+// PermissionDenied 让模型重试
+{"hookSpecificOutput": {"hookEventName": "PermissionDenied", "retry": true}}
+
+// PostToolUseFailure 截断错误并附加上下文
+{"decision": "block", "reason": "...", "hookSpecificOutput": {"hookEventName": "PostToolUseFailure", "additionalContext": "..."}}
+
+// PreCompact 阻止压缩
+{"decision": "block", "reason": "Wait for pending tasks"}
+```
+
+#### Hook 通用字段
+| 字段 | 必填 | 说明 |
+|------|:----:|------|
+| `type` | ✓ | `command` / `http` / `mcp_tool` / `prompt` / `agent` |
+| `if` | ✗ | 权限规则（仅工具事件） |
+| `timeout` | ✗ | 秒，默认 600（command）/ 30（prompt）/ 60（agent） |
+| `statusMessage` | ✗ | hook 运行时的 spinner 文案 |
+| `once` | ✗ | 仅 skills/agents 类型；session 内只跑一次 |
 
 ### 权限模式（6种）
 | 模式 | 行为 |
@@ -563,18 +634,43 @@ claude -p "query" --output-format json | jq .
 | MCP工具太多吃context | /mcp检查成本，禁用不用的 |
 | 在对话中说规则（压缩后丢失） | 写入CLAUDE.md |
 
-## 环境变量
+## 环境变量（已对齐 v2.1.123）
 
+### 通用控制
 | 变量 | 说明 |
 |------|------|
-| CLAUDE_CODE_EFFORT_LEVEL | 努力级别 |
-| CLAUDE_AUTOCOMPACT_PCT_OVERRIDE | 压缩阈值(%) |
-| ANTHROPIC_MODEL | 模型覆盖 |
-| CLAUDE_CODE_SUBAGENT_MODEL | 子agent模型覆盖 |
-| CLAUDE_CODE_DISABLE_AUTO_MEMORY | 禁用自动记忆 |
-| CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS | 启用Agent Teams |
-| BASH_DEFAULT_TIMEOUT_MS | Bash默认超时(ms) |
-| DEBUG | 调试类别(api,hooks) |
+| `CLAUDE_CODE_EFFORT_LEVEL` | 努力级别 low/medium/high/xhigh/max |
+| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | 自动压缩阈值(%) |
+| `ANTHROPIC_MODEL` | 主模型覆盖 |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | 子 agent 模型覆盖 |
+| `CLAUDE_CODE_DISABLE_AUTO_MEMORY` | 禁用自动记忆 |
+| `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` | 启用 Agent Teams |
+| `BASH_DEFAULT_TIMEOUT_MS` | Bash 默认超时(ms) |
+| `DEBUG` | 调试类别(api,hooks) |
+
+### 渲染与体验（v2.1.89+）
+| 变量 | 说明 |
+|------|------|
+| `CLAUDE_CODE_NO_FLICKER` | 设 1 启用 alt-screen 渲染 + 虚拟滚动 |
+
+### 缓存控制（v2.1.108+）
+| 变量 | 说明 |
+|------|------|
+| `ENABLE_PROMPT_CACHING_1H` | 设 1 开启 1 小时 prompt cache TTL（默认 5 分钟） |
+
+### 子 Agent / 工作流（v2.1.117+）
+| 变量 | 说明 |
+|------|------|
+| `CLAUDE_CODE_FORK_SUBAGENT` | 外部构建启用 forked subagent |
+
+### 集成相关
+| 变量 | 说明 |
+|------|------|
+| `CLAUDE_CODE_PERFORCE_MODE` | Perforce 工作流（添加 `p4 edit` 提示，v2.1.98+） |
+| `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE` | 离线环境保留 marketplace 缓存（v2.1.90+） |
+| `CLAUDE_CODE_USE_MANTLE` | 通过 Mantle 走 Bedrock（v2.1.94+） |
+| `ANTHROPIC_BEDROCK_SERVICE_TIER` | Bedrock service tier 选择（v2.1.122+） |
+| `ANTHROPIC_DEFAULT_*_MODEL_SUPPORTS` | 覆盖 effort/thinking 能力检测（v2.1.84+） |
 
 ## 详细参考
 

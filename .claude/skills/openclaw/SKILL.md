@@ -33,10 +33,19 @@ description: "OpenClaw AI Agent 平台完整操作技能。涵盖服务器管理
 
 ## 服务器连接
 
+**2026-04-29 起仅密钥登录，密码登录已被服务器禁用。**
+
+参数（含密钥路径）见：[server-proxy/instances/openclaw-server.env](../server-proxy/instances/openclaw-server.env)
+
 ```bash
-# SSH连接（密码见 server-proxy/instances/openclaw-server.env）
-sshpass -p '<SSH_PASS>' ssh -o StrictHostKeyChecking=no <ssh_user>@<server.ip> "<命令>"
+# 加载实例参数
+source .claude/skills/server-proxy/instances/openclaw-server.env
+
+# SSH 连接（首次需 chmod 600 $SSH_KEY）
+ssh -i $SSH_KEY -o StrictHostKeyChecking=no $SSH_USER@$SERVER "<命令>"
 ```
+
+私钥文件 `claude/claude-key.pem` 已加入 `.gitignore`（`*.pem` 通配），禁止提交。
 
 ## 同步机制（Git-based）
 
@@ -56,7 +65,8 @@ sshpass -p '<SSH_PASS>' ssh -o StrictHostKeyChecking=no <ssh_user>@<server.ip> "
 # 一键同步：push本地变更 + 触发服务器pull
 # 步骤1：确保本地已push（git技能处理）
 # 步骤2：SSH触发服务器同步
-sshpass -p '<SSH_PASS>' ssh -o StrictHostKeyChecking=no <ssh_user>@<server.ip> \
+source .claude/skills/server-proxy/instances/openclaw-server.env
+ssh -i $SSH_KEY -o StrictHostKeyChecking=no $SSH_USER@$SERVER \
   "cd /root/me && git pull && bash deploy.sh"
 ```
 

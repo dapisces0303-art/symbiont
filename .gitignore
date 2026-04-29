@@ -23,6 +23,9 @@ Thumbs.db
 # === 敏感文件（含密钥/密码，禁止提交）===
 openclaw/gateway/openclaw.json
 .claude/skills/server-proxy/instances/*.env
+*.pem
+*.key
+claude/claude-key*
 
 # === 二进制文件 ===
 *.xmind

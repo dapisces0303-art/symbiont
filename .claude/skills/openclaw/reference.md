@@ -366,3 +366,139 @@ openclaw logs --follow    # 追踪日志
 4. **心跳消耗token**：每30分钟一次，使用火山引擎（免费）不影响成本
 5. **sessions_spawn成本**：Claude模型的spawn每次工具调用都是付费请求，需严格控制
 6. **AGENTS.md默认模板7809字符**：如需精简可自定义替换
+## OpenClaw 升级踩坑（CRITICAL）
+
+**核心教训：OpenClaw 升级会改配置 schema 和默认部署形态，旧配置块即使语法合法也可能被新版静默忽略**。2026-04-29 14:45 升级到 2026.4.26 同时撞上了两个坑，上午能用、下午整套飞书 outbound 全停。
+
+### 坑 1：双 systemd 抢端口
+
+升级在某个版本附带了**用户级 systemd 单元** `~/.config/systemd/user/openclaw-gateway.service`，与系统级 `/etc/systemd/system/openclaw.service` 同时 enabled，都监听 `127.0.0.1:18789`：
+
+```
+用户级 systemd (PID 1056) ──> openclaw-gateway.service (enabled) ──> 占住 18789 ✓
+系统级 systemd (PID 1)    ──> openclaw.service (enabled)         ──> EADDRINUSE 反复挂 ✗
+```
+
+健康检查 `/healthz` 仍然 `{"ok":true}`（用户级实例在响应），但 `systemctl status openclaw` 显示 `restart counter is at 40+`，飞书消息时通时不通。
+
+**诊断**：
+```bash
+# 1. 确认是不是双 systemd
+ss -ltnp | grep 18789                              # 看占用进程的 PID
+ps -fp <PID>                                        # 看 PPID — 1=systemd系统级，1056等=systemd --user
+systemctl --user list-unit-files | grep openclaw   # 用户级单元清单
+ls ~/.config/systemd/user/ | grep openclaw         # 物理单元文件
+systemctl show openclaw -p NRestarts                # NRestarts 飙升即坐实
+```
+
+**修复**（保留系统级，禁掉用户级）：
+```bash
+XDG_RUNTIME_DIR=/run/user/0 systemctl --user disable --now openclaw-gateway.service
+systemctl restart openclaw
+```
+
+### 坑 2：飞书 channel 配置位置迁移
+
+新版 (2026.4.26) 飞书 plugin 源码 `isFeishuConfigured(cfg)` 直接读 `cfg.channels?.feishu`，**不再读** `plugins.entries.feishu.config`。配置位置变化：
+
+| 版本 | 飞书账号配置路径 |
+|------|------------------|
+| 旧版（2026.4.25 及之前） | `plugins.entries.feishu.config.accounts.<id>.*` |
+| 新版（2026.4.26+） | `channels.feishu.accounts.<id>.*` |
+
+旧配置块不会自动迁移，新版找不到 `channels.feishu` 就跳过 outbound 装配，错误特征：
+
+```
+ERROR [gateway/heartbeat] heartbeat failed: Outbound not configured for channel: feishu
+WARN  [gateway/delivery-recovery] Delivery <uuid> hit permanent error — moving to failed/: Outbound not configured for channel: feishu
+```
+
+`openclaw doctor` 直接告诉你：`Feishu: not configured`。
+`openclaw channels capabilities --channel feishu` 显示 `Status: not configured, enabled`。
+
+**修复**（用 `openclaw config set` 走官方校验，不要 jq 手改）：
+```bash
+openclaw config set channels.feishu '{
+  "enabled": true,
+  "defaultAccount": "default",
+  "accounts": {
+    "default": {
+      "enabled": true,
+      "name": "彗行",
+      "appId": "<app_id>",
+      "appSecret": "<app_secret>",
+      "domain": "feishu",
+      "connectionMode": "websocket"
+    }
+  }
+}' --strict-json
+
+openclaw config validate          # 看到 "Config valid" 才算通过
+systemctl restart openclaw
+```
+
+**字段速查（飞书 channel.feishu.accounts.<id>，源码 schema 验证）**：
+- `appId` / `appSecret`：必需
+- `domain`: `"feishu"` 或 `"lark"` 或 URI
+- `connectionMode`: `"websocket"` 或 `"webhook"`
+- **`verificationToken` / `encryptKey`：仅 webhook 模式必需，websocket 模式不要**（源码：webhook 才校验这两个）
+- `renderMode` / `streaming` / `replyInThread` / `typingIndicator`：可选
+
+### 升级后健康巡检 SOP
+
+每次 OpenClaw 升级（手动或自动）后，必跑这一套：
+
+```bash
+# 1. 单实例验证（无双systemd）
+ss -ltnp | grep 18789
+systemctl --user list-unit-files 2>/dev/null | grep openclaw  # 应该没有，或全部 disabled
+
+# 2. 服务健康
+systemctl show openclaw -p NRestarts,ActiveEnterTimestamp     # NRestarts应为0
+curl -fsS http://127.0.0.1:18789/healthz
+curl -fsS http://127.0.0.1:18789/readyz                       # ready=true & failing=[]
+
+# 3. doctor 全量诊断（关键！会列出 "<channel>: not configured" 等）
+openclaw doctor
+openclaw plugins doctor
+
+# 4. channel 实战状态（对每个使用中的 channel）
+openclaw channels list                                         # "Chat channels:" 下要有条目
+openclaw channels status                                       # "enabled, configured, running"
+openclaw channels capabilities --channel feishu                # "Probe: ok"
+
+# 5. 端到端发消息验证
+openclaw message send --channel feishu --target "<user_id>" --message "升级巡检"
+# 期望输出：✅ Sent via Feishu. Message ID: om_xxx
+```
+
+### 自助恢复工具速查
+
+升级翻车不要凭直觉手改 JSON，OpenClaw 自带的工具是首选：
+
+| 命令 | 用途 |
+|------|------|
+| `openclaw doctor` | 整机健康诊断（会显式列出 channel 是否 configured） |
+| `openclaw plugins doctor` | plugin 加载问题 |
+| `openclaw plugins inspect <id>` | 单个 plugin 详情（status/source/origin/version） |
+| `openclaw config validate` | schema 校验当前配置 |
+| `openclaw config set <path> <value> [--strict-json]` | 走官方校验写入（替代手改 jq） |
+| `openclaw config get <path>` | 读取配置项 |
+| `openclaw config schema` | 打印完整 JSON schema |
+| `openclaw channels list / status / capabilities` | channel 配置/连通性/能力 |
+| `openclaw channels add --channel <name> ...` | 非交互注册 channel account |
+| `openclaw message send --channel <name> --target <id> --message <text>` | 端到端发测试消息 |
+
+### 关键文件位置（排障速查）
+
+| 路径 | 作用 |
+|------|------|
+| `~/.openclaw/openclaw.json` | 主配置（含密钥） |
+| `~/.openclaw/openclaw.json.bak*` | 自动备份链 |
+| `~/.openclaw/openclaw.json.last-good` | OpenClaw 自动维护的"上次成功加载"快照，reload 失败时自动回滚到此 |
+| `~/.openclaw/openclaw.json.clobbered.<ts>` | 被判定 invalid 的写入会被隔离到这里（不丢） |
+| `~/.openclaw/logs/config-audit.jsonl` | 配置变更/读取审计日志（含 `suspicious:[]` 字段） |
+| `~/.openclaw/plugins/installs.json` | plugin 安装记录（含 manifest 路径、enabled、startup 配置） |
+| `/tmp/openclaw/openclaw-<YYYY-MM-DD>.log` | 详细 JSON 日志（journalctl 看不到的 ERROR/WARN 在这里） |
+| `/usr/lib/node_modules/openclaw/dist/extensions/<id>/` | plugin 源码（升级时间戳即升级时间） |
+

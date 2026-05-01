@@ -315,12 +315,20 @@ openclaw migrate --json        # 结构化输出
 | SOUL.md被截断 | 超过bootstrapMaxChars | 增大限额或精简 |
 | web_search不可用 | 搜索引擎被墙 | 使用 server-proxy 技能配置代理 |
 | 配置被gateway自动覆盖 | gateway检测变更自动添加字段 | 修改后检查实际配置 |
+| 手改 openclaw.json 启动后被还原 | reload 时 schema 校验未过 → 写入 `*.clobbered.<ts>` 隔离，从 `last-good` 恢复 | 改用 `openclaw config set <path> <value>` 走官方校验通道；查 `~/.openclaw/logs/config-audit.jsonl` 看 `suspicious:["reload-invalid-config"]` 记录 |
+| systemd 反复重启 EADDRINUSE 18789 | 用户级 `systemd --user` 与系统级 systemd 都 enabled 了 openclaw-gateway，互抢端口（`NRestarts` 飙升） | `XDG_RUNTIME_DIR=/run/user/0 systemctl --user disable --now openclaw-gateway.service` 后再 `systemctl restart openclaw` |
+| 飞书早上能用、升级后突然 "Outbound not configured for channel: feishu" | OpenClaw 升级时把飞书 channel 配置 schema 从 `plugins.entries.feishu.config` 迁到 `channels.feishu`，旧块仍在但新版不读 | 见 [reference.md «OpenClaw 升级踩坑»](reference.md#openclaw-升级踩坑critical) |
+| **任何 OpenClaw 升级后行为异常** | 升级常改 schema/默认部署形态，旧配置可能被静默忽略 | 见 [reference.md «OpenClaw 升级踩坑»](reference.md#openclaw-升级踩坑critical) — 含双 systemd 抢端口、channels schema 迁移、升级后巡检 SOP、自助恢复工具速查、关键文件位置 |
 | 人格文件更新后分身无感知 | symlink指向workspace外部被静默忽略 | deploy.sh必须用cp复制，不能用ln符号链接 |
 | bootstrap文件未注入 | OpenClaw只认workspace内的真实文件 | 确保文件是cp复制而非symlink |
 
 ```bash
 # 日志关键词速查
 journalctl -u openclaw --no-pager | grep -i "error\|cron\|truncat\|dispatch\|deliver"
+
+# 详细 JSON 日志（启动期 channel/sidecar 的 ERROR/WARN 在这里才能看到）
+ls /tmp/openclaw/openclaw-$(date +%F).log
+grep -E '"logLevelName":"(ERROR|WARN)"' /tmp/openclaw/openclaw-$(date +%F).log | tail -20
 ```
 
 ## 操作检查清单
@@ -333,9 +341,11 @@ journalctl -u openclaw --no-pager | grep -i "error\|cron\|truncat\|dispatch\|del
 
 ### 修改配置
 1. 本地修改 `openclaw/gateway/openclaw.json.template`（模板）
-2. SSH 到服务器修改 `~/.openclaw/openclaw.json`（含真实密钥）
+2. SSH 到服务器，**优先用 `openclaw config set <path> <value> [--strict-json]`** 走官方 schema 校验通道
+   - 直接 jq 手改 `~/.openclaw/openclaw.json` 在新版会被 reload 校验拒绝、写入 `*.clobbered.<ts>` 隔离、自动从 `last-good` 回滚（详见故障排查表）
+   - 写入后跑 `openclaw config validate`，看到 `Config valid` 才算过
 3. 重启服务：`systemctl restart openclaw`
-4. 检查配置是否被gateway自动修改
+4. 用 `openclaw doctor` + `openclaw channels status` 验证生效
 
 ### 创建定时任务
 1. SSH到服务器

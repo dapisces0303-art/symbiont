@@ -25,13 +25,15 @@
 
 ## 模型配置
 
-| 用途 | 模型 | Provider | 成本 |
-|------|------|----------|------|
-| 主Agent(彗行) | claude-sonnet-4-6 | 蓝移API | 低 |
-| 复杂任务spawn | claude-opus-4-6 | 蓝移API | 高（按需） |
-| light Agent | ark-code-latest | 火山引擎 | ¥40/月 |
+| 用途 | 模型 | Provider | 协议 | 成本 |
+|------|------|----------|------|------|
+| 主Agent(彗行) / 默认 | volcengine/glm-5.1 | 火山引擎 | anthropic-messages | 包月 |
+| compaction / subagents | volcengine/glm-5.1 | 火山引擎 | anthropic-messages | 包月 |
+| light Agent | volcengine/glm-5.1 | 火山引擎 | anthropic-messages | 包月 |
+| 备用-多模态 | lanyi/claude-sonnet-4-6, claude-opus-4-6 | 蓝移API | openai-completions | 按量 |
 
-**蓝移API**：`http://1.95.142.151:3000/v1`，OpenAI兼容格式，后台：`http://1.95.142.151:3000/console`
+**火山引擎**：`https://ark.cn-beijing.volces.com/api/coding`，Anthropic 兼容格式（Coding 套餐含 glm-5.1 / doubao-seed-2.0 系列）
+**蓝移API**：`http://1.95.142.151:3000/v1`，OpenAI 兼容格式，后台：`http://1.95.142.151:3000/console`
 
 ## 关键路径
 
@@ -56,14 +58,14 @@
 | 飞书 | OpenClaw内置插件 | appId: `cli_a931163099b81cd2`，WebSocket |
 | 钉钉 | 自研桥接服务 | [channels/dingtalk/README.md](channels/dingtalk/README.md) |
 
-## 多Agent架构
+## Agent 架构
 
 ```
-达理(飞书/钉钉) → main(彗行/Sonnet) → 判断复杂度
-                                      ├─ 日常聊天 → 自己直接回答
-                                      ├─ 复杂任务 → spawn Opus 4.6
-                                      └─ 简单通用 → spawn light(火山引擎)
+达理(飞书/钉钉) → main(彗行 · volcengine/glm-5.1)
+                  └─ 所有任务直接处理，不分发其他模型（见 SOUL.md）
 ```
+
+light agent 已在 openclaw.json 保留配置位（`agents.list[].id=light`，模型同主 agent），目前不主动 spawn；蓝移 sonnet/opus 作为火山中断时的人工切换备选。
 
 ## 常用命令
 

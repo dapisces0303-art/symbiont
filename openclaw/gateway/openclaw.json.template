@@ -6,19 +6,22 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "volcengine-plan/ark-code-latest"
+        "primary": "volcengine/glm-5.1"
       },
       "models": {
-        "volcengine-plan/ark-code-latest": {},
+        "volcengine/glm-5.1": {},
+        "volcengine/doubao-seed-2.0-pro": {},
+        "volcengine/doubao-seed-2.0-code": {},
+        "volcengine/doubao-seed-2.0-lite": {},
         "lanyi/claude-sonnet-4-6": {},
         "lanyi/claude-opus-4-6": {}
       },
       "compaction": {
         "mode": "safeguard",
-        "model": "volcengine-plan/ark-code-latest"
+        "model": "volcengine/glm-5.1"
       },
       "subagents": {
-        "model": "volcengine-plan/ark-code-latest",
+        "model": "volcengine/glm-5.1",
         "maxConcurrent": 3
       },
       "bootstrapMaxChars": 15000,
@@ -41,7 +44,7 @@
         "name": "light",
         "workspace": "/root/.openclaw/workspace-light",
         "agentDir": "/root/.openclaw/agents/light/agent",
-        "model": "volcengine-plan/ark-code-latest"
+        "model": "volcengine/glm-5.1"
       }
     ]
   },
@@ -81,6 +84,41 @@
   "models": {
     "mode": "merge",
     "providers": {
+      "volcengine": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/coding",
+        "apiKey": "${VOLCENGINE_API_KEY}",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "glm-5.1",
+            "name": "GLM-5.1 (火山)",
+            "input": ["text"],
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          },
+          {
+            "id": "doubao-seed-2.0-pro",
+            "name": "Doubao Seed 2.0 Pro (火山)",
+            "input": ["text"],
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          },
+          {
+            "id": "doubao-seed-2.0-code",
+            "name": "Doubao Seed 2.0 Code (火山)",
+            "input": ["text"],
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          },
+          {
+            "id": "doubao-seed-2.0-lite",
+            "name": "Doubao Seed 2.0 Lite (火山)",
+            "input": ["text"],
+            "contextWindow": 200000,
+            "maxTokens": 16384
+          }
+        ]
+      },
       "lanyi": {
         "baseUrl": "${LANYI_BASE_URL}",
         "apiKey": "${LANYI_API_KEY}",

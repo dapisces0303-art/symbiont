@@ -1,6 +1,7 @@
 # {{project_name}} — 项目级指令
 
 @{{soul_path}}
+@/Users/dalihuang/IdeaProjects/pisces/me/开发心法/java后端/CLAUDE.md
 
 ## 项目参数
 
@@ -9,6 +10,9 @@
 - **框架**: {{framework}}
 - **数据库**: {{db_type}}
 - **构建命令**: `{{build_command}}`
+
+## 初始化
+- 搜索下有什么插件或技能适合这个项目使用的
 
 ## 工作模式
 

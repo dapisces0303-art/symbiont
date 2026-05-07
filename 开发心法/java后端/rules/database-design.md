@@ -4,6 +4,7 @@ paths:
   - "**/mapper/**"
   - "**/dao/**"
   - "**/entity/**"
+  - "**/model/**"
   - "**/*.sql"
 ---
 

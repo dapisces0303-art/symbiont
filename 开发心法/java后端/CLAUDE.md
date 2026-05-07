@@ -1,0 +1,48 @@
+# Java 后端开发场景
+
+> 沉淀达理 5+ 年 Java 后端实战范式（基于 ygg 低代码平台、Spring Boot、MyBatis-Plus、Maven）。
+
+## 用户画像
+
+- Java 后端开发，使用 Java 8/17/21 + Maven 3.8.5
+- 使用 IntelliJ IDEA 开发
+- 长期维护超大型业务系统（5 大引擎、20K+ commits、5+ 年生命周期）
+
+## 会话管理（IMPORTANT）
+
+- 主题明确后必须主动 `/rename <简短中文描述>`
+
+## 规则索引
+
+### 通用规范（行业最佳实践）
+
+- [`coding-standards.md`](rules/coding-standards.md) — 编码规范（含命名、DDD 分层、接口设计、代码风格）
+- [`database-design.md`](rules/database-design.md) — 数据库设计
+- [`mq-conventions.md`](rules/mq-conventions.md) — MQ 约定
+
+### 达理式架构范式（从 ygg 提炼，跨项目可复用）
+
+- [`达理式-Schema驱动.md`](rules/达理式-Schema驱动.md) — 类型字段 + 多态反序列化，让 schema 即接口
+- [`达理式-DAG引擎.md`](rules/达理式-DAG引擎.md) — 可视化业务用"节点 + 连线 + 配置"三件套
+- [`达理式-节点动作框架.md`](rules/达理式-节点动作框架.md) — 接口 + 模板 + 注册表，承载多类型节点执行
+- [`达理式-组件生命周期.md`](rules/达理式-组件生命周期.md) — 业务对象抽 N 个生命周期方法
+- [`达理式-状态机异步任务.md`](rules/达理式-状态机异步任务.md) — log + MQ + 状态机 + memoization
+
+## 引用方式
+
+具体项目可在自己的 `CLAUDE.md` 加：
+
+```markdown
+@~/IdeaProjects/pisces/me/开发心法/java后端/CLAUDE.md
+```
+
+或按需引单个 rule：
+
+```markdown
+@~/IdeaProjects/pisces/me/开发心法/java后端/rules/达理式-DAG引擎.md
+```
+
+## 持续迭代
+
+发现新范式 / 被达理纠正过的设计 / 重要决策 → 沉淀到本目录。
+触发约定见 [`design-mindset.md` § 沉淀契约](../../.claude/rules/design-mindset.md#沉淀契约critical)。

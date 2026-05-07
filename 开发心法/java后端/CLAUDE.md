@@ -1,18 +1,13 @@
 # Java 后端开发场景
 
 > 沉淀达理 5+ 年 Java 后端实战范式（基于 ygg 低代码平台、Spring Boot、MyBatis-Plus、Maven）。
-
-## 用户画像
-
-- Java 后端开发，使用 Java 8/17/21 + Maven 3.8.5
-- 使用 IntelliJ IDEA 开发
-- 长期维护超大型业务系统（5 大引擎、20K+ commits、5+ 年生命周期）
-
-## 会话管理（IMPORTANT）
-
-- 主题明确后必须主动 `/rename <简短中文描述>`
+> 用户画像与会话管理在用户级 `~/.claude/CLAUDE.md`。
 
 ## 规则索引
+
+### 协作流程（必读）
+
+- [`dev-process-management.md`](rules/dev-process-management.md) — 开发协作模式：核心原则 / 文件职责分工 / 任务状态流转 / 会话流程 / 知识归属判断 / 微服务联调规范
 
 ### 通用规范（行业最佳实践）
 

@@ -8,13 +8,14 @@
 达理一旦说 "沉淀（到）开发心法 / 把这个沉淀过来 / 这个值得沉淀 / 沉淀一下"——
 彗行立刻意识到：**回到本目录，根据当前项目所属的开发场景，迭代或新增对应文件**。
 
-具体动作见 [`design-mindset.md` § 沉淀契约](../.claude/rules/design-mindset.md#沉淀契约critical)。
+具体动作见 `~/.claude/rules/design-mindset.md` § 沉淀契约。
 
 ## 定位
 
 | 层 | 路径 | 装什么 |
 |---|---|---|
-| 个人级 — 跨语言元规则 | `pisces/me/.claude/rules/design-mindset.md` | 高度抽象的设计自觉，每次会话必加载 |
+| **用户级 — 跨语言元规则** | `~/.claude/rules/design-mindset.md` | 高度抽象的设计自觉，所有项目自动注入 |
+| 彗行本体 — 特有规则 | `~/IdeaProjects/pisces/me/.claude/rules/` | 彗行特有：self-awareness / progressive-disclosure |
 | **场景级 — 开发心法** | **本目录** | 特定开发场景的范式、技能、agent，按需引用 |
 | 项目级 — 业务知识 | `<项目>/.claude/` | 该项目特有的业务规则、对接方、运维流程 |
 
@@ -53,6 +54,7 @@
 
 每次重要沉淀加一行，便于回看近期累积。
 
+- **2026-05-07** — 五次重构：**三层上下文整体梳理**。`design-mindset.md` 提到用户级 `~/.claude/rules/`（跨项目自动注入）；`~/.claude/CLAUDE.md` 扩充为完整入口（用户画像 + 会话管理 + 跨项目规则索引 + 彗行本体指针）；`pisces/me/README.md` 全面更新（删除"项目/"等过时引用、补三层定位表、补设计原则）；`开发心法/java后端/CLAUDE.md` 移除冗余的"用户画像/会话管理"段（已在用户级）；从 qt_quant_sys 拷入 `dev-process-management.md` 通用化为 Java 后端协作流程权威源（项目按需 @ 引用）。
 - **2026-05-07** — 四次深读：分析**组件树设计思想**（表单/视图/字段四位一体），融入 `达理式-Schema驱动.md` — 新增"完整实例：组件树"段（Container/Input 层级、IContainerComponent 容器递归、`toJsonField` 数据-UI 二象性）+ "适用边界"段（用户配置 vs 开发者定义判定 + 强适用/不适用清单 + 误用警告）。组件树作为 Schema 驱动的极致形态合并而非新建文件，避免开发心法臃肿。
 - **2026-05-07** — 三次深读 ygg MQ 框架（陈杰堆原版 + 达理 2023-08 起持续改造）提炼**MQ 消息编程模型**：新增 `达理式-MQ消息编程模型.md` — 开发者 4 件事（Mo / @MQSubscriber / 一行 send / 业务幂等）+ 框架兜底 5 件事（序列化 / 事务边界 / 消费幂等 / 持久化告警 / Broker 适配）+ 已知 5 坑公开标注 + 新项目 MVP 实现路径（3 表 + 6 核心类 + 演进 v1→v3）。
 - **2026-05-07** — 二次深读 ygg 提炼**后端编程模型**：新增 `达理式-后端编程模型.md`（总览：Service 5 步模板 / 接口约定 / 异常 / QueryObject / MQ 解耦 等 13 个模型）+ `达理式-命令对象模式.md`（CQRS-like 详解）；命名约定（类前缀/后缀、包结构、模块缩写）补入 `coding-standards.md`。

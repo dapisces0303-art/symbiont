@@ -20,7 +20,13 @@
 - [`database-design.md`](rules/database-design.md) — 数据库设计
 - [`mq-conventions.md`](rules/mq-conventions.md) — MQ 约定
 
-### 达理式架构范式（从 ygg 提炼，跨项目可复用）
+### 达理式后端编程模型（总览 + 详解）
+
+- [`达理式-后端编程模型.md`](rules/达理式-后端编程模型.md) — **总览（必读）**：13 个模型，含 Service 5 步模板 / 接口约定 / 异常 / QueryObject / MQ 解耦 等
+- [`达理式-命令对象模式.md`](rules/达理式-命令对象模式.md) — CQRS-like：CXxx + ABaseCommand + doAction 编排
+- [`达理式-MQ消息编程模型.md`](rules/达理式-MQ消息编程模型.md) — MQ 抽象层：开发者 4 件事 + 框架兜底 + 已知坑 + 新项目实现路径
+
+### 达理式架构范式（5 大引擎从 ygg 提炼）
 
 - [`达理式-Schema驱动.md`](rules/达理式-Schema驱动.md) — 类型字段 + 多态反序列化，让 schema 即接口
 - [`达理式-DAG引擎.md`](rules/达理式-DAG引擎.md) — 可视化业务用"节点 + 连线 + 配置"三件套

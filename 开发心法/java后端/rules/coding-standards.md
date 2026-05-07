@@ -32,8 +32,30 @@ paths:
 - 框架层提供的基础 CRUD 不能作为万能接口，关键业务必须单独提供（如 auditProduct、onlineProduct）
 
 ## 命名
+
+### 通用
 - 抽象类以 `Abstract` 开头；异常类以 `Exception` 结尾；测试类以 `Test` 结尾
 - 包名全小写，单数形式（`com.example.service`，不是 `services`）
+- 模块用 2 字母小写缩写（如 `dev/uc/oc/co/rc/wx`），具体由项目定
+
+### 类前缀/后缀
+
+| 角色 | 形态 | 实例 |
+|---|---|---|
+| Controller | `XxxCtrl` | `DataflowCtrl` |
+| 命令对象（CQRS-like） | `CXxx` | `CDataflowRefreshData` |
+| Service 接口 | `IXxxService` | `IDataflowService` |
+| Service 实现 | `XxxService` | `DataflowService` |
+| Biz | `XxxBiz` | `DataflowBiz` |
+| DAO/Mapper | `XxxDao` / `XxxMapper` | `DataflowDao` |
+| MQ 消息对象 | `XxxMo` | `DevFormDataChangeMo` |
+| MQ Listener | `XxxMsgListener` | `DataflowFormDataOpMsgListener` |
+| 节点/动作实现 | `XxxImpl` | `NoticeWechatImpl` |
+
+### 包结构
+
+模块内按职责分子包：`{ctrl, cmd, biz, dao, mapper, model, service, mq/listener, domain}`
+（`domain` 用于复杂模块的核心业务逻辑，如 dataflow / rpa / workflow）
 
 ## 代码风格
 - 阿里巴巴编程规范

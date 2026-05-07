@@ -54,6 +54,7 @@
 
 每次重要沉淀加一行，便于回看近期累积。
 
+- **2026-05-07** — 七次合并：**模板结构镜像化**。把 `模板/协作过程/claude/` 合入 `模板/java-maven/claude/`，java-maven 顶层散落的 `CLAUDE.md.tpl/settings.json.tpl/agents/skills` 归位到 `java-maven/.claude/` 子目录——模板内 `.claude/` 与 `claude/` 与项目内目录 1:1 对应，整体 `cp -r` 即可启动；新增 `java-maven/README.md`（模板用法 + 目录结构 + 老项目最小接入）；`新项目启动指南.md` 5 步压到 4 步（首步整体拷贝）。
 - **2026-05-07** — 六次新增：**新项目/新需求启动脚手架**。新建 `模板/协作过程/` 通用协作过程骨架（claude/需求/<批次>/ 四个过程文件 .tpl + 原始需求文件 README）；新增 `java后端/新项目启动指南.md`（5 步启动 + 第一次会话 checklist + 老项目最小接入）；`~/.claude/rules/design-mindset.md` 加"启动契约"触发反射。
 - **2026-05-07** — 五次重构：**三层上下文整体梳理**。`design-mindset.md` 提到用户级 `~/.claude/rules/`（跨项目自动注入）；`~/.claude/CLAUDE.md` 扩充为完整入口（用户画像 + 会话管理 + 跨项目规则索引 + 彗行本体指针）；`pisces/me/README.md` 全面更新（删除"项目/"等过时引用、补三层定位表、补设计原则）；`开发心法/java后端/CLAUDE.md` 移除冗余的"用户画像/会话管理"段（已在用户级）；从 qt_quant_sys 拷入 `dev-process-management.md` 通用化为 Java 后端协作流程权威源（项目按需 @ 引用）。
 - **2026-05-07** — 四次深读：分析**组件树设计思想**（表单/视图/字段四位一体），融入 `达理式-Schema驱动.md` — 新增"完整实例：组件树"段（Container/Input 层级、IContainerComponent 容器递归、`toJsonField` 数据-UI 二象性）+ "适用边界"段（用户配置 vs 开发者定义判定 + 强适用/不适用清单 + 误用警告）。组件树作为 Schema 驱动的极致形态合并而非新建文件，避免开发心法臃肿。

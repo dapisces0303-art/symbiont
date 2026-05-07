@@ -1,0 +1,61 @@
+# Java + Maven 项目模板
+
+> 给彗行 AI 团队快速接入新项目的完整脚手架。
+> 模板内 `.claude/` 和 `claude/` 与项目内目录 **1:1 对应**，整体拷贝即可。
+
+## 用法
+
+### 新项目启动
+
+```bash
+# 1. 整体拷贝模板（含 .claude/ 和 claude/）
+cp -r ~/IdeaProjects/pisces/me/开发心法/模板/java-maven/. <项目根>/
+
+# 2. 按 params.json 填充所有 .tpl 文件中的 {{var}}
+#    project_name / jdk_version / framework / build_command / db_* / soul_path
+
+# 3. 把 claude/需求/{{需求名}}/ 中的 {{需求名}} 重命名为实际批次名
+#    例：20260507用户登录优化
+
+# 4. 删除 .tpl 后缀（或由 init 工具自动处理）
+```
+
+### 老项目接入（最小侵入，只要协作过程）
+
+```bash
+cp -r ~/IdeaProjects/pisces/me/开发心法/模板/java-maven/claude <项目根>/
+# 改名 + 删 .tpl 后缀
+# 在项目级 .claude/CLAUDE.md 追加：
+#   @~/IdeaProjects/pisces/me/开发心法/java后端/rules/dev-process-management.md
+```
+
+## 目录结构
+
+```
+java-maven/
+├── README.md                       # 本文件
+├── params.json                     # 参数定义（init 脚本读取）
+├── .claude/                        # → 项目/.claude/（项目级配置）
+│   ├── CLAUDE.md.tpl               # 项目门面：@灵魂 + @开发心法 + 项目参数 + 团队分工
+│   ├── settings.json.tpl           # 权限/模型配置
+│   ├── agents/                     # 5 角色：架构/后端/PM/审查/DB只读
+│   └── skills/                     # 项目数据/调试技能（mysql-query 等）
+└── claude/                         # → 项目/claude/（协作过程文件）
+    └── 需求/{{需求名}}/
+        ├── 原始需求文件/             # 权威源（业务背景/功能清单/架构图/接口契约）
+        └── 过程文件/                 # 4 个协作过程文件
+            ├── 开发总览.md           # ★ 当下/未来 + 当前焦点（新会话入口）
+            ├── 已完成任务.md         # 过去任务归档
+            ├── 已归档问题.md         # 过去问题归档
+            └── 疑问与答复.md         # 当下未解决
+```
+
+## 配套文档
+
+- [新项目启动指南](../../java后端/新项目启动指南.md) — 完整 5 步流程 + 第一次会话 checklist
+- [dev-process-management.md](../../java后端/rules/dev-process-management.md) — 协作流程权威源
+- [design-mindset.md](~/.claude/rules/design-mindset.md) — 启动契约 + 沉淀契约
+
+## 触发约定
+
+听到达理说 "**启动新项目 / 新需求开发 / init 项目**" 等口令时，彗行自动套用本模板（详见 `~/.claude/rules/design-mindset.md` § 启动契约）。

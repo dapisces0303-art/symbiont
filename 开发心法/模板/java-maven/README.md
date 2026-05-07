@@ -8,23 +8,23 @@
 ### 新项目启动
 
 ```bash
-# 1. 整体拷贝模板（含 .claude/ 和 claude/）
+# 1. 整体拷贝模板（含 .claude/ 和 claude/，与项目结构一致）
 cp -r ~/IdeaProjects/pisces/me/开发心法/模板/java-maven/. <项目根>/
 
-# 2. 按 params.json 填充所有 .tpl 文件中的 {{var}}
-#    project_name / jdk_version / framework / build_command / db_* / soul_path
-
-# 3. 把 claude/需求/{{需求名}}/ 中的 {{需求名}} 重命名为实际批次名
+# 2. 把 claude/需求/{{需求名}}/ 中的 {{需求名}} 重命名为实际批次名
 #    例：20260507用户登录优化
 
-# 4. 删除 .tpl 后缀（或由 init 工具自动处理）
+# 3. 全局替换文件中的 {{var}} 占位（按 params.json 填实际值）
+#    project_name / jdk_version / framework / build_command / db_* / soul_path
 ```
+
+文件名与项目内文件名一致（无 `.tpl` 后缀），拷贝即用，不需要重命名。
 
 ### 老项目接入（最小侵入，只要协作过程）
 
 ```bash
 cp -r ~/IdeaProjects/pisces/me/开发心法/模板/java-maven/claude <项目根>/
-# 改名 + 删 .tpl 后缀
+# 改 {{需求名}} 目录名 + 全局替换 {{var}}
 # 在项目级 .claude/CLAUDE.md 追加：
 #   @~/IdeaProjects/pisces/me/开发心法/java后端/rules/dev-process-management.md
 ```
@@ -33,11 +33,11 @@ cp -r ~/IdeaProjects/pisces/me/开发心法/模板/java-maven/claude <项目根>
 
 ```
 java-maven/
-├── README.md                       # 本文件
-├── params.json                     # 参数定义（init 脚本读取）
+├── README.md                       # 本文件（不参与拷贝）
+├── params.json                     # 参数定义（不参与拷贝，仅作为参考清单）
 ├── .claude/                        # → 项目/.claude/（项目级配置）
-│   ├── CLAUDE.md.tpl               # 项目门面：@灵魂 + @开发心法 + 项目参数 + 团队分工
-│   ├── settings.json.tpl           # 权限/模型配置
+│   ├── CLAUDE.md                   # 项目门面：@灵魂 + @开发心法 + 项目参数 + 团队分工
+│   ├── settings.json               # 权限/模型配置
 │   ├── agents/                     # 5 角色：架构/后端/PM/审查/DB只读
 │   └── skills/                     # 项目数据/调试技能（mysql-query 等）
 └── claude/                         # → 项目/claude/（协作过程文件）
@@ -49,6 +49,8 @@ java-maven/
             ├── 已归档问题.md         # 过去问题归档
             └── 疑问与答复.md         # 当下未解决
 ```
+
+文件内 `{{var}}` 占位由全局替换填实际值；拷贝时排除 `README.md` 和 `params.json`（它们是模板自身的说明）。
 
 ## 配套文档
 

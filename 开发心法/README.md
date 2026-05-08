@@ -54,6 +54,14 @@
 
 每次重要沉淀加一行，便于回看近期累积。
 
+- **2026-05-08** — 十一次扩充：**分层实现要点**（261 行）。新增 `达理式-分层实现要点.md` — 从"编码动作"维度拆解 Controller/Service/Biz 三层。覆盖：
+  - **接口分工**（operator-api / bus-api / admin-api / fix-api / open-api / event-api / timer-api 各自定位）
+  - 命令对象 3 种 pattern + **写命令三段式**（业务前置校验 + 调 service + 填响应）+ 领域对象自校验（`stageFlow.validate()`）+ Assert 谱系（`notNull/notBlank/notZero/moreThanZero/notEmpty/notFalse`）
+  - Service 5 步模板 + 读方法不必包装
+  - Biz 默认 `@Transactional(rollbackFor=Exception.class)` + 聚合 Biz 同事务双写 + 软删除副作用清理
+  - 反例集 8 条 + 零代码实战索引 9 个文件
+  - 沉淀来自 ygg 数据工厂瘦身 P0/P1 实战 + ygg-operator-api 全套 cmd 研读（达理 13 commits 主作者）。
+- **2026-05-08** — 十次扩充：**修复类命令的特殊约束**。在 `java后端/rules/达理式-命令对象模式.md` 加新一节，沉淀"一次性 fix 不污染 Biz / 幂等 + 失败容错 / 进度可观测 / 退役机制"四条。触发情形：ygg 数据工厂瘦身 P0-4 实战，达理纠正——`listAllForMigrate` 不该加到 DataflowBiz，临时查询在 cmd 内用 `biz.lambdaQuery()` 拼即可。
 - **2026-05-07** — 九次实战回流：**ygg 数据工厂瘦身需求实战验证启动契约**。按"老项目最小侵入"路径在 ygg 建立首个需求批次（业务背景 + P0/P1/P2 三阶段 9 任务 + 3 启动疑问已归档为决策）；回流启动指南的"老项目接入"段为更具体的 4 步操作 + 实战案例链接。验证发现：模板 cp -r 一次到位、`{{需求名}}` 目录花括号 macOS cp 无问题。
 - **2026-05-07** — 八次精简：**去掉 `.tpl` 后缀**。模板内文件名与项目内文件名完全一致（`{{var}}` 占位本身已标识"这是模板"），`cp -r` 真正一次到位，无需"删后缀"步骤；README/启动指南同步更新。
 - **2026-05-07** — 七次合并：**模板结构镜像化**。把 `模板/协作过程/claude/` 合入 `模板/java-maven/claude/`，java-maven 顶层散落的 `CLAUDE.md.tpl/settings.json.tpl/agents/skills` 归位到 `java-maven/.claude/` 子目录——模板内 `.claude/` 与 `claude/` 与项目内目录 1:1 对应，整体 `cp -r` 即可启动；新增 `java-maven/README.md`（模板用法 + 目录结构 + 老项目最小接入）；`新项目启动指南.md` 5 步压到 4 步（首步整体拷贝）。

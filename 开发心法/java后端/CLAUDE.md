@@ -19,7 +19,8 @@
 ### 达理式后端编程模型（总览 + 详解）
 
 - [`达理式-后端编程模型.md`](rules/达理式-后端编程模型.md) — **总览（必读）**：13 个模型，含 Service 5 步模板 / 接口约定 / 异常 / QueryObject / MQ 解耦 等
-- [`达理式-命令对象模式.md`](rules/达理式-命令对象模式.md) — CQRS-like：CXxx + ABaseCommand + doAction 编排
+- [`达理式-分层实现要点.md`](rules/达理式-分层实现要点.md) — Controller / Service / Biz 三层各自怎么写：编码骨架 + 关键约束 + 反例集 + 实战索引
+- [`达理式-命令对象模式.md`](rules/达理式-命令对象模式.md) — CQRS-like：CXxx + ABaseCommand + doAction 编排（含修复类命令的 4 条特殊约束）
 - [`达理式-MQ消息编程模型.md`](rules/达理式-MQ消息编程模型.md) — MQ 抽象层：开发者 4 件事 + 框架兜底 + 已知坑 + 新项目实现路径
 
 ### 达理式架构范式（5 大引擎从 ygg 提炼）

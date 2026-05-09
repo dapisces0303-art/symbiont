@@ -318,6 +318,7 @@ openclaw migrate --json        # 结构化输出
 | 手改 openclaw.json 启动后被还原 | reload 时 schema 校验未过 → 写入 `*.clobbered.<ts>` 隔离，从 `last-good` 恢复 | 改用 `openclaw config set <path> <value>` 走官方校验通道；查 `~/.openclaw/logs/config-audit.jsonl` 看 `suspicious:["reload-invalid-config"]` 记录 |
 | systemd 反复重启 EADDRINUSE 18789 | 用户级 `systemd --user` 与系统级 systemd 都 enabled 了 openclaw-gateway，互抢端口（`NRestarts` 飙升） | `XDG_RUNTIME_DIR=/run/user/0 systemctl --user disable --now openclaw-gateway.service` 后再 `systemctl restart openclaw` |
 | 飞书早上能用、升级后突然 "Outbound not configured for channel: feishu" | OpenClaw 升级时把飞书 channel 配置 schema 从 `plugins.entries.feishu.config` 迁到 `channels.feishu`，旧块仍在但新版不读 | 见 [reference.md «OpenClaw 升级踩坑»](reference.md#openclaw-升级踩坑critical) |
+| 飞书消息时通时不通 / 同一 pairing code 反复出现 / dmPolicy 改 allowlist 也仍触发 pairing reply | **同一组飞书 app credentials 被另一个 OpenClaw 实例共享**（如火山引擎 ArkClaw + 自建彗行同时绑同一 app），两实例抢 websocket 长连接，策略各自独立 | 见 [reference.md «飞书 channel 双绑踩坑»](reference.md#飞书-channel-双绑踩坑critical) |
 | **任何 OpenClaw 升级后行为异常** | 升级常改 schema/默认部署形态，旧配置可能被静默忽略 | 见 [reference.md «OpenClaw 升级踩坑»](reference.md#openclaw-升级踩坑critical) — 含双 systemd 抢端口、channels schema 迁移、升级后巡检 SOP、自助恢复工具速查、关键文件位置 |
 | 人格文件更新后分身无感知 | symlink指向workspace外部被静默忽略 | deploy.sh必须用cp复制，不能用ln符号链接 |
 | bootstrap文件未注入 | OpenClaw只认workspace内的真实文件 | 确保文件是cp复制而非symlink |

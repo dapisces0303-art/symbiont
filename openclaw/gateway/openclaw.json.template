@@ -62,7 +62,9 @@
           "appSecret": "${FEISHU_APP_SECRET}",
           "domain": "feishu",
           "connection": "websocket",
-          "name": "彗行"
+          "name": "彗行",
+          "dmPolicy": "allowlist",
+          "allowFrom": ["${OWNER_FEISHU_USER_ID}"]
         }
       }
     }

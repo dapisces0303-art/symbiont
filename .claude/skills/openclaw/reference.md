@@ -502,3 +502,94 @@ openclaw message send --channel feishu --target "<user_id>" --message "升级巡
 | `/tmp/openclaw/openclaw-<YYYY-MM-DD>.log` | 详细 JSON 日志（journalctl 看不到的 ERROR/WARN 在这里） |
 | `/usr/lib/node_modules/openclaw/dist/extensions/<id>/` | plugin 源码（升级时间戳即升级时间） |
 
+## 飞书 channel 双绑踩坑（CRITICAL）
+
+**核心教训：同一组飞书 app credentials 不能被多个 OpenClaw 实例共用**。一旦双绑，websocket 长连接被两边交替抢占 + 各实例 dmPolicy/allowFrom 状态独立，会出现"消息时通时不通、同一 pairing code 反复回到飞书、改了配置不见效"的怪象。2026-05-09 上午发现：火山引擎托管的 ArkClaw 智能助手平台和自建彗行 OpenClaw 都绑了同一个飞书 app（appId `cli_a931163099b81cd2`），导致彗行侧 dmPolicy 无论怎么改都被 ArkClaw 侧的 pairing reply 干扰。
+
+### 症状全景（一次踩到的全部混乱）
+
+1. 飞书 app pairing reply 中 `Pairing code` **反复是同一个**（例如 ACYK9VMR 出现 3 次以上）—— 正常 `issueChallenge` 每次会发新 code，重复 = 是另一个实例的存量
+2. 短消息（"在吗""哈哈"）能正常被分身处理，**长/复杂消息被回 pairing reply** —— 不是消息长度问题，是 websocket 连接抢占的随机性
+3. `openclaw config set channels.feishu.dmPolicy "allowlist"` + `allowFrom` 改完重启后行为没变 —— 改的是彗行实例，ArkClaw 那边照旧 pairing
+4. 日志大量 `99991672: Access denied. One of the following scopes is required: [contact:user.employee_id:readonly]` —— 缺 scope 是真，但只有部分时段触发；本质是另一实例（ArkClaw）有这 scope，彗行侧没开
+5. `bot info probe timed out after 30000ms` 启动期 —— 飞书 API 在两实例间被限流/抢锁
+6. `delivery-recovery` 启动时 retry 大量历史 pending 消息全失败（`Found 62 pending delivery entries`）—— 是上次 SIGTERM 时压队的 outbound 消息，因 99991672 全失败
+
+### 诊断（决定性证据）
+
+```bash
+# 1. 看自己实例的 inbound 是否稳定接到（关键判别）
+journalctl -u openclaw --since "15 min ago" --no-pager \
+  | grep "feishu\[default\]: received message from" \
+  | head -10
+
+# 如果某些时段完全没有 inbound 日志，但用户确认发了消息 → 极可能消息进了另一个实例
+```
+
+```bash
+# 2. 短消息正常 vs 长消息失败 = 强信号
+# 真假对照：
+#   - allowlist 拦截：日志会有 "blocked unauthorized sender ... (dmPolicy=...)"
+#   - 双绑抢连接：日志里压根没有这条 inbound 的痕迹（消息根本没到本实例）
+```
+
+```bash
+# 3. 同一 pairing code 反复出现 = 强信号
+# 用户提供截图中多张含相同 code → 不可能是 issueChallenge 重复发，必然是飞书 client 渲染的另一实例缓存消息
+```
+
+### 修复（彻底）
+
+1. **找到所有共用同一 appId 的实例**：火山 ArkClaw、阿里云自建、其他团队的 OpenClaw、企微/lark 桥接服务……
+2. **保留一个、解绑其他**：保留的实例独占飞书 app credentials
+3. ArkClaw 解绑路径：火山引擎控制台 → ArkClaw → 智能体 → 消息渠道 → 飞书 → 解绑
+4. 解绑后**等 1 分钟**让飞书侧 websocket 长连接句柄释放，再到保留实例验证
+
+### 配置防御（避免回退）
+
+把 dmPolicy + allowFrom 写进 `openclaw/gateway/openclaw.json.template`（git 受控的本体网关模板），下次冷启动/重新部署不会回退到 `pairing`：
+
+```json5
+"channels": {
+  "feishu": {
+    "accounts": {
+      "default": {
+        // ... appId/appSecret/domain/connection/name
+        "dmPolicy": "allowlist",
+        "allowFrom": ["${OWNER_FEISHU_USER_ID}"]
+      }
+    }
+  }
+}
+```
+
+### 99991672 错误的飞书后台操作路径
+
+如果还需要彗行侧能拿到 sender 的 user_id（部分高阶 API 路径需要）：
+
+- 飞书开发者后台 → 应用列表 → 选中彗行 app → **权限管理** → 添加权限范围 → 搜索 `contact:user.employee_id:readonly` → 添加 → 提交版本/发布
+- 不开也没事——allowlist 检查只用 `senderOpenId`，不依赖 employee_id
+
+### 配置覆盖优先级（写在哪里都行，但建议 accounts.default 内）
+
+源码 `mergeFeishuAccountConfig`（`/usr/lib/node_modules/openclaw/dist/extensions/feishu/accounts-*.js`）注释：**Account-specific fields override top-level fields**。
+
+| 写入路径 | 是否生效（单 account 场景） |
+|----------|------------------------|
+| `channels.feishu.dmPolicy` + `channels.feishu.allowFrom`（顶层） | ✓ fall through 给 default account |
+| `channels.feishu.accounts.default.dmPolicy` + `.allowFrom`（账号内） | ✓ 优先级更高，会覆盖顶层 |
+| 两层都写一样的 | ✓ 不冲突，无副作用 |
+
+**两层都写一样的最稳**——避免后续新增 account 时顶层值意外覆盖到新 account 上。
+
+### 验证
+
+```bash
+# 改完 dmPolicy 后看到 pairing reply 不要立刻判定失败！
+# 先看 delivery 队列有没有压着的历史 outbound：
+ssh openclaw 'ls /root/.openclaw/delivery-queue/*.json 2>/dev/null | wc -l'
+# 队列空了再发一条新消息 → 看 inbound 日志路径：
+ssh openclaw 'journalctl -u openclaw --since "1 min ago" --no-pager | grep "feishu\[default\]"'
+# 应看到 "received message from <senderOpenId>" + "dispatching to agent"
+```
+

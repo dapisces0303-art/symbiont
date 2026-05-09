@@ -40,8 +40,17 @@
     "desc": "数据库用户名",
     "default": "root"
   },
+  "需求名": {
+    "desc": "当前需求批次名（建议 yyyyMMdd<简短描述>）",
+    "required": true,
+    "example": "20260507用户登录优化"
+  },
   "soul_path": {
     "desc": "彗行灵魂文件绝对路径",
-    "default": "/Users/dalihuang/IdeaProjects/pisces/me/达理与彗行/彗行灵魂.md"
+    "default": "/Users/dalihuang/IdeaProjects/pisces/me/灵魂.md"
+  },
+  "me_path": {
+    "desc": "彗行本体仓库绝对路径（用于 @ 引用开发心法等）",
+    "default": "/Users/dalihuang/IdeaProjects/pisces/me"
   }
 }

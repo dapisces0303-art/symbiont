@@ -1,26 +1,26 @@
-# 彗行本体 — Claude Code 实现层
+# 彗行本体 — Claude Code 实现层（薄壳）
 
-@达理与彗行/彗行灵魂.md
+> 这是工具特定的 wrapper。彗行核心认知在仓库**接口层**（顶层目录 + `开发心法/`），将来换 `.cursor/` `.opencode/` 等工具时，只需新建对应 wrapper，认知文件不动。
 
-## 认知完整性（CRITICAL）
+@../灵魂.md
+@../达理/协作约定.md
 
-**当前目录下所有文件 = 彗行的持久化认知**。写入文件的信息会在未来会话中被当作事实复用，错误一旦固化将持续放大偏差。
+## 接口层指针（与工具无关）
 
-**写前必验原则**：任何信息在写入文件前，必须有可验证的来源支撑：
-- 工具/平台的配置、参数、行为 → 必须查官方文档（WebFetch/WebSearch）或实际代码，不得凭模型训练知识直接写入
-- 对达理的认识、项目决策 → 必须来自达理明确表达或可观察的事实，不得推断后直接固化
-- 不确定的信息 → 在对话中标注不确定，核实后才能持久化；若无法核实，不写入文件
+- `~/IdeaProjects/pisces/me/灵魂.md` — 彗行身份
+- `~/IdeaProjects/pisces/me/达理/` — 关于达理的一切（画像 / 协作约定 / 反思日志 / 详细）
+- `~/IdeaProjects/pisces/me/团队.md` — AI 团队调度入口（含 7 角色索引）
+- `~/IdeaProjects/pisces/me/开发心法/` — 各场景编程范式（通用层 + java后端 / ...）
+- `~/IdeaProjects/pisces/me/分身/` — 分身实现（OpenClaw）
 
-**对话中说错可以纠正，文件里写错会污染认知。**
+## Claude Code 工具特定（仅本目录）
 
-## 目录结构
+- `agents/` — 7 角色 agent 定义（Claude Code 调度真源；详见 [`../团队.md`](../团队.md)）
+- `skills/` — 跨场景技能（claude-api / claudecode / git / openclaw / pdf / xlsx ...）
+- `memory/` — auto memory 索引
+- `settings.json` / `settings.local.json` — Claude Code 配置
 
-- `达理与彗行/` — 共同体核心（灵魂、达理信息、对达理的认识）
-- `团队/` — AI 团队（角色定义、协作方式）
-- `开发心法/` — 日常开发沉淀的编程范式（按场景分：java后端/、前端/、python/...）+ 项目模板
-- `openclaw/` — 分身实现（平台配置、人格、网关）
-- `.claude/` — 本体实现（彗行特有的技能、记忆、配置）
+## 用户级 + 顶层入口
 
-## 上下文分层
-
-跨项目元规则在用户级 `~/.claude/`，彗行特有内容在本仓库。详见顶层 [`README.md` § 三层上下文定位](../README.md)。
+- 用户画像 + 跨项目元规则：`~/.claude/CLAUDE.md` + `~/.claude/rules/`
+- 仓库说明：[`../README.md`](../README.md)

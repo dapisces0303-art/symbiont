@@ -21,11 +21,13 @@ Thumbs.db
 .claude/skills/role-responsibilities/
 
 # === 敏感文件（含密钥/密码，禁止提交）===
-openclaw/gateway/openclaw.json
+分身/网关/openclaw.json
 .claude/skills/server-proxy/instances/*.env
 *.pem
 *.key
-claude/claude-key*
+
+# === 达理私人空间（不入版本控制，包含个人凭据/备份/笔记）===
+claude/
 
 # === 二进制文件 ===
 *.xmind

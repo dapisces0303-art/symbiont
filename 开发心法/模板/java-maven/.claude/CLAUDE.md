@@ -1,35 +1,26 @@
-# {{project_name}} — 项目级指令
+# {{project_name}} — Claude Code 实现层（薄壳）
 
 @{{soul_path}}
-@/Users/dalihuang/IdeaProjects/pisces/me/开发心法/java后端/CLAUDE.md
+@{{me_path}}/开发心法/java后端/CLAUDE.md
 
 ## 项目参数
 
-- **JDK**: {{jdk_version}}
-- **构建**: Maven 3.8.5
-- **框架**: {{framework}}
-- **数据库**: {{db_type}}
-- **构建命令**: `{{build_command}}`
+- **JDK**：{{jdk_version}}
+- **构建**：Maven 3.8.5
+- **框架**：{{framework}}
+- **数据库**：{{db_type}}（host: {{db_host}}, port: {{db_port}}, name: {{db_name}}, user: {{db_user}}）
+- **构建命令**：`{{build_command}}`
+
+## 当前需求批次
+
+**路径**：`.ai/需求/{{需求名}}/`
+**入口**：`.ai/需求/{{需求名}}/过程文件/开发总览.md` § 当前焦点
+
+## 协作流程
+
+@{{me_path}}/开发心法/通用/协作流程.md
+@{{me_path}}/开发心法/java后端/协作流程-补.md
 
 ## 初始化
-- 搜索下有什么插件或技能适合这个项目使用的
 
-## 工作模式
-
-本项目采用「星轨」工程体系。彗行是项目总指挥，负责：
-- 理解达理的需求意图
-- 调度 agent 执行专项任务（需要时）
-- 维护过程文件的一致性
-- 汇总结果给达理，疑问统一向达理确认
-
-## 过程文件约定
-
-- `claude/` 目录存放所有协作过程文件，不参与 git 版本控制
-- 原始需求文件是权威源，一切实现以满足原始需求为准
-- 疑问文件仅保留当前未解决问题，已解决的及时移入归档
-- 所有过程文件保持实时一致，做完就同步
-
-## Git 约定
-
-- `.claude/` 和 `claude/` 不提交 git
-- 项目代码的 git 提交由达理明确说明时才执行
+- 搜索是否有合适的插件或技能可以接入此项目

@@ -75,7 +75,7 @@ memory: user
 - 踩坑点尽量附上原因和解决方案
 
 ## 通用规则
-- 本地已有文档（如 openclaw/core/、.claude/skills/）优先读取
+- 本地已有文档（如 分身/核心机制/、.claude/skills/）优先读取
 - 本地文档不足时，用 WebSearch/WebFetch 补充官方文档
 - 研究来源必须标注清楚
 - 输出格式统一，方便彗行直接沉淀到 SKILL.md

@@ -370,9 +370,11 @@ openclaw logs --follow    # 追踪日志
 
 **核心教训：OpenClaw 升级会改配置 schema 和默认部署形态，旧配置块即使语法合法也可能被新版静默忽略**。2026-04-29 14:45 升级到 2026.4.26 同时撞上了两个坑，上午能用、下午整套飞书 outbound 全停。
 
-### 坑 1：双 systemd 抢端口
+### 坑 1：双 systemd 抢端口（不止升级触发）
 
 升级在某个版本附带了**用户级 systemd 单元** `~/.config/systemd/user/openclaw-gateway.service`，与系统级 `/etc/systemd/system/openclaw.service` 同时 enabled，都监听 `127.0.0.1:18789`：
+
+> **2026-05-09 新发现的触发源**：除了升级，**任何调用 `openclaw gateway restart` 的命令都可能重新启用用户级 unit**——如 `npx @tencent-weixin/openclaw-weixin-cli install` 扫码完成后会自动调 `openclaw gateway restart`，结果重新触发了"用户级活跃 / 系统级 EADDRINUSE 反复挂"的老坑。**修复路径相同**（disable user-level + restart system-level），但下次装其他 channel plugin 后要立即检查 `ss -ltnp | grep 18789` 的占用进程是 `openclaw` 还是 `node`（用户级是 `node`）。
 
 ```
 用户级 systemd (PID 1056) ──> openclaw-gateway.service (enabled) ──> 占住 18789 ✓
@@ -396,6 +398,29 @@ systemctl show openclaw -p NRestarts                # NRestarts 飙升即坐实
 XDG_RUNTIME_DIR=/run/user/0 systemctl --user disable --now openclaw-gateway.service
 systemctl restart openclaw
 ```
+
+### 坑 4：channels-cli 不识别第三方 channel plugin（2026.5.x bug）
+
+**症状**：`openclaw channels login --channel <id>` 报 `Unsupported channel: <id>`，但 `openclaw plugins inspect <id>` 明确显示 `Status: loaded` + plugin 源码里也确实有 `auth.login` capability。
+
+**根因**：`openclaw channels login` 启动子进程时跑自己的 plugin loader，verbose 输出 `[plugins] loaded 1 plugin(s) (1 attempted)` —— 注意 attempted 数量：只 attempt 了一个（feishu）。第三方 channel plugin（含官方 `@tencent-weixin/openclaw-weixin`）**没进入 attempt 列表**，所以 `supportsChannelAuthMode(plugin, "login")` 返回 false → 抛 Unsupported。
+
+源码位置：`/usr/lib/node_modules/openclaw/dist/channels-cli-*.js` 里 `supportsChannelAuthMode` 判定 `Boolean(plugin.auth?.login)`，但前置 plugin loader 已经过滤掉了第三方 channel。
+
+**Workaround**：走 plugin 自带的 quick-install CLI——它直接调 plugin 内部 login flow，绕过 channels-cli 的 loader 过滤：
+
+```bash
+# 微信
+npx -y @tencent-weixin/openclaw-weixin-cli install
+
+# 注：这条命令会
+# 1. 检查 OpenClaw 版本兼容性
+# 2. 装/更新 plugin
+# 3. 直接进入 QR 登录流程（终端 ASCII QR + liteapp.weixin.qq.com 备用 URL）
+# 4. 扫码成功后自动 openclaw gateway restart（顺便触发坑 1，记得修双 systemd）
+```
+
+**预期沉淀方向**：未来其他第三方 channel plugin（钉钉/QQ/Telegram 之类如果走非内置路径）大概率有同样的 quick-install CLI（命名约定 `<scope>/<plugin>-cli`）。
 
 ### 坑 3：飞书插件从内置变外部 npm 包（2026.5.x 起）
 

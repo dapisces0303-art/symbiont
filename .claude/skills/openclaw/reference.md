@@ -397,6 +397,29 @@ XDG_RUNTIME_DIR=/run/user/0 systemctl --user disable --now openclaw-gateway.serv
 systemctl restart openclaw
 ```
 
+### 坑 3：飞书插件从内置变外部 npm 包（2026.5.x 起）
+
+2026.5.0 起 OpenClaw 把飞书插件从内置 module 改为**外部 npm 包** `@openclaw/feishu`，目测是模块化方向（后续可能其他 channel 也走这条路）。升级后特征：
+
+```
+Config warnings:
+- plugins.entries.feishu: plugin not installed: feishu —
+  install the official external plugin with: openclaw plugins install @openclaw/feishu
+```
+
+不装外部 plugin → 飞书 channel 直接不工作（`openclaw channels status` 看不到 feishu）。
+
+**修复**：
+```bash
+openclaw plugins install @openclaw/feishu
+systemctl restart openclaw
+openclaw channels capabilities --channel feishu  # Probe: ok 才算装好
+```
+
+**部署新分身时**：deploy.sh / 启动脚本必须包含 `openclaw plugins install @openclaw/feishu`。本体网关模板（`openclaw/gateway/openclaw.json.template`）只声明 `plugins.entries.feishu.enabled = true` 不会自动安装 npm 包。
+
+**插件物理位置**：`/root/.openclaw/npm/node_modules/@openclaw/feishu/`，peerDependency `openclaw` 自动 link 到 `/usr/lib/node_modules/openclaw`。
+
 ### 坑 2：飞书 channel 配置位置迁移
 
 新版 (2026.4.26) 飞书 plugin 源码 `isFeishuConfigured(cfg)` 直接读 `cfg.channels?.feishu`，**不再读** `plugins.entries.feishu.config`。配置位置变化：

@@ -100,7 +100,7 @@ openclaw message send --channel feishu \
 
 1. 安装 OpenClaw：参考 `plan/phase-1-部署OpenClaw.md`
 2. 克隆仓库：`git clone https://gitee.com/dapisces/me.git /root/me`
-3. 从模板创建配置：`cp /root/me/分身/网关/openclaw.json.template ~/.openclaw/openclaw.json`，填入真实密钥
+3. 从模板创建配置：`cp /root/me/分身彗行/网关/openclaw.json.template ~/.openclaw/openclaw.json`，填入真实密钥
 4. 执行部署：`cd /root/me && bash deploy.sh`
 5. 启动服务：`systemctl enable --now openclaw dingtalk-bridge`
 6. 设置定时同步：`crontab -e`，添加 `*/5 * * * * cd /root/me && git pull -q && bash deploy.sh >> /tmp/deploy.log 2>&1`

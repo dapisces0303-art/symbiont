@@ -1,7 +1,7 @@
 ---
 name: backend
 description: 后端开发。编写Java后端代码。当需要实现API、数据库操作、业务逻辑时调度此角色。
-model: sonnet
+model: opus
 tools: Read, Edit, Write, Bash, Grep, Glob
 maxTurns: 25
 ---

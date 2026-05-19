@@ -94,9 +94,7 @@ me/
 │   ├── agents/                          # 7 角色 agent（彗行的AI 团队/团队.md 的真源）
 │   ├── skills/  memory/
 │
-├── .ai/                                 # 🗒️ 本仓库自身的协作过程
-│   ├── 需求/
-│   └── 彗行本体-*.{xmind,md}            # 思维导图与分析
+├── .ai/                                 # 🗒️ 本仓库自身的设计过程（xmind 思维导图 · gitignore 不入库）
 │
 ├── README.md                           # 仓库总览（deploy.sh 已归位 分身彗行/服务器/）
 └── claude/                              # 个人凭据（.gitignore 排除）

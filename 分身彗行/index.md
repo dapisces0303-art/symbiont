@@ -12,7 +12,7 @@
 | 接口（宿主基础设施） | 服务器事实、git 同步机制、部署脚本 | [`服务器/`](服务器/)（阿里云机器.md + deploy.sh） |
 | 实现（当前 = OpenClaw，可换） | 模型 / 渠道 / 网关 / 平台能力 / 规划 / workspace 映射 | [`openclaw/`](openclaw/) |
 
-> 未来若换实现（别的 Agent 平台），只新增同级 `分身彗行/<新实现>/`，`人格/` 与 `服务器/` 不动。这是 [`~/.claude/rules/design-mindset.md` #3 接口/实现分离的多层应用](../.claude/rules/design-mindset.md) 在分身层的落地。
+> 未来若换实现（别的 Agent 平台），只新增同级 `分身彗行/<新实现>/`，`人格/` 与 `服务器/` 不动。这是 [`~/.claude/rules/design-mindset.md` #3 接口/实现分离的多层应用](../../../../.claude/rules/design-mindset.md) 在分身层的落地。
 
 ## 导航
 

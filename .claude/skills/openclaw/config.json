@@ -21,18 +21,11 @@
     "feishu": {
       "enabled": true,
       "user_id": "user:ou_a1bef0173e59b1783d25c3df4bc82452"
-    },
-    "dingtalk": {
-      "enabled": true,
-      "bridge_path": "/root/dingtalk-bridge"
     }
   },
 
   "models": {
-    "primary": "volcengine-plan/ark-code-latest",
-    "claude_sonnet": "lanyi/claude-sonnet-4-6",
-    "claude_opus": "lanyi/claude-opus-4-6",
-    "spawn_claude_only_when_requested": true
+    "primary": "volcengine-plan/ark-code-latest"
   },
 
   "heartbeat": {

@@ -86,7 +86,7 @@ me/
 │   ├── 服务器/                          # 宿主：阿里云机器.md + deploy.sh（部署脚本归位）
 │   └── openclaw/                        # 一种实现（可换平台）
 │       ├── index.md                     # 模型/同步/部署总览 + workspace 映射
-│       └── 网关/  核心机制/  渠道/钉钉/  规划/
+│       └── 网关/  核心机制/  规划/
 │
 ├── .claude/                             # ⚙️ Claude Code 工具实现层（薄壳）
 │   ├── CLAUDE.md                        # @彗行/SOUL.md + @达理/协作约定.md

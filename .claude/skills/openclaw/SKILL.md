@@ -238,7 +238,7 @@ for i in 1 2 3; do sleep 2 && openclaw cron list --token $OPENCLAW_GATEWAY_TOKEN
 | gateway | 重启或更新网关 |
 
 ### 消息渠道
-飞书（内置插件）、钉钉（桥接）、Telegram、Discord、Slack、WhatsApp、Signal等
+飞书（内置插件）、Telegram、Discord、Slack、WhatsApp、Signal等
 
 ### Cron 执行模式
 | 模式 | 说明 |

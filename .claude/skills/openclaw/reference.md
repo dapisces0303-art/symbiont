@@ -420,7 +420,7 @@ npx -y @tencent-weixin/openclaw-weixin-cli install
 # 4. 扫码成功后自动 openclaw gateway restart（顺便触发坑 1，记得修双 systemd）
 ```
 
-**预期沉淀方向**：未来其他第三方 channel plugin（钉钉/QQ/Telegram 之类如果走非内置路径）大概率有同样的 quick-install CLI（命名约定 `<scope>/<plugin>-cli`）。
+**预期沉淀方向**：未来其他第三方 channel plugin（QQ/Telegram 之类如果走非内置路径）大概率有同样的 quick-install CLI（命名约定 `<scope>/<plugin>-cli`）。
 
 ### 坑 3：飞书插件从内置变外部 npm 包（2026.5.x 起）
 

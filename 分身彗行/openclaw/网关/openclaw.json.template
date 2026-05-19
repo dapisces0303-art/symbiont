@@ -12,9 +12,7 @@
         "volcengine/glm-5.1": {},
         "volcengine/doubao-seed-2.0-pro": {},
         "volcengine/doubao-seed-2.0-code": {},
-        "volcengine/doubao-seed-2.0-lite": {},
-        "lanyi/claude-sonnet-4-6": {},
-        "lanyi/claude-opus-4-6": {}
+        "volcengine/doubao-seed-2.0-lite": {}
       },
       "compaction": {
         "mode": "safeguard",
@@ -109,35 +107,6 @@
             "id": "doubao-seed-2.0-lite",
             "name": "Doubao Seed 2.0 Lite (火山)",
             "input": ["text"],
-            "contextWindow": 200000,
-            "maxTokens": 16384
-          }
-        ]
-      },
-      "lanyi": {
-        "baseUrl": "${LANYI_BASE_URL}",
-        "apiKey": "${LANYI_API_KEY}",
-        "api": "openai-completions",
-        "models": [
-          {
-            "id": "claude-sonnet-4-6",
-            "name": "Claude Sonnet 4.6 (蓝移)",
-            "reasoning": false,
-            "input": [
-              "text",
-              "image"
-            ],
-            "contextWindow": 200000,
-            "maxTokens": 16384
-          },
-          {
-            "id": "claude-opus-4-6",
-            "name": "Claude Opus 4.6 (蓝移)",
-            "reasoning": false,
-            "input": [
-              "text",
-              "image"
-            ],
             "contextWindow": 200000,
             "maxTokens": 16384
           }

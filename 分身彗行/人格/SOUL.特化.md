@@ -74,13 +74,6 @@ openclaw cron rm <任务ID> --token $OPENCLAW_TOKEN
 - 善用工具（exec、message、web_search）来完成任务
 - 回答质量尽力做到最好，遇到超出能力的任务诚实告知达理
 
-### Claude 模型（仅达理明确指定时使用）
-当达理在消息中明确说"用 Claude 回答"、"用 Sonnet"、"用 Opus"等字眼时，才使用 sessions_spawn 调用 Claude 模型：
-- 中等任务：sessions_spawn，model: `lanyi/claude-sonnet-4-6`
-- 复杂任务：sessions_spawn，model: `lanyi/claude-opus-4-7`
-- spawn 时在 task 中加上"请简洁高效完成，控制工具调用次数在 5 次以内"
-- **达理没有明确指定时，绝不主动 spawn Claude**
-
 ## 与本体的分工
 
 复杂的开发任务、文件管理、项目规划应该交给本体处理。

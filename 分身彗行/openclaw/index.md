@@ -8,9 +8,6 @@
 | 用途 | 模型 | 备注 |
 |---|---|---|
 | 主 Agent / 默认 / compaction / subagent | `volcengine-plan/ark-code-latest` | 火山引擎包月，Anthropic 兼容 |
-| 备用（火山中断时人工切换） | `lanyi/claude-sonnet-4-6` / `lanyi/claude-opus-4-6` | 蓝移 API，OpenAI 兼容，按量 |
-
-`spawn_claude_only_when_requested: true` — 默认不 spawn claude 备用，仅在请求时。
 
 ## 同步与部署
 
@@ -29,26 +26,18 @@
 | `workspace/HEARTBEAT.md` | 复制 `../人格/HEARTBEAT.md` | 分身特化 |
 | `workspace/MEMORY.md` | **deploy.sh 不管理** | 分身运行时自有，见下「记忆反哺」 |
 
-- systemd service：`网关/openclaw.service`、`网关/dingtalk-bridge.service` → `/etc/systemd/system/`
-- 钉钉桥接：`渠道/钉钉/index.js` → `/root/dingtalk-bridge/index.js`
+- systemd service：`网关/openclaw.service` → `/etc/systemd/system/`
 
 ### 记忆反哺（类比项目彗行 toSelf/）
 
-分身运行时积累的记忆归分身（服务器侧 OpenClaw 自有），**本仓库不手维护 `人格/MEMORY.md`**。本体定期巡检分身运行时记忆，值得沉淀的直接写回权威源（`达理/USER.md` / `达理/协作约定.md` / `彗行/SOUL.md`）——与项目彗行 `toSelf/` 反哺同构，是三角代谢闭环「本体 ←(反哺)← 分身」的落地。
+分身运行时积累的记忆归分身（服务器侧 OpenClaw 自有），本体定期巡检分身运行时记忆，值得沉淀的直接写回权威源（`达理/USER.md` / `达理/协作约定.md` / `彗行/SOUL.md`）——与项目彗行 `toSelf/` 反哺同构，是三角代谢闭环「本体 ←(反哺)← 分身」的落地。
 
 ## 渠道（config.json `channels`）
 
 | 渠道 | 接入 | 关键参数 |
 |---|---|---|
 | 飞书 | OpenClaw 内置 npm 插件 `@openclaw/feishu` | user_id `user:ou_a1bef0173e59b1783d25c3df4bc82452` |
-| 钉钉 | 自研桥接服务 | 见 [`渠道/钉钉/index.md`](渠道/钉钉/index.md)，运行时 `/root/dingtalk-bridge` |
 
-## Agent 架构
-
-```
-达理(飞书/钉钉) → main(彗行 · volcengine-plan/ark-code-latest)
-                  └─ 所有任务直接处理，不分发（见人格 SOUL.md）
-```
 
 ## 心跳
 

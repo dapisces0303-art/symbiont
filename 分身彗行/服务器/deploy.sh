@@ -115,19 +115,10 @@ sync_service() {
 }
 
 sync_service "$GATEWAY_DIR/openclaw.service"
-sync_service "$GATEWAY_DIR/dingtalk-bridge.service"
 
 if [ "$NEED_RELOAD" = true ]; then
     log "重新加载 systemd..."
     systemctl daemon-reload
-fi
-
-# ---- 同步钉钉桥接代码 ----
-if [ -d "$REPO_DIR/分身彗行/openclaw/渠道/钉钉" ]; then
-    log "同步钉钉桥接..."
-    mkdir -p /root/dingtalk-bridge
-    # 只同步 index.js（node_modules 不动）
-    cp "$REPO_DIR/分身彗行/openclaw/渠道/钉钉/index.js" /root/dingtalk-bridge/index.js 2>/dev/null || true
 fi
 
 # ---- 完成 ----
@@ -136,4 +127,3 @@ log "部署完成！"
 echo ""
 log "如需重启服务："
 log "  systemctl restart openclaw"
-log "  systemctl restart dingtalk-bridge"

@@ -30,32 +30,62 @@ fi
 # ---- 确保目标目录存在 ----
 mkdir -p "$WORKSPACE" "$WORKSPACE_LIGHT"
 
-# ---- 同步人格文件（复制方式）----
-# 注意：OpenClaw 会静默忽略指向 workspace 外部的符号链接，必须用 cp
-log "同步人格文件..."
+# ---- 同步人格文件 ----
+# 一处维护原则：本体是单一权威源，workspace 文件由本脚本「构建时组装/复制」生成。
+# OpenClaw bootstrap 加载物理文件、不能跨文件 include，故在部署期物化，杜绝手抄漂移。
+# 注意：OpenClaw 会静默忽略指向 workspace 外部的符号链接，必须用 cp（不能 symlink）。
+log "同步人格文件（构建时组装）..."
 PERSONALITY_DIR="$REPO_DIR/分身彗行/人格"
 
-copy_file() {
-    local src="$1"
-    local dst="$2"
-    if [ -f "$src" ]; then
-        if ! diff -q "$src" "$dst" &>/dev/null; then
-            cp "$src" "$dst"
-            log "  $(basename "$dst") 已更新"
-        else
-            log "  $(basename "$dst") 无变化"
-        fi
+# 写入前先检查全部源文件存在，缺失即中止（set -e 友好），避免生成残缺的灵魂
+require_file() {
+    [ -f "$1" ] || { warn "源文件缺失，中止部署: $1"; exit 1; }
+}
+
+# 内容变化才写（减少无谓 mtime 变化）
+write_if_changed() {
+    local dst="$1"; local tmp="$2"
+    if ! diff -q "$tmp" "$dst" &>/dev/null; then
+        mv "$tmp" "$dst"; log "  $(basename "$dst") 已更新"
     else
-        warn "  源文件不存在: $src"
+        rm -f "$tmp"; log "  $(basename "$dst") 无变化"
     fi
 }
 
-copy_file "$PERSONALITY_DIR/SOUL.md"      "$WORKSPACE/SOUL.md"
-copy_file "$PERSONALITY_DIR/IDENTITY.md"  "$WORKSPACE/IDENTITY.md"
-copy_file "$PERSONALITY_DIR/USER.md"      "$WORKSPACE/USER.md"
-copy_file "$PERSONALITY_DIR/HEARTBEAT.md" "$WORKSPACE/HEARTBEAT.md"
-copy_file "$PERSONALITY_DIR/MEMORY.md"    "$WORKSPACE/MEMORY.md"
-copy_file "$PERSONALITY_DIR/LIGHT_SOUL.md" "$WORKSPACE_LIGHT/SOUL.md"
+copy_file() {  # 单源复制（dst 内容 = src，单一权威源）
+    local src="$1"; local dst="$2"
+    require_file "$src"
+    local tmp; tmp="$(mktemp)"; cat "$src" > "$tmp"
+    write_if_changed "$dst" "$tmp"
+}
+
+# SOUL.md = [本体核心 彗行/SOUL.md] + [分身特化 SOUL.特化.md] 组装
+#   本体核心是唯一权威源；这里只拼接，不复制核心内容 → 结构上杜绝漂移
+require_file "$REPO_DIR/彗行/SOUL.md"
+require_file "$PERSONALITY_DIR/SOUL.特化.md"
+SOUL_TMP="$(mktemp)"
+{
+    echo "<!-- 本文件由 deploy.sh 组装：彗行/SOUL.md（本体核心·权威源）+ 分身彗行/人格/SOUL.特化.md（分身特化）。"
+    echo "     勿在服务器直接编辑；改核心改本体 彗行/SOUL.md，改分身特化改 SOUL.特化.md，git push 后下次 deploy 生效。 -->"
+    echo ""
+    cat "$REPO_DIR/彗行/SOUL.md"
+    echo ""
+    cat "$PERSONALITY_DIR/SOUL.特化.md"
+} > "$SOUL_TMP"
+write_if_changed "$WORKSPACE/SOUL.md" "$SOUL_TMP"
+
+# USER.md 单一权威源 = 本体 达理/USER.md（不再在分身侧手抄一份达理画像）
+copy_file "$REPO_DIR/达理/USER.md"          "$WORKSPACE/USER.md"
+
+# 分身特化文件（无本体副本，分身/OpenClaw 独有）
+copy_file "$PERSONALITY_DIR/IDENTITY.md"    "$WORKSPACE/IDENTITY.md"
+copy_file "$PERSONALITY_DIR/HEARTBEAT.md"   "$WORKSPACE/HEARTBEAT.md"
+copy_file "$PERSONALITY_DIR/LIGHT_SOUL.md"  "$WORKSPACE_LIGHT/SOUL.md"
+
+# MEMORY.md：不由本脚本管理（不 cp、不清空）。
+#   分身的运行时记忆归分身（服务器侧 OpenClaw 自有），由本体定期巡检、值得沉淀的
+#   直接写回权威源（达理/USER.md / 达理/协作约定.md / 彗行/SOUL.md），类比项目彗行 toSelf/。
+#   故本仓库理论上不维护 分身彗行/人格/MEMORY.md，deploy 也绝不覆盖服务器上的运行时记忆。
 
 # ---- 同步 systemd 服务文件（复制，因为 systemd 不支持符号链接）----
 log "同步 systemd 服务文件..."

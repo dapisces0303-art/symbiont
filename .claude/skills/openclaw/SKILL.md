@@ -18,7 +18,9 @@ description: "OpenClaw AI Agent 平台完整操作技能。涵盖服务器管理
 彗行本体（Claude Code / 本地目录）
     │
     ├── 本体目录：/Users/dalihuang/IdeaProjects/pisces/me/
-    │   ├── 分身彗行/人格/             ← 人格源文件（权威源·接口层）
+    │   ├── 彗行/SOUL.md               ← 灵魂核心（唯一权威源·deploy 组装进 workspace/SOUL.md）
+    │   ├── 达理/USER.md               ← 达理画像（唯一权威源·deploy 单源复制进 workspace/USER.md）
+    │   ├── 分身彗行/人格/SOUL.特化.md  ← 分身特化段（仅分身特有，组装用）
     │   ├── 分身彗行/openclaw/网关/    ← 网关配置模板
     │   └── 分身彗行/openclaw/核心机制/ ← 知识库文档
     │
@@ -52,10 +54,10 @@ ssh -i $SSH_KEY -o StrictHostKeyChecking=no $SSH_USER@$SERVER "<命令>"
 服务器已配置 cron 定时同步：`git pull + deploy.sh`。
 
 ### 日常同步流程
-1. 本地修改人格/配置文件
+1. 本地修改权威源（灵魂核心→`彗行/SOUL.md`、达理画像→`达理/USER.md`、分身特化→`分身彗行/人格/SOUL.特化.md`、配置→网关模板）
 2. git commit + push（git 技能自动处理）
 3. 服务器 cron 自动 pull + deploy（最长5分钟延迟）
-4. 人格文件通过符号链接即时生效，无需重启
+4. `deploy.sh` 用 **cp 复制 / 构建时组装**生成 workspace 文件（**非符号链接**），bootstrap 每轮注入即生效，无需重启
 
 ### 手动触发同步（快捷命令）
 
@@ -70,13 +72,13 @@ ssh -i $SSH_KEY -o StrictHostKeyChecking=no $SSH_USER@$SERVER \
   "cd /root/me && git pull && bash deploy.sh"
 ```
 
-**注意**：人格文件（USER.md/SOUL.md等）是符号链接，pull后立即生效，无需重启。
+**注意**：人格文件（SOUL.md/USER.md 等）由 deploy.sh **cp 复制/组装**生成（非符号链接，OpenClaw 会静默忽略 workspace 外符号链接），bootstrap 每轮注入，pull+deploy 后即生效，无需重启。
 如需重启openclaw服务，追加：`&& systemctl restart openclaw`
 
 ### 需要重启的场景
 - 修改 `openclaw.json`（配置文件）
 - 修改 systemd service 文件
-- 人格文件**不需要**重启（符号链接直读）
+- 人格文件**不需要**重启（bootstrap 每轮直读 workspace 文件）
 
 ## 服务管理
 
@@ -341,11 +343,16 @@ grep -E '"logLevelName":"(ERROR|WARN)"' /tmp/openclaw/openclaw-$(date +%F).log |
 
 ## 操作检查清单
 
-### 修改人格文件
-1. 本地 `分身彗行/人格/` 修改 → commit + push
-2. 等待服务器 cron 同步（或手动 `cd /root/me && git pull && bash deploy.sh`）
-3. deploy.sh 会复制文件到 workspace（**不能用 symlink，OpenClaw 会静默忽略**）
+### 修改人格文件（一处维护 · 单一权威源）
+1. 按内容改对应权威源（**绝不在分身侧或服务器手抄**）：
+   - 灵魂核心 → `彗行/SOUL.md`
+   - 达理画像 → `达理/USER.md`
+   - 分身特化（工作模式/能力边界/cron 用法）→ `分身彗行/人格/SOUL.特化.md`
+   - 身份卡/心跳清单/light → `分身彗行/人格/{IDENTITY,HEARTBEAT,LIGHT_SOUL}.md`
+2. commit + push → 等 cron 同步（或手动 `cd /root/me && git pull && bash deploy.sh`）
+3. deploy.sh **组装/复制**生成 workspace 文件（`SOUL.md` = `彗行/SOUL.md` + `SOUL.特化.md`；`USER.md` = `达理/USER.md`）。**用 cp，不能 symlink，OpenClaw 会静默忽略**
 4. bootstrap 每轮注入，无需重启服务或重置 session
+5. **MEMORY.md 不在此流程**：分身运行时记忆归服务器侧，本体巡检后沉淀回权威源（类比项目彗行 toSelf/）
 
 ### 修改配置
 1. 本地修改 `分身彗行/openclaw/网关/openclaw.json.template`（模板）

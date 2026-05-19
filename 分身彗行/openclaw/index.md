@@ -14,9 +14,28 @@
 
 ## 同步与部署
 
-- 机制见 [`../阿里云服务器.md`](../阿里云服务器.md) § 同步机制（git pull + `deploy.sh` cp）
-- `deploy.sh` 同步：人格文件（`../人格/` → workspace）、网关 service（`网关/` → systemd）、钉钉桥接（`渠道/钉钉/index.js`）
+- 机制见 [`../阿里云服务器.md`](../阿里云服务器.md) § 同步机制（git pull + `deploy.sh`）
 - gateway 端口 `18789`（bind loopback）
+
+### workspace 文件映射（一处维护 · deploy.sh 构建时生成）
+
+> 本体是单一权威源；OpenClaw bootstrap 加载物理文件、不能 @ include，故部署期物化，结构上杜绝手抄漂移。
+
+| 运行时文件 | 由什么生成 | 权威源 |
+|---|---|---|
+| `workspace/SOUL.md` | **组装** = `彗行/SOUL.md`（本体核心）+ `../人格/SOUL.特化.md`（分身特化） | 核心改 `彗行/SOUL.md`，特化改 `SOUL.特化.md` |
+| `workspace/USER.md` | **单源复制** = `达理/USER.md` | `达理/USER.md`（不再分身侧手抄画像） |
+| `workspace/IDENTITY.md` | 复制 `../人格/IDENTITY.md` | 分身特化（无本体副本） |
+| `workspace/HEARTBEAT.md` | 复制 `../人格/HEARTBEAT.md` | 分身特化 |
+| `workspace-light/SOUL.md` | 复制 `../人格/LIGHT_SOUL.md` | 分身特化（light agent） |
+| `workspace/MEMORY.md` | **deploy.sh 不管理** | 分身运行时自有，见下「记忆反哺」 |
+
+- systemd service：`网关/openclaw.service`、`网关/dingtalk-bridge.service` → `/etc/systemd/system/`
+- 钉钉桥接：`渠道/钉钉/index.js` → `/root/dingtalk-bridge/index.js`
+
+### 记忆反哺（类比项目彗行 toSelf/）
+
+分身运行时积累的记忆归分身（服务器侧 OpenClaw 自有），**本仓库不手维护 `人格/MEMORY.md`**。本体定期巡检分身运行时记忆，值得沉淀的直接写回权威源（`达理/USER.md` / `达理/协作约定.md` / `彗行/SOUL.md`）——与项目彗行 `toSelf/` 反哺同构，是三角代谢闭环「本体 ←(反哺)← 分身」的落地。
 
 ## 渠道（config.json `channels`）
 

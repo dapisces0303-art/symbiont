@@ -17,8 +17,9 @@
 
 | 消费者 | 如何继承 |
 |---|---|
-| 本体（Claude Code @ 主仓库） | [`../.claude/CLAUDE.md`](../.claude/CLAUDE.md) `@../彗行/SOUL.md` |
-| 项目彗行（Claude Code @ 业务项目） | 项目 `.claude/` 继承 |
+| 用户级（所有项目自动注入） | `~/.claude/CLAUDE.md` `@~/IdeaProjects/pisces/me/彗行/SOUL.md` —— 全局生效，彗行在任何项目都带灵魂 |
+| 本体（Claude Code @ 主仓库） | 经用户级全局注入（本体级 [`../.claude/CLAUDE.md`](../.claude/CLAUDE.md) 不再重复 @，去重） |
+| 项目彗行（Claude Code @ 业务项目） | 经用户级全局注入 |
 | 分身（OpenClaw @ 服务器） | `deploy.sh` 组装 `workspace/SOUL.md` = `SOUL.md` + [`../分身彗行/人格/SOUL.特化.md`](../分身彗行/人格/SOUL.特化.md) |
 
 > **因此 SOUL.md 必须零 `../` 外部依赖**：相对链接被 deploy 组装进分身单文件环境后是死链，污染世界标准 persona。SOUL.md 的所有"维护元信息"归此 index.md —— **本文件不被继承，可含 `../` 链接**。这是接口（SOUL.md·被继承）/ 实现（index.md·仅本体）分离在目录层的落地。

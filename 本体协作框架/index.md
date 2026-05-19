@@ -19,11 +19,11 @@
 
 - **位置**：`~/IdeaProjects/pisces/me/` ｜ **模型**：Claude Opus 4.7
 - **用户级** `~/.claude/`（任何项目都生效）
-  - `CLAUDE.md`（@ 引用 `彗行/SOUL.md`）
+  - `CLAUDE.md`（全局 @ 注入 `彗行/SOUL.md` + `达理/USER.md` + `达理/协作约定.md` —— 彗行在任何项目都带身份 / 主人认知 / 协作约定）
   - `skills/`
   - `rules/`（design-mindset / triggers / progressive-disclosure）
 - **本体级** `./.claude/`（仅本仓库）
-  - `CLAUDE.md`（薄壳 · @ 引用 `彗行/SOUL.md` + `达理/协作约定.md`）
+  - `CLAUDE.md`（薄壳 · 不再重复 @ 内核，去重；只留接口层指针）
   - `agents/`（7 角色，真源；接口在 `彗行的AI 团队/团队.md`）
   - `skills/` ｜ `memory/` ｜ `settings.json`
 

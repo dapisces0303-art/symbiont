@@ -25,8 +25,3 @@
 
 - 用户画像 + 跨项目元规则：`~/.claude/CLAUDE.md` + `~/.claude/rules/`
 - 仓库说明：[`../README.md`](../README.md)
-
-## 渐进披露约定（对用户级渐进披露的扩展说明）
-### 除外文件
-- `彗行/SOUL.md`, 这里SOUL.md实际上充当index.md的作用，只是为了跟世界标准规范对齐，使用SOUL.md, 这样在定义分身彗行时，可以很直接引用SOUL.md，这是跟外界规范命名体系一致带来的好处
-- `达理/USER.md`, 跟上面SOUL.MD是一样的道理

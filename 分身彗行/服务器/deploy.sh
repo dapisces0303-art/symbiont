@@ -52,10 +52,18 @@ write_if_changed() {
     fi
 }
 
-copy_file() {  # 单源复制（dst 内容 = src，单一权威源）
+# 分身 workspace 是单文件环境：本体侧文件内的同目录下钻链接 [文字](现状.md)
+# 在此失效。扁平化为纯文字（保留 http(s):// 外链），避免死链残留污染世界标准
+# persona。信息无损：画像/灵魂信息自包含在正文文字，下钻仅本体侧深读入口。
+flatten_md_links() {
+    perl -i -pe 's/\[([^\]]+)\]\((?!https?:\/\/)[^)]+\)/$1/g' "$1"
+}
+
+copy_file() {  # 单源复制 + 链接扁平化（dst 内容 = src，单一权威源）
     local src="$1"; local dst="$2"
     require_file "$src"
     local tmp; tmp="$(mktemp)"; cat "$src" > "$tmp"
+    flatten_md_links "$tmp"
     write_if_changed "$dst" "$tmp"
 }
 
@@ -72,6 +80,7 @@ SOUL_TMP="$(mktemp)"
     echo ""
     cat "$PERSONALITY_DIR/SOUL.特化.md"
 } > "$SOUL_TMP"
+flatten_md_links "$SOUL_TMP"
 write_if_changed "$WORKSPACE/SOUL.md" "$SOUL_TMP"
 
 # USER.md 单一权威源 = 本体 达理/USER.md（不再在分身侧手抄一份达理画像）

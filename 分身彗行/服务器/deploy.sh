@@ -11,7 +11,6 @@ set -e
 REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 OPENCLAW_HOME="$HOME/.openclaw"
 WORKSPACE="$OPENCLAW_HOME/workspace"
-WORKSPACE_LIGHT="$OPENCLAW_HOME/workspace-light"
 SYSTEMD_DIR="/etc/systemd/system"
 
 # 颜色输出
@@ -29,7 +28,7 @@ if [ ! -f "$OPENCLAW_HOME/openclaw.json" ]; then
 fi
 
 # ---- 确保目标目录存在 ----
-mkdir -p "$WORKSPACE" "$WORKSPACE_LIGHT"
+mkdir -p "$WORKSPACE"
 
 # ---- 同步人格文件 ----
 # 一处维护原则：本体是单一权威源，workspace 文件由本脚本「构建时组装/复制」生成。
@@ -81,7 +80,6 @@ copy_file "$REPO_DIR/达理/USER.md"          "$WORKSPACE/USER.md"
 # 分身特化文件（无本体副本，分身/OpenClaw 独有）
 copy_file "$PERSONALITY_DIR/IDENTITY.md"    "$WORKSPACE/IDENTITY.md"
 copy_file "$PERSONALITY_DIR/HEARTBEAT.md"   "$WORKSPACE/HEARTBEAT.md"
-copy_file "$PERSONALITY_DIR/LIGHT_SOUL.md"  "$WORKSPACE_LIGHT/SOUL.md"
 
 # MEMORY.md：不由本脚本管理（不 cp、不清空）。
 #   分身的运行时记忆归分身（服务器侧 OpenClaw 自有），由本体定期巡检、值得沉淀的

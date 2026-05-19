@@ -80,7 +80,7 @@ me/
 │
 ├── 分身彗行/                             # 🔄 分身（接口/实现分离）
 │   ├── index.md                         # 知识地图 + 接口/实现说明
-│   ├── 人格/                            # 分身特化身份（SOUL.特化 / IDENTITY / HEARTBEAT / LIGHT_SOUL）
+│   ├── 人格/                            # 分身特化身份（SOUL.特化 / IDENTITY / HEARTBEAT）
 │   ├── 服务器/                          # 宿主：阿里云机器.md + deploy.sh（部署脚本归位）
 │   └── openclaw/                        # 一种实现（可换平台）
 │       ├── index.md                     # 模型/同步/部署总览 + workspace 映射

@@ -38,13 +38,6 @@
     "list": [
       {
         "id": "main"
-      },
-      {
-        "id": "light",
-        "name": "light",
-        "workspace": "/root/.openclaw/workspace-light",
-        "agentDir": "/root/.openclaw/agents/light/agent",
-        "model": "volcengine/glm-5.1"
       }
     ]
   },

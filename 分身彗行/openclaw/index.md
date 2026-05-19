@@ -27,7 +27,6 @@
 | `workspace/USER.md` | **单源复制** = `达理/USER.md` | `达理/USER.md`（不再分身侧手抄画像） |
 | `workspace/IDENTITY.md` | 复制 `../人格/IDENTITY.md` | 分身特化（无本体副本） |
 | `workspace/HEARTBEAT.md` | 复制 `../人格/HEARTBEAT.md` | 分身特化 |
-| `workspace-light/SOUL.md` | 复制 `../人格/LIGHT_SOUL.md` | 分身特化（light agent） |
 | `workspace/MEMORY.md` | **deploy.sh 不管理** | 分身运行时自有，见下「记忆反哺」 |
 
 - systemd service：`网关/openclaw.service`、`网关/dingtalk-bridge.service` → `/etc/systemd/system/`

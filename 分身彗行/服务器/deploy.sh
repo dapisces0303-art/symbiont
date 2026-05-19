@@ -1,13 +1,14 @@
 #!/bin/bash
 # ============================================================
-# 彗行同步部署脚本
+# 彗行同步部署脚本（归位于 分身彗行/服务器/）
 # 用途：在服务器上执行，将 git repo 中的文件部署到 OpenClaw 运行位置
-# 使用：cd /root/me && git pull && bash deploy.sh
+# 使用：cd /root/me && git pull && bash 分身彗行/服务器/deploy.sh
 # ============================================================
 
 set -e
 
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+# 本脚本位于 <repo>/分身彗行/服务器/，上溯两级即仓库根
+REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 OPENCLAW_HOME="$HOME/.openclaw"
 WORKSPACE="$OPENCLAW_HOME/workspace"
 WORKSPACE_LIGHT="$OPENCLAW_HOME/workspace-light"

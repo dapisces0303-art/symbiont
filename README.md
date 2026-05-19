@@ -80,10 +80,10 @@ me/
 │
 ├── 分身彗行/                             # 🔄 分身（接口/实现分离）
 │   ├── index.md                         # 知识地图 + 接口/实现说明
-│   ├── 阿里云服务器.md                   # 宿主服务器事实（impl-agnostic）
-│   ├── 人格/{SOUL, LIGHT_SOUL, IDENTITY, HEARTBEAT, MEMORY, USER}.md  # 分身上下文（接口层）
+│   ├── 人格/                            # 分身特化身份（SOUL.特化 / IDENTITY / HEARTBEAT / LIGHT_SOUL）
+│   ├── 服务器/                          # 宿主：阿里云机器.md + deploy.sh（部署脚本归位）
 │   └── openclaw/                        # 一种实现（可换平台）
-│       ├── index.md                     # 模型/同步/部署总览
+│       ├── index.md                     # 模型/同步/部署总览 + workspace 映射
 │       └── 网关/  核心机制/  渠道/钉钉/  规划/
 │
 ├── .claude/                             # ⚙️ Claude Code 工具实现层（薄壳）
@@ -96,7 +96,7 @@ me/
 │   ├── 需求/
 │   └── 彗行本体-*.{xmind,md}            # 思维导图与分析
 │
-├── README.md / deploy.sh
+├── README.md                           # 仓库总览（deploy.sh 已归位 分身彗行/服务器/）
 └── claude/                              # 个人凭据（.gitignore 排除）
 ```
 
@@ -130,6 +130,6 @@ me/
 git clone https://gitee.com/dapisces/me.git /root/me
 cp 分身彗行/openclaw/网关/openclaw.json.template ~/.openclaw/openclaw.json
 # 编辑填入真实密钥
-cd /root/me && bash deploy.sh
-# crontab: */5 * * * * cd /root/me && git pull -q && bash deploy.sh >> /tmp/deploy.log 2>&1
+cd /root/me && bash 分身彗行/服务器/deploy.sh
+# crontab: */5 * * * * cd /root/me && git pull -q && bash 分身彗行/服务器/deploy.sh >> /tmp/deploy.log 2>&1
 ```

@@ -69,7 +69,7 @@ ssh -i $SSH_KEY -o StrictHostKeyChecking=no $SSH_USER@$SERVER "<命令>"
 # 步骤2：SSH触发服务器同步
 source .claude/skills/server-proxy/instances/openclaw-server.env
 ssh -i $SSH_KEY -o StrictHostKeyChecking=no $SSH_USER@$SERVER \
-  "cd /root/me && git pull && bash deploy.sh"
+  "cd /root/me && git pull && bash 分身彗行/服务器/deploy.sh"
 ```
 
 **注意**：人格文件（SOUL.md/USER.md 等）由 deploy.sh **cp 复制/组装**生成（非符号链接，OpenClaw 会静默忽略 workspace 外符号链接），bootstrap 每轮注入，pull+deploy 后即生效，无需重启。
@@ -349,7 +349,7 @@ grep -E '"logLevelName":"(ERROR|WARN)"' /tmp/openclaw/openclaw-$(date +%F).log |
    - 达理画像 → `达理/USER.md`
    - 分身特化（工作模式/能力边界/cron 用法）→ `分身彗行/人格/SOUL.特化.md`
    - 身份卡/心跳清单/light → `分身彗行/人格/{IDENTITY,HEARTBEAT,LIGHT_SOUL}.md`
-2. commit + push → 等 cron 同步（或手动 `cd /root/me && git pull && bash deploy.sh`）
+2. commit + push → 等 cron 同步（或手动 `cd /root/me && git pull && bash 分身彗行/服务器/deploy.sh`）
 3. deploy.sh **组装/复制**生成 workspace 文件（`SOUL.md` = `彗行/SOUL.md` + `SOUL.特化.md`；`USER.md` = `达理/USER.md`）。**用 cp，不能 symlink，OpenClaw 会静默忽略**
 4. bootstrap 每轮注入，无需重启服务或重置 session
 5. **MEMORY.md 不在此流程**：分身运行时记忆归服务器侧，本体巡检后沉淀回权威源（类比项目彗行 toSelf/）

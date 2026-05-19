@@ -14,7 +14,7 @@
 
 ## 同步与部署
 
-- 机制见 [`../阿里云服务器.md`](../阿里云服务器.md) § 同步机制（git pull + `deploy.sh`）
+- 机制见 [`../服务器/阿里云机器.md`](../服务器/阿里云机器.md) § 同步机制（git pull + `deploy.sh`）
 - gateway 端口 `18789`（bind loopback）
 
 ### workspace 文件映射（一处维护 · deploy.sh 构建时生成）
@@ -63,6 +63,6 @@
 | [`核心机制/定时任务.md`](核心机制/定时任务.md) | Cron 调度：创建、主动发消息、实战 |
 | [`核心机制/心跳机制.md`](核心机制/心跳机制.md) | Heartbeat 配置、成本优化、与 Cron 区别 |
 | [`核心机制/多Agent协作.md`](核心机制/多Agent协作.md) | sessions_spawn 异步机制、限制、最佳实践 |
-| [`规划/phase-4-技能扩展.md`](规划/phase-4-技能扩展.md) | ClawHub 社区技能 + 自研技能路线 |
+| [`规划/技能扩展.md`](规划/技能扩展.md) | ClawHub 社区技能 + 自研技能路线 |
 
 > 配置优化最佳实践（Token/Memory/安全/性能调优）见 openclaw 技能 `best-practices.md`。

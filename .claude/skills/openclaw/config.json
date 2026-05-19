@@ -14,7 +14,7 @@
     "method": "git",
     "remote": "https://gitee.com/dapisces/me.git",
     "cron_interval": "*/5 * * * *",
-    "deploy_script": "deploy.sh"
+    "deploy_script": "分身彗行/服务器/deploy.sh"
   },
 
   "channels": {

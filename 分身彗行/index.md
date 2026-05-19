@@ -9,15 +9,15 @@
 | 层 | 内容 | 位置 |
 |---|---|---|
 | 接口（分身特化身份） | 分身特化灵魂段、身份卡、心跳清单、light agent | [`人格/`](人格/) |
-| 接口（宿主基础设施） | 服务器事实、git 同步机制 | [`阿里云服务器.md`](阿里云服务器.md) |
+| 接口（宿主基础设施） | 服务器事实、git 同步机制、部署脚本 | [`服务器/`](服务器/)（阿里云机器.md + deploy.sh） |
 | 实现（当前 = OpenClaw，可换） | 模型 / 渠道 / 网关 / 平台能力 / 规划 / workspace 映射 | [`openclaw/`](openclaw/) |
 
-> 未来若换实现（别的 Agent 平台），只新增同级 `分身彗行/<新实现>/`，`人格/` 与 `阿里云服务器.md` 不动。这是 [`~/.claude/rules/design-mindset.md` #3 接口/实现分离的多层应用](../.claude/rules/design-mindset.md) 在分身层的落地。
+> 未来若换实现（别的 Agent 平台），只新增同级 `分身彗行/<新实现>/`，`人格/` 与 `服务器/` 不动。这是 [`~/.claude/rules/design-mindset.md` #3 接口/实现分离的多层应用](../.claude/rules/design-mindset.md) 在分身层的落地。
 
 ## 导航
 
 - **分身特化身份** [`人格/`](人格/) — `SOUL.特化.md`（仅分身特化段）/ `IDENTITY.md` / `HEARTBEAT.md` / `LIGHT_SOUL.md`。**不含 SOUL/USER/MEMORY 全量副本**（见下「一处维护」）。
-- **宿主服务器** [`阿里云服务器.md`](阿里云服务器.md) — IP / 仅密钥登录 / git 同步。
+- **宿主服务器** [`服务器/阿里云机器.md`](服务器/阿里云机器.md) — IP / 仅密钥登录 / git 同步；同目录 `deploy.sh` 部署脚本。
 - **当前实现** [`openclaw/index.md`](openclaw/index.md) — 模型 / 渠道 / 部署 / **workspace 文件映射** / 平台知识库。
 - **运维操作** → openclaw 技能（单一真源，含 CLI / 踩坑 SOP / 配置优化最佳实践）。
 

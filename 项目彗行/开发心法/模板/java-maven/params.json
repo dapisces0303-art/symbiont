@@ -45,10 +45,6 @@
     "required": true,
     "example": "20260507用户登录优化"
   },
-  "soul_path": {
-    "desc": "彗行灵魂文件绝对路径",
-    "default": "/Users/dalihuang/IdeaProjects/pisces/me/彗行/SOUL.md"
-  },
   "me_path": {
     "desc": "彗行本体仓库绝对路径（用于 @ 引用开发心法等）",
     "default": "/Users/dalihuang/IdeaProjects/pisces/me"

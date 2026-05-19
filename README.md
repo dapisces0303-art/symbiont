@@ -11,7 +11,7 @@
 ├── 本体协作框架     → 本体协作框架/（彗行自我管理：名词解释 / 框架约定 / 自我升级 / 认知达理 / 自觉性 / 自省自我沉淀 / 重构）
 ├── 项目彗行         → 项目彗行/（本体的项目化身：开发心法 + 项目协作框架）
 ├── 彗行的AI 团队     → 彗行的AI 团队/（AI 团队接口层 · 真源在 .claude/agents/）
-└── 分身彗行         → 分身彗行/（OpenClaw · 远程服务器独立运行）
+└── 分身彗行         → 分身彗行/（接口=人格/服务器 · 实现=openclaw/，可换平台）
 ```
 
 ## 命名体系（4 实体 · 概念稳定 / 载体对齐标准）
@@ -63,15 +63,14 @@ me/
 │   ├── 认知达理.md                       # @ 达理/USER.md
 │   ├── 自觉性.md                         # @ ~/.claude/rules/
 │   ├── 自省自我沉淀.md
-│   └── 重构.md                          # @ 项目彗行/开发心法/沉淀日志.md
+│   └── 重构.md                          # @ 项目彗行/开发心法/通用/沉淀日志.md
 │
 ├── 项目彗行/                             # 🔧 本体在业务项目里的化身
 │   ├── index.md                         # 定位与边界
 │   ├── 项目协作框架.md                    # .ai/ + .claude/ 设计 · toSelf 三态目录
 │   └── 开发心法/                         # 跨项目通用范式 + 项目彗行初始化指南
 │       ├── index.md
-│       ├── 通用/{协作流程, 启动指南}.md
-│       ├── 沉淀日志.md                   # 代谢轨迹
+│       ├── 通用/{协作流程, 启动指南, 沉淀日志}.md   # 沉淀日志 = 代谢轨迹
 │       ├── java后端/  前端/  python/  数据库/
 │       └── 模板/java-maven/             # .claude/ + .ai/ 完整脚手架
 │
@@ -79,10 +78,13 @@ me/
 │   ├── index.md
 │   └── 团队.md                          # 7 角色索引 + 调度规则 + 协议
 │
-├── 分身彗行/                             # 🔄 OpenClaw 远程实现
-│   ├── index.md / 最佳实践.md
-│   ├── 人格/{SOUL, LIGHT_SOUL, IDENTITY, HEARTBEAT, MEMORY, USER}.md
-│   ├── 网关/  核心机制/  渠道/钉钉/  规划/
+├── 分身彗行/                             # 🔄 分身（接口/实现分离）
+│   ├── index.md                         # 知识地图 + 接口/实现说明
+│   ├── 阿里云服务器.md                   # 宿主服务器事实（impl-agnostic）
+│   ├── 人格/{SOUL, LIGHT_SOUL, IDENTITY, HEARTBEAT, MEMORY, USER}.md  # 分身上下文（接口层）
+│   └── openclaw/                        # 一种实现（可换平台）
+│       ├── index.md                     # 模型/同步/部署总览
+│       └── 网关/  核心机制/  渠道/钉钉/  规划/
 │
 ├── .claude/                             # ⚙️ Claude Code 工具实现层（薄壳）
 │   ├── CLAUDE.md                        # @彗行/SOUL.md + @达理/协作约定.md
@@ -106,7 +108,7 @@ me/
 - **概念稳定 / 载体对齐标准**：术语是体系语言，物理名对齐世界标准
 - **一处维护**：跨项目通用的内容放用户级 `~/.claude/`，避免本体级重复
 - **职责单一**：每个文件只对一类内容负责
-- **代谢可见**：每次重要演化沉淀到 `项目彗行/开发心法/沉淀日志.md`
+- **代谢可见**：每次重要演化沉淀到 `项目彗行/开发心法/通用/沉淀日志.md`
 - **Git 同步**：仓库是权威源，服务器通过 `git pull + deploy.sh` 自动同步
 
 ## 同步机制
@@ -126,7 +128,7 @@ me/
 
 ```bash
 git clone https://gitee.com/dapisces/me.git /root/me
-cp 分身彗行/网关/openclaw.json.template ~/.openclaw/openclaw.json
+cp 分身彗行/openclaw/网关/openclaw.json.template ~/.openclaw/openclaw.json
 # 编辑填入真实密钥
 cd /root/me && bash deploy.sh
 # crontab: */5 * * * * cd /root/me && git pull -q && bash deploy.sh >> /tmp/deploy.log 2>&1

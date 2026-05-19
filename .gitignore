@@ -21,7 +21,7 @@ Thumbs.db
 .claude/skills/role-responsibilities/
 
 # === 敏感文件（含密钥/密码，禁止提交）===
-分身彗行/网关/openclaw.json
+分身彗行/openclaw/网关/openclaw.json
 .claude/skills/server-proxy/instances/*.env
 *.pem
 *.key

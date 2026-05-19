@@ -59,7 +59,7 @@ copy_file "$PERSONALITY_DIR/LIGHT_SOUL.md" "$WORKSPACE_LIGHT/SOUL.md"
 
 # ---- 同步 systemd 服务文件（复制，因为 systemd 不支持符号链接）----
 log "同步 systemd 服务文件..."
-GATEWAY_DIR="$REPO_DIR/分身彗行/网关"
+GATEWAY_DIR="$REPO_DIR/分身彗行/openclaw/网关"
 NEED_RELOAD=false
 
 sync_service() {
@@ -85,11 +85,11 @@ if [ "$NEED_RELOAD" = true ]; then
 fi
 
 # ---- 同步钉钉桥接代码 ----
-if [ -d "$REPO_DIR/分身彗行/渠道/钉钉" ]; then
+if [ -d "$REPO_DIR/分身彗行/openclaw/渠道/钉钉" ]; then
     log "同步钉钉桥接..."
     mkdir -p /root/dingtalk-bridge
     # 只同步 index.js（node_modules 不动）
-    cp "$REPO_DIR/分身彗行/渠道/钉钉/index.js" /root/dingtalk-bridge/index.js 2>/dev/null || true
+    cp "$REPO_DIR/分身彗行/openclaw/渠道/钉钉/index.js" /root/dingtalk-bridge/index.js 2>/dev/null || true
 fi
 
 # ---- 完成 ----

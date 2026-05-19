@@ -18,13 +18,13 @@ description: "OpenClaw AI Agent 平台完整操作技能。涵盖服务器管理
 彗行本体（Claude Code / 本地目录）
     │
     ├── 本体目录：/Users/dalihuang/IdeaProjects/pisces/me/
-    │   ├── 分身/人格/             ← 人格源文件（权威源）
-    │   ├── 分身/网关/             ← 网关配置模板
-    │   └── 分身/核心机制/         ← 知识库文档
+    │   ├── 分身彗行/人格/             ← 人格源文件（权威源·接口层）
+    │   ├── 分身彗行/openclaw/网关/    ← 网关配置模板
+    │   └── 分身彗行/openclaw/核心机制/ ← 知识库文档
     │
     └── 分身（OpenClaw服务器）—— 通过 Git 同步
         ├── /root/me/              ← Git 仓库（定时 pull）
-        ├── ~/.openclaw/workspace/ ← 符号链接到 repo
+        ├── ~/.openclaw/workspace/ ← deploy.sh cp 复制（非符号链接）
         ├── ~/.openclaw/openclaw.json ← 手动维护（含密钥）
         └── openclaw gateway (port 见 config.json)
 ```
@@ -210,6 +210,11 @@ for i in 1 2 3; do sleep 2 && openclaw cron list --token $OPENCLAW_GATEWAY_TOKEN
 
 **大小限制**：超过 `bootstrapMaxChars` 的文件被截断，关键指令放文件前部。
 
+## 配套参考
+
+- [`reference.md`](reference.md) — CLI 完整命令树 + 配置结构 + 升级/渠道踩坑 SOP（CRITICAL）
+- [`best-practices.md`](best-practices.md) — 配置优化（Token/Memory/Agent/安全/Gateway 性能调优，官文研究精华）
+
 ## 能力索引（知道有什么 → 用到时详查 → 详查后沉淀到本文件的对应章节）
 
 ### Agent 工具集
@@ -337,13 +342,13 @@ grep -E '"logLevelName":"(ERROR|WARN)"' /tmp/openclaw/openclaw-$(date +%F).log |
 ## 操作检查清单
 
 ### 修改人格文件
-1. 本地 `分身/人格/` 修改 → commit + push
+1. 本地 `分身彗行/人格/` 修改 → commit + push
 2. 等待服务器 cron 同步（或手动 `cd /root/me && git pull && bash deploy.sh`）
 3. deploy.sh 会复制文件到 workspace（**不能用 symlink，OpenClaw 会静默忽略**）
 4. bootstrap 每轮注入，无需重启服务或重置 session
 
 ### 修改配置
-1. 本地修改 `分身/网关/openclaw.json.template`（模板）
+1. 本地修改 `分身彗行/openclaw/网关/openclaw.json.template`（模板）
 2. SSH 到服务器，**优先用 `openclaw config set <path> <value> [--strict-json]`** 走官方 schema 校验通道
    - 直接 jq 手改 `~/.openclaw/openclaw.json` 在新版会被 reload 校验拒绝、写入 `*.clobbered.<ts>` 隔离、自动从 `last-good` 回滚（详见故障排查表）
    - 写入后跑 `openclaw config validate`，看到 `Config valid` 才算过

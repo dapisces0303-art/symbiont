@@ -330,7 +330,7 @@ openclaw logs --follow    # 追踪日志
 ### 代理配置注意事项（CRITICAL）
 - **只能设`HTTPS_PROXY`，不能设`HTTP_PROXY`**：`HTTP_PROXY`会破坏gateway的WebSocket监听
 - 当前方案：服务器运行mihomo代理服务（端口7890），openclaw.service中仅设置`HTTPS_PROXY`
-- 管理脚本：`分身/网关/proxy-manage.sh`（status/restart/test/update/logs）
+- 管理脚本：`分身彗行/openclaw/网关/proxy-manage.sh`（status/restart/test/update/logs）
 - mihomo配置：`/etc/mihomo/config.yaml`
 - mihomo服务：`/etc/systemd/system/mihomo.service`
 - Clash订阅更新需从本机下载（服务器被Cloudflare拦截），使用`proxy-manage.sh update`
@@ -441,7 +441,7 @@ systemctl restart openclaw
 openclaw channels capabilities --channel feishu  # Probe: ok 才算装好
 ```
 
-**部署新分身时**：deploy.sh / 启动脚本必须包含 `openclaw plugins install @openclaw/feishu`。本体网关模板（`分身/网关/openclaw.json.template`）只声明 `plugins.entries.feishu.enabled = true` 不会自动安装 npm 包。
+**部署新分身时**：deploy.sh / 启动脚本必须包含 `openclaw plugins install @openclaw/feishu`。本体网关模板（`分身彗行/openclaw/网关/openclaw.json.template`）只声明 `plugins.entries.feishu.enabled = true` 不会自动安装 npm 包。
 
 **插件物理位置**：`/root/.openclaw/npm/node_modules/@openclaw/feishu/`，peerDependency `openclaw` 自动 link 到 `/usr/lib/node_modules/openclaw`。
 
@@ -595,7 +595,7 @@ journalctl -u openclaw --since "15 min ago" --no-pager \
 
 ### 配置防御（避免回退）
 
-把 dmPolicy + allowFrom 写进 `分身/网关/openclaw.json.template`（git 受控的本体网关模板），下次冷启动/重新部署不会回退到 `pairing`：
+把 dmPolicy + allowFrom 写进 `分身彗行/openclaw/网关/openclaw.json.template`（git 受控的本体网关模板），下次冷启动/重新部署不会回退到 `pairing`：
 
 ```json5
 "channels": {

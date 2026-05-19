@@ -38,16 +38,18 @@ description: 初始化项目的星轨工程体系配置。当需要为新项目�
 ├── index.md
 ├── 工作流程.md
 ├── 项目规范与约定/
-├── 需求/
-│   ├── index.md              ← 各批次状态总览
+├── requirements/
+│   ├── index.md              ← 项目需求状态总览
 │   ├── task.md               ← 多需求任务汇总（上层看板）
 │   ├── question.md           ← 多需求疑问汇总（上层看板）
 │   ├── memory.md             ← 跨需求记忆
-│   └── <yyyyMMdd需求名>/
+│   └── <yyyyMMdd_req_xxx>/
 │       ├── index.md          ← 需求主入口＝总览
+│       ├── prd.md            ← 产品需求拆解
 │       ├── task.md           ← 任务看板
 │       ├── question.md       ← 未解决疑问
-│       ├── 原始需求文件/      ← 达理维护·权威源
+│       ├── memory.md         ← 需求记忆
+│       ├── 原始需求/          ← 达理维护·权威源
 │       └── 技术输出/          ← SQL / 技术方案
 └── toSelf/
     ├── 已阅/

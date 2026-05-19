@@ -11,8 +11,8 @@
 # 1. 整体拷贝模板（含 .claude/ 和 .ai/，与项目结构一致）
 cp -r ~/IdeaProjects/pisces/me/项目彗行/开发心法/模板/java-maven/. <项目根>/
 
-# 2. 把 .ai/需求/{{需求名}}/ 中的 {{需求名}} 重命名为实际批次名
-#    例：20260507用户登录优化
+# 2. 把 .ai/requirements/{{需求名}}/ 中的 {{需求名}} 重命名为实际批次名
+#    例：20260507_req_用户登录优化
 
 # 3. 全局替换文件中的 {{var}} 占位（按 params.json 填实际值）
 #    project_name / jdk_version / framework / build_command / db_*
@@ -27,7 +27,7 @@ cp -r ~/IdeaProjects/pisces/me/项目彗行/开发心法/模板/java-maven/. <�
 cp -r ~/IdeaProjects/pisces/me/项目彗行/开发心法/模板/java-maven/.ai <项目根>/
 # 改 {{需求名}} 目录名 + 全局替换 {{var}}
 # 在项目级 .claude/CLAUDE.md 追加：
-#   @~/IdeaProjects/pisces/me/项目彗行/开发心法/通用/协作流程.md
+#   @~/IdeaProjects/pisces/me/项目彗行/开发心法/初始化指南.md
 #   @~/IdeaProjects/pisces/me/项目彗行/开发心法/java后端/协作流程-补.md
 ```
 
@@ -43,17 +43,21 @@ java-maven/
 │   └── skills/                     # 项目数据/调试技能（mysql-query 等）
 └── .ai/                            # → 项目/.ai/（AI 协作目录，工具无关接口层）
     ├── index.md                    # 接口层知识地图
-    ├── 工作流程.md                  # 项目特有协作约定
-    ├── 项目规范与约定/              # 框架/JDK/DB/模块命名（权威源）
-    ├── 需求/
-    │   ├── index.md              ← 各需求批次状态总览
-    │   ├── task.md / question.md / memory.md  ← 多需求汇总（上层看板）
+    ├── 工作流程.md                  # 彗行在项目里的工作流程（稳定，引用 requirements/index.md）
+    ├── 项目规范与约定/              # 权威源 → 内化到 .claude/
+    ├── requirements/
+    │   ├── index.md                # 项目需求状态总览
+    │   ├── task.md                 # 多需求任务汇总（上层看板）
+    │   ├── question.md             # 多需求疑问汇总（上层看板）
+    │   ├── memory.md               # 跨需求记忆
     │   └── {{需求名}}/
-    │       ├── index.md          ← 需求主入口＝总览
-    │       ├── task.md           ← 任务看板
-    │       ├── question.md       ← 未解决疑问
-    │       ├── 原始需求文件/      ← 达理维护·权威源
-    │       └── 技术输出/          ← SQL / 技术方案
+    │       ├── index.md            # 需求主入口＝总览
+    │       ├── prd.md              # 产品需求拆解
+    │       ├── task.md             # 任务看板
+    │       ├── question.md         # 未解决疑问
+    │       ├── memory.md           # 需求记忆
+    │       ├── 原始需求/            # 达理维护·权威源
+    │       └── 技术输出/            # SQL / 技术方案
     └── toSelf/                      # 向本体反哺三态（根=待阅 / 已阅/ / 已阅并沉淀/）
 ```
 
@@ -61,14 +65,12 @@ java-maven/
 
 ## 接口/实现分离原则
 
-- **`.ai/`** = AI 协作接口层（工具无关）—— 协作过程文件，永久使用
+- **`.ai/`** = AI 协作接口层（工具无关）—— 协作过程目录，永久使用
 - **`.claude/`** = Claude Code 工具实现层（工具特定）—— 将来若换 `.cursor/` `.opencode/`，只需替换 wrapper，`.ai/` 内容不动
 
 ## 配套文档
 
-- [新项目启动指南（通用）](../../通用/启动指南.md)
-- [新项目启动指南-补（Java 模板特有）](../../java后端/启动指南-补.md)
-- [开发协作流程（通用）](../../通用/协作流程.md)
+- [初始化与协作指南（通用）](../../初始化指南.md)
 - [开发协作流程-补（Java 微服务联调）](../../java后端/协作流程-补.md)
 - [触发型契约（启动 / 沉淀 / 重构）](~/.claude/rules/triggers.md)
 

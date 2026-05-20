@@ -1,7 +1,7 @@
 # OpenClaw — 分身的当前实现
 
 > 分身（接口层 = [`../index.md`](../index.md)）的一种实现。换平台时只新增同级 `<新实现>/`，接口层（人格/身份/服务器）不动。
-> **参数权威源**：[`~/.claude/skills/openclaw/config.json`](../../.claude/skills/openclaw/config.json)。**运维 SOP 单一真源**：openclaw 技能。本文件只做实现总览，不重复命令。
+> **参数权威源**：[本体 `.claude/skills/openclaw/config.json`](../../.claude/skills/openclaw/config.json)。**运维 SOP 单一真源**：openclaw 技能。本文件只做实现总览，不重复命令。
 
 ## 模型（以 config.json `models` 为准）
 
@@ -51,6 +51,7 @@
 | [`核心机制/定时任务.md`](核心机制/定时任务.md) | Cron 调度：创建、主动发消息、实战 |
 | [`核心机制/心跳机制.md`](核心机制/心跳机制.md) | Heartbeat 配置、成本优化、与 Cron 区别 |
 | [`核心机制/多Agent协作.md`](核心机制/多Agent协作.md) | sessions_spawn 异步机制、限制、最佳实践 |
-| [`规划/技能扩展.md`](规划/技能扩展.md) | ClawHub 社区技能 + 自研技能路线 |
+
+> 分身远期能力路线（与平台无关）→ [`../规划.md`](../规划.md)。
 
 > 配置优化最佳实践（Token/Memory/安全/性能调优）见 openclaw 技能 `best-practices.md`。

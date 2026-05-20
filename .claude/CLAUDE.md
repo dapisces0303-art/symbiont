@@ -13,6 +13,10 @@
 - `~/IdeaProjects/pisces/me/彗行的AI 团队/` — AI 团队（含 7 角色索引；真源在本目录 `agents/`）
 - `~/IdeaProjects/pisces/me/分身彗行/` — 分身实现（OpenClaw）
 
+## 触发型契约（本体专属）
+
+@../本体协作框架/重构/index.md
+
 ## Claude Code 工具特定（仅本目录）
 
 - `agents/` — 7 角色 agent 定义（Claude Code 调度真源；接口在 [`../彗行的AI 团队/团队.md`](../彗行的AI 团队/团队.md)）

@@ -6,7 +6,7 @@
 
 ## 知识分层（沉淀时定位归属）
 
-沉淀该写哪一层 → [`~/.claude/rules/triggers.md` § 沉淀契约 step 2](../../../../.claude/rules/triggers.md)（真源）。**经验沉淀（本目录）** = 场景素材层：按场景累积"该往 CLAUDE.md/skills/rules/memory 填什么"。
+沉淀该写哪一层 → [`../协作机制/沉淀契约.md` step 2](../协作机制/沉淀契约.md)（真源）。**经验沉淀（本目录）** = 场景素材层：按场景累积"该往 CLAUDE.md/skills/rules/memory 填什么"。
 
 ## 按场景维度（见名知意）
 

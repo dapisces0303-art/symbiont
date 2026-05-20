@@ -35,4 +35,4 @@ Java 后端 / 前端 / Python / 跨栈 → 决定 @ 引用哪个 [`项目彗行/
 
 ## 配套
 
-启动契约完整动作流程见 [`~/.claude/rules/triggers.md`](~/.claude/rules/triggers.md) § 启动契约。
+启动契约完整动作流程见 [`~/IdeaProjects/pisces/me/项目彗行/协作机制/启动契约.md`](../../../项目彗行/协作机制/启动契约.md)。

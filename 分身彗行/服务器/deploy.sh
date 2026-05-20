@@ -92,7 +92,7 @@ copy_file "$PERSONALITY_DIR/HEARTBEAT.md"   "$WORKSPACE/HEARTBEAT.md"
 
 # MEMORY.md：不由本脚本管理（不 cp、不清空）。
 #   分身的运行时记忆归分身（服务器侧 OpenClaw 自有），由本体定期巡检、值得沉淀的
-#   直接写回权威源（达理/USER.md / 达理/协作约定.md / 彗行/SOUL.md），类比项目彗行 toSelf/。
+#   直接写回权威源（达理/USER.md / 本体协作框架/自省自我沉淀/协作约定.md / 彗行/SOUL.md），类比项目彗行 toSelf/。
 #   故本仓库理论上不维护 分身彗行/人格/MEMORY.md，deploy 也绝不覆盖服务器上的运行时记忆。
 
 # ---- 同步 systemd 服务文件（复制，因为 systemd 不支持符号链接）----

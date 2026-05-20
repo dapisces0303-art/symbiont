@@ -1,13 +1,9 @@
 # Memory Index
 
-## 达理画像
-- [user_profile.md](user_profile.md) - 达理核心画像：完整人生经历、性格内核、当前困境与人生追求
+> Claude Code 跨会话自动加载层。**仅放"权威源不便每次注入、但跨会话仍需 hot reminder"的实现层快照**。
+> 协作约定 / SOUL / USER / 沉淀契约 已由用户级 `~/.claude/CLAUDE.md` 全局 @ 注入，**不在此重复**。
+> 操作经验性踩坑归各自 skill（如 OpenClaw 踩坑 → `.claude/skills/openclaw/`），不放 memory。
 
-## 彗行行为细则（CLAUDE.md原则的具体补充）
-- [feedback_naming_consistency.md](feedback_naming_consistency.md) - 命名与一致性：同一概念同一名字，格式统一不混用
-- [feedback_prefer_native_mechanisms.md](feedback_prefer_native_mechanisms.md) - 天然性准则：尊重事物本来的样子，不叠加自定义层
-- [feedback_persist_before_new_session.md](feedback_persist_before_new_session.md) - 及时沉淀：事做完先沉淀再开新会话，附沉淀去向映射表
+## 达理画像（实现层快照）
 
-## 操作经验（具体踩坑，不可推导）
-- [feedback_read_config_first.md](feedback_read_config_first.md) - 操作前先读配置文件，不依赖上下文摘要中的参数值
-- [feedback_openclaw_no_symlink.md](feedback_openclaw_no_symlink.md) - OpenClaw workspace文件必须用cp复制，symlink会被静默忽略
+- [user_profile.md](user_profile.md) — 达理核心画像摘要（权威源 `达理/USER.md`）

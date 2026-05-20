@@ -21,10 +21,10 @@
 
 - `agents/` — 7 角色 agent 定义（Claude Code 调度真源；接口在 [`../彗行的AI 团队/团队.md`](../彗行的AI 团队/团队.md)）
 - `skills/` — 跨场景技能（claude-api / claudecode / git / openclaw / pdf / xlsx ...）
-- `memory/` — auto memory 索引
+- `memory/` — Claude Code 跨会话自动加载层。**仅放实现层快照**（如 `user_profile.md`）；权威源在体系层（SOUL / USER / 协作约定 / 沉淀契约），不在 memory 重复
 - `settings.json` / `settings.local.json` — Claude Code 配置
 
 ## 用户级 + 顶层入口
 
-- 用户画像 + 跨项目元规则：`~/.claude/CLAUDE.md` + `~/.claude/rules/`
+- 用户级游离件全图：见 [`../本体协作框架/对外接口.md` §四 外部托管文件](../本体协作框架/对外接口.md)（用户级 CLAUDE.md / rules/ / settings.json / skills/ 等仓外但归本体管理的文件）
 - 仓库说明：[`../README.md`](../README.md)

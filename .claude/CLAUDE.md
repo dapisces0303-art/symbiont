@@ -15,12 +15,15 @@
 
 ## 触发型契约（本体专属）
 
-@../本体协作框架/重构/index.md
+触发型契约由 Claude Code skill 系统承载（按需触发，不污染常驻 context）。本体子类 skill：
+- `refactor-pisces-me` — 重构契约本体特化（继承用户级 `refactor`，套 [`~/.claude/rules/inheritance-by-convention.md`](~/.claude/rules/inheritance-by-convention.md) 分层继承约定）
+
+认知层（工具无关）住 [`../本体协作框架/重构/index.md`](../本体协作框架/重构/index.md)。
 
 ## Claude Code 工具特定（仅本目录）
 
 - `agents/` — 7 角色 agent 定义（Claude Code 调度真源；接口在 [`../彗行的AI 团队/团队.md`](../彗行的AI 团队/团队.md)）
-- `skills/` — 跨场景技能（claude-api / claudecode / git / openclaw / pdf / xlsx ...）
+- `skills/` — 跨场景技能（claudecode / openclaw / server-proxy / refactor-pisces-me 本体子类 ...）
 - `memory/` — Claude Code 跨会话自动加载层。**仅放实现层快照**（如 `user_profile.md`）；权威源在体系层（SOUL / USER / 协作约定 / 沉淀契约），不在 memory 重复
 - `settings.json` / `settings.local.json` — Claude Code 配置
 

@@ -32,7 +32,7 @@
 
 | 层 | 路径 | 装什么 |
 |---|---|---|
-| **用户级** | `~/.claude/` | 任何项目都生效：**全局 @ 注入** SOUL / USER / 协作约定 / 入驻契约 / 沉淀契约；**rules/ 自动加载** progressive-disclosure（写入分层）+ inheritance-by-convention（分层继承约定 · 约定大于配置）；**skills/** refactor（重构方法论基类） |
+| **用户级** | `~/.claude/` | 任何项目都生效：**全局 @ 注入** SOUL / USER / 协作约定（3 个内核）；**rules/ 自动加载** progressive-disclosure（写入分层）+ inheritance-by-convention（分层继承 · 约定大于配置）；**skills/** 触发型契约基类+彗行子类：refactor / onboarding / knowledge-routing 三组 |
 | **彗行本体** | 本仓库 `~/IdeaProjects/pisces/me/` | 彗行特有：灵魂 / 达理认知 / 本体协作框架 / 项目彗行 / AI 团队 / 分身实现 |
 | **项目级** | 各项目自己的 `.claude/` + `.ai/` | 项目独有：业务规则、协作过程目录、运维 |
 

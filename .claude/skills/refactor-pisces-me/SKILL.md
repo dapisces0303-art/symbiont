@@ -1,6 +1,6 @@
 ---
 name: refactor-pisces-me
-description: refactor 在彗行本体仓库（~/IdeaProjects/pisces/me/）的本体特化（继承用户级 refactor skill）。当达理在本仓内说"重构 / 整一下我们的上下文 / 整一下协作框架"时，与基类 refactor skill 联合使用——补本体专属的五类扫描清单、关键术语保留、规模研判分流、沉淀位置。
+description: refactor 的本体特化（继承基类，仅本体仓内）。补五类扫描清单（用户级/本体/经验沉淀/隐形加载层/外部托管全图）、关键术语保留、沉淀位置。触发：本体仓内说"重构 / 整一下上下文 / 整一下协作框架"。
 ---
 
 # 重构 · 彗行本体特化（L1 子类）

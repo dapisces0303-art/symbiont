@@ -68,7 +68,6 @@ PLACEHOLDER_URLS = {'url', 'path', 'xxx', 'yyy', 'text', 'foo', 'bar'}
 
 def scan_deadlinks(root):
     issues = []
-    in_code_block = False
     for f in find_markdown_files(root):
         try:
             content = f.read_text(encoding='utf-8')
@@ -289,9 +288,13 @@ def render_section(name, issues, severity, max_items=50):
 
 
 def cmd_all(root):
+    """跑所有扫描 · 返回 (report_markdown, has_scan_error)。
+    has_scan_error=True 时调用方应 exit 非 0，避免分身静默推送假报告。
+    """
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
     sections = []
     totals = {'🔴': 0, '🟠': 0, '🟢': 0}
+    has_scan_error = False
 
     for name, fn, sev, _ in SCAN_META:
         try:
@@ -299,16 +302,19 @@ def cmd_all(root):
         except Exception as e:
             issues = [(name, 0, f"扫描失败: {type(e).__name__}: {e}")]
             sev = '🔴'
+            has_scan_error = True
         totals[sev] += len(issues)
         sections.append(render_section(name, issues, sev))
 
     header = (
         f"### {now} · 自动巡检（防腐）\n\n"
         f"**扫描范围**：全仓 .md（排除 tmp/ 沉淀日志.md 反思日志.md 巡检日志.md）\n"
-        f"**结论**：🔴 {totals['🔴']} 项 / 🟠 {totals['🟠']} 项 / 🟢 {totals['🟢']} 项\n"
+        f"**结论**：🔴 {totals['🔴']} 项 / 🟠 {totals['🟠']} 项 / 🟢 {totals['🟢']} 项"
     )
+    if has_scan_error:
+        header += "\n**⚠ 注意**：本次扫描存在内部错误（见 🔴 段）— 报告不完整"
 
-    return header + '\n' + '\n'.join(sections) + '\n---\n'
+    return header + '\n\n' + '\n'.join(sections) + '\n---\n', has_scan_error
 
 
 # ========== main ==========
@@ -327,7 +333,10 @@ def main():
         sys.exit(2)
 
     if args.command == 'all':
-        print(cmd_all(root))
+        report, has_error = cmd_all(root)
+        print(report)
+        if has_error:
+            sys.exit(2)  # 区分于"有问题但扫描成功"（=1）
         return
 
     fn_map = dict((cmd, fn) for _, fn, _, cmd in SCAN_META)

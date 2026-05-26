@@ -29,7 +29,7 @@ description: onboarding 的彗行特化（继承基类）。补 `.ai/`+`.claude/
 
 4. **工程全景的彗行存放位置**：`.ai/项目规范与约定/工程全景.md`，子项目深探产出住 `.ai/项目规范与约定/外围工程/<工程>.md` 或 `核心模块/<模块>.md`。
 
-5. **Phase 2 长程自主迭代衔接**：转入 [`~/IdeaProjects/pisces/me/本体协作框架/长程自主迭代.md`](~/IdeaProjects/pisces/me/本体协作框架/长程自主迭代.md) 机制。
+5. **Phase 2 长程自主迭代衔接**：转入 [`~/IdeaProjects/pisces/me/本体协作框架/演进.md`](~/IdeaProjects/pisces/me/本体协作框架/演进.md) 机制。
 
 6. **沉淀回路的彗行路由**：踩坑/范式 → 走 [`knowledge-routing-pisces-me` skill](../knowledge-routing-pisces-me/SKILL.md)（沉淀契约彗行特化）决定归宿。
 

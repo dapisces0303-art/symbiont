@@ -67,7 +67,7 @@ OpenAI 的关键洞察：agent 卡住时不是 prompt 更努力，而是补工�
 
 Anthropic 实验：context 接近上限时模型有"提前结束焦虑"。Compaction 没解决，**主动 reset + structured handoff 才行**。
 
-**对彗行的对应**：长程自主迭代（`本体协作框架/自我升级/`）应明确"什么时候主动让对话结束"，并写明下一对话需要的 handoff artifact——而不是依赖 Claude Code 自动 compaction。
+**对彗行的对应**：长程自主迭代（`本体协作框架/演进.md`）应明确"什么时候主动让对话结束"，并写明下一对话需要的 handoff artifact——而不是依赖 Claude Code 自动 compaction。
 
 ### 6. Evaluator 不能是 Generator 自己
 
@@ -92,4 +92,4 @@ OpenAI 反复强调：在低吞吐量人工时代不合理的做法（最少化�
 - 渐进披露元规则：`~/.claude/rules/progressive-disclosure.md`
 - 分层继承约定：`~/.claude/rules/inheritance-by-convention.md`
 - 协作约定 12 条：`本体协作框架/自省/协作约定.md`
-- 本体长程自主迭代：`本体协作框架/自我升级/`
+- 本体长程自主迭代：`本体协作框架/演进.md`

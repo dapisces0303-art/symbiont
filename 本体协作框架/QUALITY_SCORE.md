@@ -26,5 +26,5 @@ _（待累积）_
 ## 关联
 
 - 评分维度详解 → [`巡检/体检.md`](巡检/体检.md)
-- 评分实施 → [`../.claude/skills/harness-self-check/scripts/compute-quality-score.sh`](../.claude/skills/harness-self-check/scripts/compute-quality-score.sh)
+- 评分实施 → [`.claude/skills/harness-self-check/scripts/compute-quality-score.sh`](.claude/skills/harness-self-check/scripts/compute-quality-score.sh)
 - 演化沉淀 → [`../项目彗行/沉淀日志.md`](../项目彗行/沉淀日志.md)

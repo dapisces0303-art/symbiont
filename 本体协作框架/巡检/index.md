@@ -58,7 +58,7 @@
 
 ## 五、与现有体系的整合
 
-- **协作约定 #1 加强版**：🟠 级问题必须显式调度 [`reviewer` agent](~/.claude/agents/reviewer.md)，落实"Generator-Evaluator 分离"
+- **协作约定 #1 加强版**：🟠 级问题必须显式调度 [`reviewer` agent](../../.claude/agents/reviewer.md)，落实"Generator-Evaluator 分离"
 - **协作约定 #13 主动 Context Reset**：长扫描跨多次会话时按 #13 留 handoff
 - **演进.md § 三角代谢**：巡检是「本体 ← 自我巡检」的新代谢路径（与 项目反哺 / 分身反哺 / 学习参考反哺 并列）
 - **对外接口.md**：巡检的输入源（要校验本表所有路径有效）
@@ -66,7 +66,7 @@
 
 ## 六、实现层指针
 
-- 工具特定实现：[`../.claude/skills/harness-self-check/`](../.claude/skills/harness-self-check/)
-- 分身入口：[`../分身彗行/服务器/巡检.sh`](../分身彗行/服务器/巡检.sh)（被 cron 调用）
+- 工具特定实现：[`../../.claude/skills/harness-self-check/`](../../.claude/skills/harness-self-check/)
+- 分身入口：[`../../分身彗行/服务器/巡检.sh`](../../分身彗行/服务器/巡检.sh)（被 cron 调用）
 
 > 本目录是**接口层 / 工具无关认知**，将来换 .cursor/.opencode/ 等工具，认知文件不动，只换 skill 实现。

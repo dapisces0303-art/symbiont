@@ -25,8 +25,8 @@ description: knowledge-routing 的彗行特化（继承基类）。补 8 行全�
 | 跨工具中性元规则 | `~/.claude/rules/` 新增独立文件 | "渐进披露 / 分层继承约定 这种跨工具元规则" |
 | 跨场景方法论 | `~/.claude/skills/<base>/SKILL.md` 新建基类 | "入驻 / 重构 / 沉淀 这种通用方法论" |
 | 跨语言后端编程心法 | `~/IdeaProjects/pisces/me/项目彗行/经验沉淀/java后端/达理式/` | "组件生命周期 / DAG 三件套 / 命令模式 等达理式范式" |
-| 对达理认知 / 协作方式（事件层） | `~/IdeaProjects/pisces/me/本体协作框架/自省自我沉淀/反思日志.md` | 被纠正的事件原案 |
-| 对达理认知 / 协作方式（规则层） | `~/IdeaProjects/pisces/me/本体协作框架/自省自我沉淀/协作约定.md` | 从事件抽出的可执行规则 |
+| 对达理认知 / 协作方式（事件层） | `~/IdeaProjects/pisces/me/本体协作框架/自省/反思日志.md` | 被纠正的事件原案 |
+| 对达理认知 / 协作方式（规则层） | `~/IdeaProjects/pisces/me/本体协作框架/自省/协作约定.md` | 从事件抽出的可执行规则 |
 | 内核级灵魂沉淀 | `~/IdeaProjects/pisces/me/彗行/SOUL.md` / `~/IdeaProjects/pisces/me/达理/USER.md` | 体系底层价值观 / 主人画像 |
 | 彗行特有其他认知 | `~/IdeaProjects/pisces/me/本体协作框架/` 对应子目录 | 名词解释 / 自我升级 / 接口实现分离 等 |
 | 特定栈范式 / 踩坑 | `~/IdeaProjects/pisces/me/项目彗行/经验沉淀/<场景>/` | "Java 后端常见踩坑" |
@@ -38,9 +38,9 @@ description: knowledge-routing 的彗行特化（继承基类）。补 8 行全�
 
 业务项目 `.ai/toSelf/` 三态目录（未读 / 已阅 / 已阅并沉淀）→ 反哺彗行本体。详见 [`~/IdeaProjects/pisces/me/项目彗行/协作机制/沉淀回流.md`](~/IdeaProjects/pisces/me/项目彗行/协作机制/沉淀回流.md)。
 
-## 彗行特有：自省自我沉淀闭环
+## 彗行特有：自省闭环
 
-反思日志（事件层）↔ 协作约定（规则层）双件套闭环——见 [`~/IdeaProjects/pisces/me/本体协作框架/自省自我沉淀/index.md`](~/IdeaProjects/pisces/me/本体协作框架/自省自我沉淀/index.md)。
+反思日志（事件层）↔ 协作约定（规则层）双件套闭环——见 [`~/IdeaProjects/pisces/me/本体协作框架/自省/index.md`](~/IdeaProjects/pisces/me/本体协作框架/自省/index.md)。
 
 ## 彗行特有：沉淀日志（代谢轨迹）
 

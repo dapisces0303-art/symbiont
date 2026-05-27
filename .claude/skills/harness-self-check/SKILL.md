@@ -55,6 +55,17 @@ python3 scan.py freshness    # 任务5 文件新鲜度 > 90天（🟢）
 
 **禁止行为**：本 skill **不能**自动 commit 业务文件修复（违反保守策略 + 协作约定 #1 加强版）。只能 commit 巡检日志本身（属于代谢轨迹）。
 
+## Propose-Guard 闭环
+
+> 认知/方法论权威源在 [`本体协作框架/巡检/index.md`](~/IdeaProjects/pisces/me/本体协作框架/巡检/index.md) § 六 Propose-Guard 闭环（含 Evaluate→Diagnose→Propose→Guard 四步对位表 + 与协作约定 #1 / #14 的关系）。
+> 本节是工具实现层补充——执行层细节。
+
+**实现关键约束**：
+- `scan.py` 当前只覆盖 Evaluate（扫描）+ 部分 Diagnose（列出问题）；Propose 和 Guard 升级**待落地**
+- Propose 写入巡检日志格式：在 🔴/🟠 项下追加 `**Propose**: <具体修复>` 行
+- Guard 实现：应用修复前调 `QUALITY_SCORE` 评分函数（待写）做前后对比
+- **保守原则**：所有 Propose 不自动执行——产到巡检日志、达理审完手动 commit
+
 ## 详细机制
 
 按需加载：[`reference.md`](reference.md)（算法细节 / 维护规则 / 误报处理 / 添加新扫描任务）

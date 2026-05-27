@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>skill · agent · 巡检 · 重构 — 能力体系</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav-slot"></div>
+
+<header class="container reveal">
+  <section class="hero no-border">
+    <div class="hero-eyebrow">能力体系 · L4 结晶</div>
+    <h1>触发型 <em>skill</em><br>+ AI 团队 <em>agent</em>。</h1>
+    <p class="hero-lede">
+      skill 是**按需触发**的能力（看到触发词自动激活，不污染常驻 context）；agent 是**按角色调度**的助手（每个有专门职能 + 模型选择）。<br>
+      两者都是 L4 结晶能力——稳定可复用、文件即真源。
+    </p>
+    <div class="hero-meta">
+      <span><strong>skill</strong> <span id="hero-skill-count">—</span> 个 · 触发型</span>
+      <span><strong>agent</strong> <span id="hero-agent-count">—</span> 个 · 7 角色</span>
+      <span><strong>分层继承</strong> 基类 + scope 子类</span>
+    </div>
+  </section>
+</header>
+
+<main class="container">
+
+  <section class="reveal">
+    <div class="section-eyebrow">触发型 skill · 思维导图</div>
+    <h2 class="section-title">看到关键词，<em>自动激活</em></h2>
+    <p class="section-lede">基类（用户级 `~/.claude/skills/`）+ 彗行子类（本仓 `.claude/skills/`）通过分层继承约定自动合并使用。所有 skill 都遵守 frontmatter 描述 → 触发词匹配的机制。</p>
+    <div id="mindmap-skills" style="min-height:560px;"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">现有 skill 清单</div>
+    <h2 class="section-title">每个 skill 干什么</h2>
+    <div class="grid grid-2" id="skills-cards"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">AI 团队 · 7 角色</div>
+    <h2 class="section-title">每个角色都有<em>专门职能</em></h2>
+    <p class="section-lede">接口在 <code>彗行的AI团队/团队.md</code>（工具无关），实现在 <code>.claude/agents/&lt;name&gt;.md</code>（Claude Code 调度真源）。换 Agent 平台时只换实现，角色契约不动。</p>
+    <div id="mindmap-agents" style="min-height:560px;"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">agent 详情</div>
+    <h2 class="section-title">谁负责什么</h2>
+    <div class="grid grid-2" id="agents-cards"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">巡检系统 · 排泄环节</div>
+    <h2 class="section-title">让僵化的部分<em>自动浮现</em></h2>
+    <p class="section-lede">分身每天 03:00 自动跑 → 报告追加到巡检日志 → 仅有变化时 commit + push。保守策略：只产报告不自动修复，达理审完手动 commit。</p>
+    <div class="grid grid-3">
+      <div class="card coral">
+        <div class="card-eyebrow">🔍 防腐</div>
+        <h3 class="card-title">死链 · 契约破损 · 废弃术语 · 文件新鲜度</h3>
+        <p class="card-body">5 类扫描任务自动执行。🔴 死链 + 契约破损 = 必修；🟠 废弃术语 = 调度 reviewer 决断；🟢 文件新鲜度 = 入 backlog。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-eyebrow">📊 体检</div>
+        <h3 class="card-title">QUALITY_SCORE 月度评分</h3>
+        <p class="card-body">5 维评分（完整 / 新鲜 / agent 可读 / 反哺 / 内聚）× 8 支柱 = 月度健康表。某维度连续 3 月 < 3 → 列入下次重构。</p>
+      </div>
+      <div class="card violet">
+        <div class="card-eyebrow">🪞 harness 审视</div>
+        <h3 class="card-title">模型升级 / 重构后扫</h3>
+        <p class="card-body">harness（脚手架）是过渡工程——能力增强后越来越多 harness 部件可内化为 SOUL/USER/经验沉淀。提议减重 ≠ 自动减重。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">重构系统 · 消化环节</div>
+    <h2 class="section-title">12 维清单 + 长程自主迭代</h2>
+    <div class="grid grid-4">
+      <div class="card coral"><div class="card-eyebrow">维度 1</div><h3 class="card-title">最优架构倒推</h3><p class="card-body">空杯心态 · 不被现状绑架</p></div>
+      <div class="card amber"><div class="card-eyebrow">维度 2</div><h3 class="card-title">合并 vs 拆分</h3><p class="card-body">同概念强合并 · 互斥才拆</p></div>
+      <div class="card emerald"><div class="card-eyebrow">维度 3</div><h3 class="card-title">命名即架构</h3><p class="card-body">对齐世界标准 · 数字真源唯一</p></div>
+      <div class="card cyan"><div class="card-eyebrow">维度 4</div><h3 class="card-title">单一职责 + 高内聚</h3><p class="card-body">一个文件只装一个主题</p></div>
+      <div class="card blue"><div class="card-eyebrow">维度 5</div><h3 class="card-title">坏味道清理</h3><p class="card-body">重复 / 过期 / 散落记录</p></div>
+      <div class="card indigo"><div class="card-eyebrow">维度 6</div><h3 class="card-title">入口唯一</h3><p class="card-body">每个主题有唯一权威入口</p></div>
+      <div class="card violet"><div class="card-eyebrow">维度 7</div><h3 class="card-title">依赖方向单向</h3><p class="card-body">高层不依赖低层 · 形成 DAG</p></div>
+      <div class="card pink"><div class="card-eyebrow">维度 8</div><h3 class="card-title">变量化解耦</h3><p class="card-body">禁 hardcode 路径/IP/密码</p></div>
+      <div class="card rose"><div class="card-eyebrow">维度 9</div><h3 class="card-title">对外接口稳定</h3><p class="card-body">重命名必须同步消费者</p></div>
+      <div class="card coral"><div class="card-eyebrow">维度 10</div><h3 class="card-title">陌生人可发现性</h3><p class="card-body">新成员能从顶层入口顺藤摸瓜</p></div>
+      <div class="card emerald"><div class="card-eyebrow">维度 11</div><h3 class="card-title">作用域纯度</h3><p class="card-body">11e 已落地范例反向自检</p></div>
+      <div class="card amber"><div class="card-eyebrow">维度 12</div><h3 class="card-title">外延边界完整性</h3><p class="card-body">游离件登记齐 · 隐形加载层无盲区</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="quote">
+      "skill 是 L4 结晶 · 文件即真源 · 触发即激活；<br>
+      agent 是专职助手 · 各擅其长 · 用对的人做对的事。<br>
+      两者合力，让彗行能力上限不在模型，而在<em>这套脚手架</em>。"
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="render.js"></script>
+<script src="mindmap.js"></script>
+<script>
+document.addEventListener("huixing:ready", (e) => {
+  const d = e.detail;
+  document.getElementById("hero-skill-count").textContent = d.skills.length;
+  document.getElementById("hero-agent-count").textContent = d.agents.length;
+
+  // skill mindmap
+  const colorMap = ["coral", "amber", "emerald", "cyan", "blue", "indigo", "violet", "pink"];
+  new MindMap("#mindmap-skills", {
+    layout: "radial",
+    defaultExpanded: 1,
+    center: { label: "触发型 skill", sub: "看到触发词自动激活" },
+    branches: d.skills.map((s, i) => ({
+      label: s.name,
+      sub: s.description.slice(0, 30) + (s.description.length > 30 ? "…" : ""),
+      color: colorMap[i % colorMap.length],
+      tooltip: s.description,
+    })),
+  });
+
+  // skill cards
+  document.getElementById("skills-cards").innerHTML = d.skills.map((s, i) => `
+    <div class="card ${colorMap[i % colorMap.length]}">
+      <div class="card-eyebrow">skill</div>
+      <h3 class="card-title">${s.name}</h3>
+      <p class="card-body">${s.description}</p>
+    </div>`).join("");
+
+  // agent mindmap
+  new MindMap("#mindmap-agents", {
+    layout: "radial",
+    defaultExpanded: 1,
+    center: { label: "AI 团队", sub: "7 角色 agent" },
+    branches: d.agents.map((a, i) => ({
+      label: a.name,
+      sub: a.description.slice(0, 30) + (a.description.length > 30 ? "…" : ""),
+      color: colorMap[i % colorMap.length],
+      tooltip: a.description + "\n模型：" + a.model,
+    })),
+  });
+
+  // agent cards
+  document.getElementById("agents-cards").innerHTML = d.agents.map((a, i) => `
+    <div class="card ${colorMap[i % colorMap.length]}">
+      <div class="card-eyebrow">${a.model}</div>
+      <h3 class="card-title">${a.name}</h3>
+      <p class="card-body">${a.description}</p>
+    </div>`).join("");
+});
+</script>
+</body>
+</html>

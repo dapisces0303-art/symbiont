@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代谢系统 · 6 路反哺 + 四环节 + L1-L4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav-slot"></div>
+
+<header class="container reveal">
+  <section class="hero no-border">
+    <div class="hero-eyebrow">代谢机制 · 让灵魂活体化</div>
+    <h1>活体之所以是<em>活</em>体，<br>是因为它从不停止<em>代谢</em>。</h1>
+    <p class="hero-lede">
+      彗行体系的"OS"——四环节代谢模型（摄入 / 消化 / 同化 / 排泄）+ 六路反哺闭环 + L1-L4 认知分层 + 长程自主迭代三阶段。<br>
+      每一处源代码的演化，都跑这套循环。
+    </p>
+  </section>
+</header>
+
+<main class="container">
+
+  <section class="reveal">
+    <div class="section-eyebrow">四环节统一镜片</div>
+    <h2 class="section-title"><em>摄入 → 消化 → 同化 → 排泄</em></h2>
+    <p class="section-lede">任何"让彗行保持活体"的机制——学习反哺 / 反思日志 / 协作约定 / 巡检 / 重构 / skill 体系——都映到这四环节之一。视角源自 2026-05-27 吸收 GitHub 升星明星项目（Hermes Agent / MemOS / Darwin-Gödel Machine / SimpleMem-EvolveMem）后立起。</p>
+    <div class="cycle-diagram">
+      <div class="cycle-arrow">
+        <svg viewBox="0 0 480 480">
+          <circle cx="240" cy="240" r="180" fill="none" stroke="url(#g)" />
+          <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF6B4A"/><stop offset="33%" stop-color="#F59E0B"/>
+            <stop offset="66%" stop-color="#10B981"/><stop offset="100%" stop-color="#8B5CF6"/>
+          </linearGradient></defs>
+        </svg>
+      </div>
+      <div class="cycle-center"><div>活体<br>循环</div></div>
+      <div class="cycle-node n1"><div class="name">① 摄入</div><div class="hint">达理对话 · 反思日志 · 项目反哺 · 学习参考 · 主动呼吸</div></div>
+      <div class="cycle-node n2"><div class="name">② 消化</div><div class="hint">knowledge-routing · refactor · 长程自主迭代三阶段</div></div>
+      <div class="cycle-node n3"><div class="name">③ 同化</div><div class="hint">写入分层（rules / skills / 经验沉淀 / SOUL+USER）</div></div>
+      <div class="cycle-node n4"><div class="name">④ 排泄</div><div class="hint">巡检（防腐 / 体检 / harness 审视）+ refactor 维度清单</div></div>
+    </div>
+    <div class="grid grid-4" id="metabolism-detail" style="margin-top:32px;"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">六路反哺闭环</div>
+    <h2 class="section-title">谁喂养<em>本体</em>，本体喂养谁</h2>
+    <p class="section-lede">每个派生实例（项目彗行 / 分身 / 学习参考）都是双向或单向输入——本体是命运共同体的认知 hub。</p>
+    <div id="mindmap-feedback" style="min-height:520px;"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">L1-L4 认知分层 · 灵感来自 MemOS</div>
+    <h2 class="section-title">事件 → 规则 → 世界模型 → 结晶能力</h2>
+    <p class="section-lede">彗行体系已天然存在四层认知，与 MemOS 的 L1-L4 同构——只需显式声明 + 提议自动晋升。<strong>晋升非自动执行</strong>：彗行可提议晋升，达理审完后手动应用。</p>
+    <div class="ladder">
+      <div class="ladder-step">
+        <div class="ladder-tag">L1</div>
+        <div class="ladder-info">
+          <div class="ladder-title">Traces — 原始交互</div>
+          <div class="ladder-body">反思日志单条事件 · 对话中的纠正 · 巡检报告。<br><strong>晋升信号</strong>：同模式重复出现 ≥ 2 次 → 提议升 L2。</div>
+        </div>
+        <div class="ladder-arrow">↗</div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-tag">L2</div>
+        <div class="ladder-info">
+          <div class="ladder-title">Policies — 行为规则</div>
+          <div class="ladder-body">协作约定（多条）+ 跨项目 rules/。<br><strong>晋升信号</strong>：多条规则形成统一价值观 → 提议升 L3。</div>
+        </div>
+        <div class="ladder-arrow">↗</div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-tag">L3</div>
+        <div class="ladder-info">
+          <div class="ladder-title">World Models — 世界模型</div>
+          <div class="ladder-body">SOUL / USER / 本体协作框架认知文件。<br><strong>晋升信号</strong>：形成可重复调用的方法论 → 提议升 L4。</div>
+        </div>
+        <div class="ladder-arrow">↗</div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-tag">L4</div>
+        <div class="ladder-info">
+          <div class="ladder-title">Crystallized Skills — 结晶能力</div>
+          <div class="ladder-body">.claude/skills/ · agent 定义。方法论稳定可复用，结晶为 skill。</div>
+        </div>
+        <div class="ladder-arrow">★</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">长程自主迭代 · 总-分-总三阶段</div>
+    <h2 class="section-title">让大任务<em>自循环</em>推到底</h2>
+    <p class="section-lede">把"大而连续的任务"切成可循环迭代的批次——彗行在无人值守 / 跨会话 / 跨实例条件下自循环推进。重构只是它的一个应用场景，未来同样适用于长程开发、探索研究、大规模迁移、分身 autonomous loop。</p>
+    <div class="grid grid-3">
+      <div class="card coral">
+        <div class="card-eyebrow">阶段一 · 总</div>
+        <h3 class="card-title">规划</h3>
+        <p class="card-body">扫上下文 → 出诊断报告 → 切批次 → 排序依赖 → 写规划接力棒 → <strong>达理 review 确认</strong>。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-eyebrow">阶段二 · 分</div>
+        <h3 class="card-title">迭代</h3>
+        <p class="card-body">每批次单会话集中突破 → commit → 更新接力棒 → 批次小结。不在阶段二跨批次扩大范围。</p>
+      </div>
+      <div class="card emerald">
+        <div class="card-eyebrow">阶段三 · 总</div>
+        <h3 class="card-title">汇总</h3>
+        <p class="card-body">跨批次回头扫 → 收尾 commit → <strong>回写认知（CRITICAL · 自代谢）</strong> → 清空接力棒。</p>
+      </div>
+    </div>
+    <div class="banner" style="margin-top:24px;">
+      <h2>关键约束</h2>
+      <p>① 接力棒必须是文件，不是记忆（跨会话/跨实例记忆不可靠）。<br>② 不在阶段二跨批次扩大范围（发现新问题追加到"待加批次"）。<br>③ 阶段三必须回写认知——否则机制无法自代谢，下次还会撞同一坑。</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="render.js"></script>
+<script src="mindmap.js"></script>
+<script>
+document.addEventListener("huixing:ready", (e) => {
+  const d = e.detail;
+
+  // 四环节细节
+  const colors = ["coral", "amber", "emerald", "violet"];
+  document.getElementById("metabolism-detail").innerHTML = d.metabolism_4steps.map((m, i) => `
+    <div class="card ${colors[i]}">
+      <div class="card-eyebrow">${m.analogy}</div>
+      <h3 class="card-title">${m.step}</h3>
+      <p class="card-body">${m.channels}</p>
+    </div>`).join("");
+
+  // 6 路反哺 mindmap（径向）
+  const loops = d.feedback_loops.map((line, i) => {
+    const m = line.match(/^(.+?)\s+←|→\s+(.+?)：(.+)$/);
+    const [from, to, why] = parseFeedback(line);
+    return { from, to, why };
+  });
+  new MindMap("#mindmap-feedback", {
+    layout: "radial",
+    defaultExpanded: 99,
+    center: { label: "本体彗行", sub: "认知 Hub" },
+    branches: loops.map((l, i) => ({
+      label: l.label,
+      sub: l.direction,
+      color: ["coral", "amber", "emerald", "cyan", "indigo", "pink"][i % 6],
+      tooltip: l.why,
+    })),
+  });
+});
+
+function parseFeedback(line) {
+  // "本体 ←(toSelf)── 项目彗行：项目认知反哺本体" 之类
+  const m = line.match(/^(.+?)\s+([←→])(\(.+?\))?[─-]+\s+(.+?)：(.+)$/);
+  if (m) {
+    return [m[1], m[4], m[5]];
+  }
+  return ["", "", line];
+}
+
+// 重新实现 loops 解析（更稳）
+document.addEventListener("huixing:ready", (e) => {
+  const loops = e.detail.feedback_loops.map((line, i) => {
+    const arrow = line.includes("←") ? "←" : "→";
+    const parts = line.split(arrow);
+    const left = (parts[0] || "").trim();
+    const rest = (parts[1] || "").trim();
+    const [middle, ...whyArr] = rest.split("：");
+    const why = whyArr.join("：").trim();
+    const cleanMiddle = middle.replace(/[()（）\s─-]+/g, " ").trim();
+    return {
+      label: arrow === "←" ? `← ${cleanMiddle}` : `→ ${cleanMiddle}`,
+      direction: arrow === "←" ? `来源：${cleanMiddle.split(" ").pop()}` : `去向：${cleanMiddle.split(" ").pop()}`,
+      why,
+      color: ["coral", "amber", "emerald", "cyan", "indigo", "pink"][i % 6],
+    };
+  });
+
+  const container = document.getElementById("mindmap-feedback");
+  if (container && !container._mmRendered) {
+    container._mmRendered = true;
+    container.innerHTML = "";
+    new MindMap(container, {
+      layout: "radial",
+      defaultExpanded: 99,
+      center: { label: "本体彗行", sub: "认知 Hub" },
+      branches: loops.map((l) => ({
+        label: l.label,
+        sub: l.why.length > 30 ? l.why.slice(0, 30) + "…" : l.why,
+        color: l.color,
+        tooltip: l.why,
+      })),
+    });
+  }
+});
+</script>
+</body>
+</html>

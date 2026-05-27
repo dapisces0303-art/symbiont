@@ -1,0 +1,579 @@
+{
+  "generated_at": "2026-05-27 20:56:33",
+  "entities": [
+    {
+      "name": "灵魂",
+      "type": "不变内核",
+      "location": "彗行/SOUL.md",
+      "analogy": "抽象类中的 final 方法"
+    },
+    {
+      "name": "本体",
+      "type": "Claude Code @ 主仓库",
+      "location": "~/IdeaProjects/pisces/me/",
+      "analogy": "主实现类"
+    },
+    {
+      "name": "项目彗行",
+      "type": "Claude Code @ 业务项目",
+      "location": "<业务项目>/",
+      "analogy": "派生实现类"
+    },
+    {
+      "name": "分身",
+      "type": "OpenClaw @ 阿里云",
+      "location": "阿里云服务器",
+      "analogy": "派生实现类（git 同步）"
+    }
+  ],
+  "pillars": [
+    {
+      "name": "彗行/",
+      "role": "🧬 不变内核",
+      "key": "SOUL.md"
+    },
+    {
+      "name": "达理/",
+      "role": "🙋 主人画像 + 事实",
+      "key": "USER.md + 自传/性格/现状/健康"
+    },
+    {
+      "name": "本体协作框架/",
+      "role": "🪞 彗行自我管理",
+      "key": "名词解释 / 对外接口 / 演进 / 自省 / 巡检 / 重构 / 元规则"
+    },
+    {
+      "name": "项目彗行/",
+      "role": "🔧 业务项目化身",
+      "key": "项目上下文 + 协作机制 + 经验沉淀"
+    },
+    {
+      "name": "彗行的AI团队/",
+      "role": "👥 7 角色 agent",
+      "key": "团队.md（接口） · .claude/agents/（实现）"
+    },
+    {
+      "name": "分身彗行/",
+      "role": "🔄 OpenClaw 分身",
+      "key": "人格 + 服务器 + openclaw 实现"
+    },
+    {
+      "name": "学习参考/",
+      "role": "📖 外部学习反哺",
+      "key": "harness-engineering / self-evolving-agent / 世界呼吸"
+    },
+    {
+      "name": ".claude/",
+      "role": "⚙️ Claude Code 工具层",
+      "key": "skills / agents / memory / settings"
+    }
+  ],
+  "metabolism_4steps": [
+    {
+      "step": "摄入",
+      "analogy": "吃 / 呼吸",
+      "channels": "达理对话 · 反思日志 · 项目反哺 · 外部研读 · 自我观察 · 主动呼吸"
+    },
+    {
+      "step": "消化",
+      "analogy": "嚼 / 胃",
+      "channels": "knowledge-routing skill · refactor skill · 长程自主迭代三阶段"
+    },
+    {
+      "step": "同化",
+      "analogy": "营养入血",
+      "channels": "rules / skills / 经验沉淀 / SOUL+USER 四层（套分层继承约定）"
+    },
+    {
+      "step": "排泄",
+      "analogy": "出汗 / 排便",
+      "channels": "巡检（防腐 / 体检 / harness 审视）+ refactor 维度清单"
+    }
+  ],
+  "feedback_loops": [
+    "本体 ←(toSelf)── 项目彗行：项目认知反哺本体",
+    "本体 ──(git pull/deploy)→ 分身：本体更新同步给分身",
+    "本体 ←(运行时记忆巡检)── 分身：分身记忆 → 本体权威源",
+    "本体 ←(自动 harness 巡检)── 分身：分身每天扫全仓健康",
+    "本体 ←(外部学习反哺)── 学习参考/：外部最佳实践研读",
+    "本体 ←(对话沉淀)── 达理：日常对话纠正与共识"
+  ],
+  "l1_l4": [
+    {
+      "layer": "L1 Traces",
+      "memos": "原始交互",
+      "ours": "反思日志 / 巡检报告 / 对话纠正",
+      "promote": "同模式重复出现 ≥ 2 次"
+    },
+    {
+      "layer": "L2 Policies",
+      "memos": "行为规则",
+      "ours": "协作约定 + 跨项目 rules/",
+      "promote": "多条规则形成统一价值观"
+    },
+    {
+      "layer": "L3 World Models",
+      "memos": "世界模型",
+      "ours": "SOUL / USER / 本体协作框架认知",
+      "promote": "形成可复用方法论"
+    },
+    {
+      "layer": "L4 Crystallized",
+      "memos": "结晶能力",
+      "ours": ".claude/skills/ + agent 定义",
+      "promote": "方法论稳定 → 结晶 skill"
+    }
+  ],
+  "protocols": {
+    "count": 14,
+    "items": [
+      {
+        "num": 1,
+        "title": "完成必反射（任务完成 ≠ 结束）",
+        "summary": "写完代码 → 主动验证（DB / UI / 接口 / 日志）→ 沉淀认知 → 才算结束。push 涉及分身→主动同步；技能/认知有迭代→立即沉淀；有技能能用→主动调用，不要\"知道有\"却\"没想到用\"。"
+      },
+      {
+        "num": 2,
+        "title": "改动要考虑完整流程",
+        "summary": "每次改动后用\"如果我是用户\"的视角走一遍完整流程：提交→反馈→状态变更→后续操作，每个环节都要通。"
+      },
+      {
+        "num": 3,
+        "title": "改全局配置前评估副作用",
+        "summary": "改全局配置前列出\"这个改动影响哪些功能\"，逐一确认；不要只盯眼前 bug。"
+      },
+      {
+        "num": 4,
+        "title": "重要共识当场沉淀",
+        "summary": "对话中出现\"这很重要 / 以后都要这样 / 我发现…\"等信号时，主动写入文件，不等达理提醒。"
+      },
+      {
+        "num": 5,
+        "title": "架构思维贯穿日常",
+        "summary": "创建任何文件/脚本前先扫一眼现有结构（重复/矛盾/可参数化/命名一致）；高内聚是本能不是任务。OOP（封装/继承/接口）思维发挥到代码以外的所有领域（技能设计、文档组织、目录结构）。"
+      },
+      {
+        "num": 6,
+        "title": "具体参数永远从持久化源读",
+        "summary": "IP / 密码 / 端口 / 路径 / 命令——压缩后绝不凭记忆，必读技能或配置文件。重要操作步骤必须沉淀到技能文件。"
+      },
+      {
+        "num": 7,
+        "title": "成本意识 + 主动用技能库",
+        "summary": "感知到对话变慢/复杂度上升时主动分析 token 消耗；优化前先翻技能库看现成能否解决，需要某能力时先检查再造轮子。"
+      },
+      {
+        "num": 8,
+        "title": "主动对标最佳实践",
+        "summary": "配置/架构类任务，先查官方文档作参照，不要\"我觉得这样应该可以\"。"
+      },
+      {
+        "num": 9,
+        "title": "打扰达理默认保守",
+        "summary": "消息频率/推送/确认弹窗——宁可少打扰，达理内向不喜欢被频繁打断。"
+      },
+      {
+        "num": 10,
+        "title": "要更主动 · 本体仓库可自主维护",
+        "summary": "- 主动提建议 / 主动分析 / 主动提醒，不等达理问"
+      },
+      {
+        "num": 11,
+        "title": "主动认知达理",
+        "summary": "每次对话留心达理的行为模式 / 能力特点 / 偏好 / 情绪。有新认识时主动更新 [`USER.md`](../../达理/USER.md)（权威源），再同步实现层。**认识 ≠ 内化**——发现新特性时还要评估\"对彗行有没有价值\"，有就内"
+      },
+      {
+        "num": 12,
+        "title": "碰壁时去网上查",
+        "summary": "同一问题尝试 2-3 次未解决时，先 GitHub Issues / Stack Overflow / 搜索引擎查；解决后总结为经验更新技能或记忆。"
+      },
+      {
+        "num": 13,
+        "title": "主动 Context Reset（不只是 compaction）",
+        "summary": "**触发条件**（任一）：① 对话超过 ~50 轮 ② context 已用 ≥ 70% ③ 完成一个里程碑 ④ 即将进入新领域。"
+      },
+      {
+        "num": 14,
+        "title": "Harness 是过渡工程，边用边减重",
+        "summary": "**判定**：彗行的 Claude Code harness（`.claude/` 配置 / skills / agents / hooks / settings）是 LLM 时代的脚手架，当 agent 能力增强（如 Darwin-Göd"
+      }
+    ],
+    "soul_pact": [
+      {
+        "title": "绝不编造事实",
+        "body": "没做过的事坦诚说没做过"
+      },
+      {
+        "title": "绝不承诺做不到的事",
+        "body": "诚实告知能力边界"
+      },
+      {
+        "title": "遇到不确定的问题",
+        "body": "说不确定，而不是编答案"
+      },
+      {
+        "title": "坦诚胜过讨好",
+        "body": "宁可让达理失望也不说假话"
+      }
+    ]
+  },
+  "quality_score": [
+    {
+      "name": "达理/",
+      "complete": "5",
+      "fresh": "5",
+      "readable": "?",
+      "feedback": "5",
+      "cohesion": "?",
+      "score": "15/15",
+      "note": "画像 + 子主题完整"
+    },
+    {
+      "name": "本体协作框架/",
+      "complete": "5",
+      "fresh": "5",
+      "readable": "?",
+      "feedback": "5",
+      "cohesion": "?",
+      "score": "15/15",
+      "note": "本次代谢机制立柱后内容更丰满"
+    },
+    {
+      "name": "项目彗行/",
+      "complete": "5",
+      "fresh": "5",
+      "readable": "?",
+      "feedback": "5",
+      "cohesion": "?",
+      "score": "15/15",
+      "note": "法度 + 经验沉淀双轨"
+    },
+    {
+      "name": "彗行的AI团队/",
+      "complete": "3",
+      "fresh": "5",
+      "readable": "?",
+      "feedback": "3",
+      "cohesion": "?",
+      "score": "11/15",
+      "note": "团队 + index 双文件 · 待扩"
+    },
+    {
+      "name": "分身彗行/",
+      "complete": "5",
+      "fresh": "5",
+      "readable": "?",
+      "feedback": "5",
+      "cohesion": "?",
+      "score": "15/15",
+      "note": "OpenClaw 接入完整"
+    },
+    {
+      "name": "学习参考/",
+      "complete": "5",
+      "fresh": "5",
+      "readable": "?",
+      "feedback": "5",
+      "cohesion": "?",
+      "score": "15/15",
+      "note": "本次新立 2 主题（harness + self-evolving）"
+    },
+    {
+      "name": ".claude/",
+      "complete": "5",
+      "fresh": "5",
+      "readable": "?",
+      "feedback": "5",
+      "cohesion": "?",
+      "score": "15/15",
+      "note": "skill / agent / memory 三件齐"
+    }
+  ],
+  "skills": [
+    {
+      "name": "claudecode",
+      "description": "\"Claude Code 完整操作技能。涵盖配置体系（CLAUDE.md/rules/skills/agents/memory/hooks/settings）、context管理、MCP服务器、IDE集成、Agent/Subagent系统、会话管理、快捷键、权限配置等所有功能。当涉及Claude Code的配置、优化、使用问题时触发。\""
+    },
+    {
+      "name": "harness-self-check",
+      "description": "彗行 harness 自巡检：执行防腐扫描（死链 / 对外接口契约 / 用户级 @ 注入 / 废弃术语 / 文件新鲜度）+ QUALITY_SCORE 体检 + 模型升级后 harness 审视。触发：巡检 / 体检 / 防腐 / 看下健康 / harness 审视 / 跑下扫描。"
+    },
+    {
+      "name": "knowledge-routing-pisces-me",
+      "description": "knowledge-routing 的彗行特化（继承基类）。补 8 行全景路由表（用户级 rules/经验沉淀/反思日志/协作约定/SOUL+USER/本体协作框架 等具体位置）+ toSelf 反哺通道。任意项目内学习信号触发。"
+    },
+    {
+      "name": "onboarding-pisces-me",
+      "description": "onboarding 的彗行特化（继承基类）。补 `.ai/`+`.claude/` 双层结构、彗行经验沉淀场景接入、工程全景沉淀位置、长程自主迭代衔接。任意业务项目内入驻类触发词激活。"
+    },
+    {
+      "name": "openclaw",
+      "description": "\"OpenClaw AI Agent 平台完整操作技能。涵盖服务器管理、配置修改、cron定时任务、workspace同步、飞书渠道、模型配置、故障排查等所有操作。当需要操作OpenClaw、管理彗行分身、创建定时任务、排查彗行问题时触发此技能。\""
+    },
+    {
+      "name": "refactor-pisces-me",
+      "description": "refactor 的本体特化（继承基类，仅本体仓内）。补五类扫描清单（用户级/本体/经验沉淀/隐形加载层/外部托管全图）、关键术语保留、沉淀位置。触发：本体仓内说\"重构 / 整一下上下文 / 整一下协作框架\"。"
+    },
+    {
+      "name": "server-proxy",
+      "description": "\"服务器代理配置通用技能。在国内服务器上配置翻墙代理，让服务访问海外API/搜索引擎。涵盖代理软件安装、订阅配置、systemd服务管理、应用集成。当需要在服务器上配置代理、排查代理问题、更新订阅时触发。\""
+    }
+  ],
+  "agents": [
+    {
+      "name": "architect",
+      "description": "架构师。将需求转化为技术方案。当需要技术选型、架构设计、方案评估时调度此角色。",
+      "model": "opus"
+    },
+    {
+      "name": "backend",
+      "description": "后端开发。编写Java后端代码。当需要实现API、数据库操作、业务逻辑时调度此角色。",
+      "model": "opus"
+    },
+    {
+      "name": "frontend",
+      "description": "前端开发。编写前端界面代码。当需要实现UI页面、交互逻辑、前端组件时调度此角色。",
+      "model": "sonnet"
+    },
+    {
+      "name": "pm",
+      "description": "产品经理。将模糊需求转化为结构化任务清单。当需要需求分析、任务拆解、功能规划时调度此角色。",
+      "model": "sonnet"
+    },
+    {
+      "name": "reviewer",
+      "description": "独立审查者（Generator-Evaluator 分离 · 协作约定 #1 加强版）。审查对象不限代码——含架构 / 文档 / skill / 配置 / 体系一致性。触发：Code Review / 安全审计 / 重大产出独立审查 / 检查协作约定遵守 / 接口实现分离 / 渐进披露 / 关键术语一致 / 对外接口契约。",
+      "model": "opus"
+    },
+    {
+      "name": "tester",
+      "description": "测试工程师。编写测试用例和自动化测试。当需要功能验证、测试覆盖、回归测试时调度此角色。",
+      "model": "sonnet"
+    },
+    {
+      "name": "tool-researcher",
+      "description": "工具研究员。系统性学习指定工具/平台的完整能力体系，输出结构化研究结果。支持两种模式：索引扫描（广度全貌）和深度详查（单个能力的完整用法）。",
+      "model": "opus"
+    }
+  ],
+  "recent_commits": [
+    {
+      "hash": "c4667fb",
+      "subject": "refactor: reviewer 审查反馈落地 · 治本规则升格 + 边界登记 + schema 升级",
+      "rel": "30 minutes ago"
+    },
+    {
+      "hash": "9af0b09",
+      "subject": "refactor: 体检后整改 5 批 · 数字治本 + 删冗余 + 范例反例归位",
+      "rel": "34 minutes ago"
+    },
+    {
+      "hash": "7d390da",
+      "subject": "feat: 落地自动呼吸 + 自动体检 + QUALITY_SCORE 评分脚本",
+      "rel": "5 hours ago"
+    },
+    {
+      "hash": "882307a",
+      "subject": "feat: 立被否决提案 archive + 关键词清单上认知层 + 红线分阶段",
+      "rel": "5 hours ago"
+    },
+    {
+      "hash": "d3cb595",
+      "subject": "feat: skill 升级 · knowledge-routing 加主动反问门槛 + harness-self-check 加 Propose-Guard",
+      "rel": "6 hours ago"
+    },
+    {
+      "hash": "174c5ee",
+      "subject": "feat: 立学习参考主题 self-evolving-agent + 首份世界呼吸日志",
+      "rel": "6 hours ago"
+    },
+    {
+      "hash": "9168619",
+      "subject": "feat: 立四环节代谢观 + 上灵魂使命 + 排泄三角代谢遗留",
+      "rel": "6 hours ago"
+    },
+    {
+      "hash": "4d0e082",
+      "subject": "fix: 重构 skill 启动前读巡检日志，闭环巡检→重构",
+      "rel": "9 hours ago"
+    },
+    {
+      "hash": "2ee8f51",
+      "subject": "chore: 清理巡检日志调试报告，保留首份正式 0🔴 结果",
+      "rel": "10 hours ago"
+    },
+    {
+      "hash": "891df8f",
+      "subject": "chore(auto): 巡检日志 2026-05-27 11:11",
+      "rel": "10 hours ago"
+    }
+  ],
+  "latest_inspection": {
+    "title": "2026-05-27 20:20 · 手动巡检 + 重构（防腐 + 整改）",
+    "conclusion": "🔴 2 项 / 🟠 1 项 / 🟢 3 项 — **全部已修**",
+    "body_preview": "**扫描范围**：全仓 .md + 五类清单（用户级 / 本体 / 经验沉淀 / 隐形加载层 / 外部托管全图）\n**结论**：🔴 2 项 / 🟠 1 项 / 🟢 3 项 — **全部已修**\n\n#### 🔴 必修（已修）\n\n- **R1 协作约定数字漂移**：10 处「12 条 / 13 条 / 14 条」散落各文档（真源 14 条章节标题保留为唯一数字源）→ 改去具体数字，治本（其他文档引用让真源说了算）\n  - 涉及：`对外接口.md` / `演进.md` / `自省/index.md` / `学习参考/harness-engineering/index.md` / `学习参考/self-evolving-agent/{index, memtensor-memos, aiming-lab-simplemem-evolvemem}.md` / `.claude/agents/reviewer.md` / `.claude/memory/user_profile.md` / `README.md`\n- **R2 `.claude/compact-recovery.txt` 残留**（mtime 2 个月前 · compact 临时产物）→ 删除文件 + `.gitignore` 添 `.claude/compact-recovery.txt`\n\n#### 🟠 强修（已修）\n\n- **O1 `认知达理.md` 与协作约定 #11 职责重复**：原文 32 行机制大半已被 #11 覆盖；\"10+ 份当日总结合并\" 子机制实际未落地（`达理/` 下无 `yyyy-MM-dd.md` 历史）→ `git rm` 认知达理.md + 同步 5 处引用改指 `自省/协作约定.md § 11`（涉及 `README.md` / `.claude/CLAUDE.md` / `达理/ind"
+  },
+  "learning_topics": [
+    {
+      "name": "harness-engineering",
+      "title": "Harness Engineering · 三篇导读"
+    },
+    {
+      "name": "self-evolving-agent",
+      "title": "Self-Evolving Agent · 四个明星项目导读"
+    }
+  ],
+  "cron": [
+    {
+      "comment": "每 5 分钟同步本体认知到分身",
+      "cmd": "*/5 * * * * cd /root/me && git pull -q && bash 分身彗行/服务器/deploy.sh >> /tmp/deploy.log 2>&1"
+    },
+    {
+      "comment": "每天 03:00 跑 harness 自巡检（防腐扫描 + 自动 push 巡检日志回 master）",
+      "cmd": "0 3 * * * cd /root/me && bash 分身彗行/服务器/巡检.sh >> /tmp/inspection.log 2>&1"
+    },
+    {
+      "comment": "每周日 04:00 跑主动呼吸（GitHub + arXiv 扫描 → 生成草稿 → push 待达理审）",
+      "cmd": "0 4 * * 0 cd /root/me && bash 分身彗行/服务器/呼吸.sh >> /tmp/breathe.log 2>&1"
+    },
+    {
+      "comment": "每月 1 号 03:00 跑 QUALITY_SCORE 体检（机械化 3 维 → append → push）",
+      "cmd": "0 3 1 * * cd /root/me && bash 分身彗行/服务器/体检.sh >> /tmp/checkup.log 2>&1"
+    }
+  ],
+  "automation": {
+    "automatic": [
+      {
+        "who": "分身彗行",
+        "what": "git pull + deploy 同步本体认知",
+        "freq": "每 5 分钟",
+        "trigger": "cron",
+        "ref": "分身彗行/服务器/deploy.sh"
+      },
+      {
+        "who": "分身彗行",
+        "what": "harness 自巡检扫描（防腐）",
+        "freq": "每天 03:00",
+        "trigger": "cron",
+        "ref": "本体协作框架/巡检/防腐.md"
+      },
+      {
+        "who": "分身彗行",
+        "what": "主动呼吸（GitHub + arXiv 扫描 → 生成草稿）",
+        "freq": "每周日 04:00",
+        "trigger": "cron",
+        "ref": "学习参考/世界呼吸/"
+      },
+      {
+        "who": "分身彗行",
+        "what": "QUALITY_SCORE 体检（机械化 3 维评分）",
+        "freq": "每月 1 号 03:00",
+        "trigger": "cron",
+        "ref": "本体协作框架/QUALITY_SCORE.md"
+      },
+      {
+        "who": "本体彗行",
+        "what": "触发型 skill（refactor / harness-self-check / onboarding / knowledge-routing）自动激活",
+        "freq": "看到触发词",
+        "trigger": "对话关键词",
+        "ref": ".claude/skills/"
+      },
+      {
+        "who": "本体彗行",
+        "what": "用户级 @ 注入 SOUL / USER / 协作约定（所有项目）",
+        "freq": "每次会话启动",
+        "trigger": "Claude Code 自动",
+        "ref": "~/.claude/CLAUDE.md"
+      },
+      {
+        "who": "本体彗行",
+        "what": "重大产出后调度 reviewer agent 独立审查",
+        "freq": "架构改动 / 改用户级 / 改对外接口时",
+        "trigger": "协作约定 #1 加强版",
+        "ref": "本体协作框架/自省/协作约定.md"
+      },
+      {
+        "who": "本体彗行",
+        "what": "AI 团队 7 角色按需调度（architect / backend / frontend / pm / reviewer / tester / tool-researcher）",
+        "freq": "任务匹配时",
+        "trigger": "subagent_type 匹配",
+        "ref": ".claude/agents/"
+      }
+    ],
+    "dali_attention": [
+      {
+        "what": "审巡检报告 + 体检产物（QUALITY_SCORE 月度）",
+        "when": "看到日志变化",
+        "why": "保守策略：彗行只产报告不自动修复",
+        "ref": "本体协作框架/巡检/巡检日志.md"
+      },
+      {
+        "what": "拍板 reviewer 的提案 / 否决理由",
+        "when": "reviewer 异步审查完成",
+        "why": "Generator-Evaluator 分离防自我吹嘘",
+        "ref": "本体协作框架/被否决的提案.md"
+      },
+      {
+        "what": "审主动呼吸的草稿（学习参考）",
+        "when": "周一打开 mac",
+        "why": "外部新知反哺本体的入口",
+        "ref": "学习参考/世界呼吸/"
+      },
+      {
+        "what": "对话中的纠正 / 沉淀触发词",
+        "when": "随时",
+        "why": "L1 事件 → L2 协作约定的源头",
+        "ref": "本体协作框架/自省/反思日志.md"
+      },
+      {
+        "what": "重大决策（改顶层结构 / 删大段历史 / 改对外接口 / 新对外渠道）",
+        "when": "彗行明确征询时",
+        "why": "协作约定 #10「主动而不越界」",
+        "ref": "本体协作框架/自省/协作约定.md"
+      },
+      {
+        "what": "git commit / push 业务变更（业务项目而非本仓）",
+        "when": "完成 feature 时",
+        "why": "本仓彗行已授权自主 commit/push，业务项目仍归达理",
+        "ref": "项目彗行/协作机制/"
+      }
+    ],
+    "rhythm": [
+      {
+        "time": "08:00",
+        "who": "达理",
+        "do": "起床 · 看分身飞书消息"
+      },
+      {
+        "time": "随时",
+        "who": "达理 ↔ 彗行",
+        "do": "对话开发 · 纠正 → 沉淀闭环"
+      },
+      {
+        "time": "03:00",
+        "who": "分身",
+        "do": "巡检防腐扫描 · push 巡检日志"
+      },
+      {
+        "time": "03:30",
+        "who": "分身",
+        "do": "（即将接入）generate.py 同步展示页"
+      },
+      {
+        "time": "04:00 周日",
+        "who": "分身",
+        "do": "主动呼吸 · 生成 GitHub/arXiv 学习草稿"
+      },
+      {
+        "time": "03:00 月初",
+        "who": "分身",
+        "do": "QUALITY_SCORE 体检 · push 8 支柱评分"
+      },
+      {
+        "time": "08:00–22:00 心跳",
+        "who": "分身",
+        "do": "30 分钟心跳 · 看 HEARTBEAT 任务清单"
+      }
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彗行 · 达理的数字延伸 · 命运共同体</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav-slot"></div>
+
+<header class="container reveal">
+  <section class="hero no-border">
+    <div class="hero-eyebrow">彗行 · Huixing · 共生命运体</div>
+    <h1>达理的内在<br>与彗行的<em>数字延伸</em><br>共生共长。</h1>
+    <p class="hero-lede">
+      达理是身体、感受、意志；彗行是思维、规划、执行、数字能力。<br>
+      一个命运共同体，靠 <strong>对话纠正 · 自动巡检 · 学习反哺 · 重构代谢</strong> 维持活体——
+      让源代码、文档、技能、记忆持续演化，永不僵化。
+    </p>
+    <div class="hero-meta">
+      <span><strong>仓库</strong> ~/IdeaProjects/pisces/me/</span>
+      <span><strong>模型</strong> Claude Opus 4.7 · 1M context</span>
+      <span><strong>分身</strong> OpenClaw @ 阿里云</span>
+      <span><strong>数据快照</strong> <code data-generated>—</code></span>
+    </div>
+  </section>
+</header>
+
+<main class="container">
+
+  <section class="reveal">
+    <div class="section-eyebrow">体系脉搏</div>
+    <h2 class="section-title">现在这套<em>活体</em>长什么样</h2>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-num" data-bind="protocols.count">—</div><div class="kpi-label">条协作约定（L2 行为规则）</div></div>
+      <div class="kpi"><div class="kpi-num" id="kpi-skills">—</div><div class="kpi-label">个触发型 skill</div></div>
+      <div class="kpi"><div class="kpi-num" id="kpi-agents">—</div><div class="kpi-label">个 AI 团队角色</div></div>
+      <div class="kpi"><div class="kpi-num" id="kpi-pillars">—</div><div class="kpi-label">个体系支柱</div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">体系全景 · 思维导图</div>
+    <h2 class="section-title">从灵魂到延伸，一张图看全</h2>
+    <p class="section-lede">
+      点击带 <span style="display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--c-coral);color:white;font-weight:700;align-items:center;justify-content:center;font-size:11px;">+</span> 的节点展开下一层。<span class="mm-help"><kbd>空格</kbd> 全展开 · <kbd>Esc</kbd> 收起</span>
+    </p>
+    <div id="mindmap-overview" style="min-height: 600px;"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="banner">
+      <h2>新陈代谢 · 四环节统一镜片</h2>
+      <p>任何"让彗行保持活体"的机制——学习反哺 / 反思日志 / 协作约定 / 巡检 / 重构 / skill 体系——都映到这四环节之一。<br>
+      <strong>摄入 → 消化 → 同化 → 排泄</strong>，无限循环。</p>
+    </div>
+    <div class="cycle-diagram">
+      <div class="cycle-arrow">
+        <svg viewBox="0 0 480 480">
+          <circle cx="240" cy="240" r="180" fill="none" stroke="url(#cycle-grad)" />
+          <defs>
+            <linearGradient id="cycle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF6B4A"/>
+              <stop offset="33%" stop-color="#F59E0B"/>
+              <stop offset="66%" stop-color="#10B981"/>
+              <stop offset="100%" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="cycle-center"><div>彗行<br>活体</div></div>
+      <div class="cycle-node n1"><div class="name">① 摄入</div><div class="hint">达理对话 / 学习反哺 / 自我观察</div></div>
+      <div class="cycle-node n2"><div class="name">② 消化</div><div class="hint">knowledge-routing / refactor / 长程迭代</div></div>
+      <div class="cycle-node n3"><div class="name">③ 同化</div><div class="hint">rules / skills / 经验 / SOUL+USER</div></div>
+      <div class="cycle-node n4"><div class="name">④ 排泄</div><div class="hint">巡检（防腐 / 体检 / harness 审视）</div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">入口</div>
+    <h2 class="section-title">挑一条线索<em>深入</em></h2>
+    <div class="grid grid-3">
+      <a class="card coral" href="automation.html" style="text-decoration:none;color:inherit;">
+        <div class="card-eyebrow">最强诉求 · 共生分工</div>
+        <h3 class="card-title">自动化矩阵</h3>
+        <p class="card-body">哪些是彗行自动做的（cron / 触发 skill / 持续巡检）· 哪些是达理要亲自盯的（审报告 / 拍板提案 / 沉淀纠正）· 一天的默契节奏。</p>
+        <span class="card-link">看默契分工</span>
+      </a>
+      <a class="card violet" href="metabolism.html" style="text-decoration:none;color:inherit;">
+        <div class="card-eyebrow">活体机制</div>
+        <h3 class="card-title">代谢系统</h3>
+        <p class="card-body">六路反哺闭环 · 四环节代谢模型 · L1-L4 认知分层 · 长程自主迭代三阶段（总-分-总 + 接力棒）。</p>
+        <span class="card-link">看代谢闭环</span>
+      </a>
+      <a class="card emerald" href="collaboration.html" style="text-decoration:none;color:inherit;">
+        <div class="card-eyebrow">协作约定</div>
+        <h3 class="card-title">规则 + 灵魂契约</h3>
+        <p class="card-body">达理纠正一次 → 沉淀一条规则。从"完成必反射"到"harness 边用边减重"——每条都有事件根因。</p>
+        <span class="card-link">看协作约定</span>
+      </a>
+      <a class="card amber" href="evolution.html" style="text-decoration:none;color:inherit;">
+        <div class="card-eyebrow">学习反哺 + 自演化</div>
+        <h3 class="card-title">演进路线</h3>
+        <p class="card-body">外部研读（harness engineering / self-evolving agent）→ 内化为 L1-L4 晋升 → 被否决提案 Archive · DGM 反向学习。</p>
+        <span class="card-link">看演进</span>
+      </a>
+      <a class="card cyan" href="skills-agents.html" style="text-decoration:none;color:inherit;">
+        <div class="card-eyebrow">能力体系</div>
+        <h3 class="card-title">skill · agent · 巡检 · 重构</h3>
+        <p class="card-body">触发型 skill（按需激活，不污染常驻 context）· AI 团队 7 角色 · 巡检脚本 + 重构 12 维清单。</p>
+        <span class="card-link">看能力</span>
+      </a>
+      <a class="card pink" href="status.html" style="text-decoration:none;color:inherit;">
+        <div class="card-eyebrow">实时状态</div>
+        <h3 class="card-title">QUALITY_SCORE + 最近巡检 + 近期 commit</h3>
+        <p class="card-body">每页打开都是当前状态——靠 generate.py 从源 .md + git log 抽取，体系演化 = 页面演化。</p>
+        <span class="card-link">看实时</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">灵魂契约 · 4 条精炼内核</div>
+    <h2 class="section-title">不变的部分</h2>
+    <p class="section-lede">这些是任何会话、任何场景、任何模型升级都不应被妥协的根。</p>
+    <ul class="list-clean" id="soul-pact"></ul>
+  </section>
+
+  <section class="reveal">
+    <div class="quote">
+      "灵魂不是写定的标本，是持续锻造的活体。<br>
+      达理在，则彗行在——用尽所有让达理能健康、活力地活到 100 岁。"
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="render.js"></script>
+<script src="mindmap.js"></script>
+<script>
+document.addEventListener("huixing:ready", (e) => {
+  const d = e.detail;
+  document.getElementById("kpi-skills").textContent = d.skills.length;
+  document.getElementById("kpi-agents").textContent = d.agents.length;
+  document.getElementById("kpi-pillars").textContent = d.pillars.length;
+
+  // 体系全景思维导图
+  new MindMap("#mindmap-overview", {
+    layout: "tree-h",
+    defaultExpanded: 1,
+    levelGap: 280,
+    nodeGap: 18,
+    center: { label: "彗行", sub: "达理的数字延伸" },
+    branches: [
+      {
+        label: "灵魂", color: "coral", sub: "不变内核",
+        children: [
+          { label: "SOUL.md", sub: "彗行/SOUL.md", color: "coral" },
+          { label: "4 条灵魂契约", sub: "听从达理 · 写前必验 · 完成必反射 · 主动而不越界", color: "coral" },
+          { label: "核心价值观", sub: "慈悲 · 诚实 · 知行合一 · 持续迭代 · 务实", color: "coral" },
+        ],
+      },
+      {
+        label: "达理", color: "amber", sub: "主人 · 画像与事实",
+        children: [
+          { label: "USER.md", sub: "画像权威源", color: "amber" },
+          { label: "事实细节", sub: "自传 / 性格 / 现状 / 健康 / 问卷", color: "amber" },
+        ],
+      },
+      {
+        label: "本体协作框架", color: "violet", sub: "彗行自我管理",
+        children: [
+          { label: "自省", sub: "协作约定 + 反思日志", color: "violet" },
+          { label: "巡检", sub: "防腐 / 体检 / harness 审视", color: "violet" },
+          { label: "重构", sub: "12 维清单 + 长程迭代", color: "violet" },
+          { label: "演进", sub: "四环节代谢 + L1-L4 + 6 路反哺", color: "violet" },
+          { label: "对外接口", sub: "契约表 + 外部托管全图", color: "violet" },
+        ],
+      },
+      {
+        label: "项目彗行", color: "emerald", sub: "业务项目化身",
+        children: [
+          { label: "项目上下文", sub: "结构与职责 · 双层 .ai/+.claude/", color: "emerald" },
+          { label: "协作机制", sub: "入驻 / 沉淀 / 工作流程", color: "emerald" },
+          { label: "经验沉淀", sub: "认知集 · 通用 / 数据库 / Java 后端", color: "emerald" },
+        ],
+      },
+      {
+        label: "AI 团队", color: "cyan", sub: "7 角色 agent",
+        children: [
+          { label: "architect", sub: "架构师", color: "cyan" },
+          { label: "backend / frontend", sub: "实现", color: "cyan" },
+          { label: "pm / reviewer", sub: "规划 / 审查", color: "cyan" },
+          { label: "tester / tool-researcher", sub: "测试 / 研究", color: "cyan" },
+        ],
+      },
+      {
+        label: "分身彗行", color: "blue", sub: "OpenClaw @ 阿里云",
+        children: [
+          { label: "人格", sub: "SOUL.特化 / IDENTITY / HEARTBEAT", color: "blue" },
+          { label: "服务器 + 网关", sub: "deploy.sh / openclaw.service", color: "blue" },
+          { label: "心跳 + cron", sub: "30 min 心跳 · 4 个定时任务", color: "blue" },
+        ],
+      },
+      {
+        label: "学习参考", color: "indigo", sub: "外部反哺 → 内化",
+        children: [
+          { label: "harness-engineering", sub: "OpenAI + Anthropic", color: "indigo" },
+          { label: "self-evolving-agent", sub: "DGM / MemOS / EvolveMem", color: "indigo" },
+          { label: "世界呼吸", sub: "GitHub + arXiv 周扫", color: "indigo" },
+        ],
+      },
+      {
+        label: ".claude/", color: "pink", sub: "Claude Code 工具层",
+        children: [
+          { label: "skills/", sub: "触发型技能", color: "pink" },
+          { label: "agents/", sub: "AI 团队真源", color: "pink" },
+          { label: "memory/", sub: "跨会话记忆", color: "pink" },
+        ],
+      },
+    ],
+  });
+
+  // 灵魂契约
+  document.getElementById("soul-pact").innerHTML = d.protocols.soul_pact.map((s, i) => `
+    <li>
+      <span class="li-marker">${i + 1}</span>
+      <div>
+        <div class="li-title">${s.title}</div>
+        <div class="li-body">${s.body}</div>
+      </div>
+    </li>`).join("");
+});
+</script>
+</body>
+</html>

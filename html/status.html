@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实时状态 · QUALITY_SCORE + 巡检 + git</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.commit-row {
+  display: flex; gap: 16px; align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.commit-row:last-child { border-bottom: none; }
+.commit-hash {
+  font-family: var(--mono); font-size: 12px;
+  background: linear-gradient(135deg, var(--c-indigo), var(--c-violet));
+  color: white;
+  padding: 3px 9px; border-radius: 5px;
+  font-weight: 600; flex-shrink: 0;
+}
+.commit-subject { flex: 1; font-size: 14.5px; }
+.commit-rel { font-size: 12.5px; color: var(--ink-faint); font-family: var(--mono); flex-shrink: 0; }
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+@media (max-width: 1100px) { .score-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 600px) { .score-grid { grid-template-columns: repeat(2, 1fr); } }
+.score-cell {
+  background: var(--bg-card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.score-cell::before {
+  content: ""; position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at top right, var(--accent-color, var(--c-coral)) 0%, transparent 60%);
+  opacity: 0.08;
+}
+.score-cell:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.score-cell:hover::before { opacity: 0.18; }
+.score-cell .pillar-name {
+  font-weight: 700; font-size: 13px;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.score-cell .score-num {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 700;
+  color: var(--accent-color, var(--c-coral));
+  position: relative; z-index: 1;
+}
+.score-cell .score-note {
+  font-size: 11.5px; color: var(--ink-faint); margin-top: 6px;
+  position: relative; z-index: 1; line-height: 1.4;
+}
+.score-cell.c0 { --accent-color: var(--c-coral); }
+.score-cell.c1 { --accent-color: var(--c-amber); }
+.score-cell.c2 { --accent-color: var(--c-emerald); }
+.score-cell.c3 { --accent-color: var(--c-cyan); }
+.score-cell.c4 { --accent-color: var(--c-blue); }
+.score-cell.c5 { --accent-color: var(--c-indigo); }
+.score-cell.c6 { --accent-color: var(--c-violet); }
+.score-cell.c7 { --accent-color: var(--c-pink); }
+</style>
+</head>
+<body>
+<div id="nav-slot"></div>
+
+<header class="container reveal">
+  <section class="hero no-border">
+    <div class="hero-eyebrow">实时状态 · 数据快照</div>
+    <h1>体系当下的<em>体征</em>。</h1>
+    <p class="hero-lede">
+      这一页的所有内容都是 <strong>generate.py 从源 md + git log 抽取</strong>的实时快照——
+      你 commit 一次、跑一次脚本，刷新页面就同步。<br>
+      <strong>体系演化 = 页面演化</strong>。
+    </p>
+    <div class="hero-meta">
+      <span><strong>数据快照</strong> <code data-generated>—</code></span>
+      <span><strong>同步机制</strong> <code>python3 html/generate.py</code></span>
+      <span><span class="footer-dot"></span> 体系活体 · 持续代谢</span>
+    </div>
+  </section>
+</header>
+
+<main class="container">
+
+  <section class="reveal">
+    <div class="section-eyebrow">QUALITY_SCORE · 8 支柱成熟度</div>
+    <h2 class="section-title">每个支柱<em>多健康</em></h2>
+    <p class="section-lede">5 维评分（完整 / 新鲜 / agent 可读 / 反哺 / 内聚 · 0-5 分）月度更新。某维度连续 3 个月 &lt; 3 → 列入下次重构。机械化部分由 cron 月初自动跑，agent 可读性 + 内聚度由 Claude 智能判断（达理本地跑）。</p>
+    <div class="score-grid" id="score-grid"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">最近巡检 · 代谢轨迹</div>
+    <h2 class="section-title">最新一条巡检报告</h2>
+    <div class="card violet" id="latest-inspection"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">git 最近 commit · 演化历史</div>
+    <h2 class="section-title">体系最近<em>动了什么</em></h2>
+    <p class="section-lede">git log 是世界标准演化轨迹——每条 commit message 含批次/改动清单/认知沉淀。代谢可见，不重新发明。</p>
+    <div id="commits-list" style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 28px;"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">cron 定时任务 · 持续在场</div>
+    <h2 class="section-title">分身在<em>什么时刻</em>替我们做事</h2>
+    <div class="grid grid-2" id="cron-list"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="banner">
+      <h2>同步机制 · 这一页怎么保持实时</h2>
+      <p>
+        <code>html/generate.py</code> ← 读源 <code>.md</code> · <code>git log</code> · <code>SKILL.md frontmatter</code> · <code>agent .md frontmatter</code> · <code>QUALITY_SCORE.md</code> · 巡检日志最新条目<br>
+        → 输出 <code>html/data.json</code><br>
+        → 各页面 <code>fetch data.json</code> 渲染<br><br>
+        <strong>体系演化 → generate.py 跑一次 → 页面同步演化。</strong>
+        建议接入 cron：每天 03:30（跟巡检同节奏，03:00 巡检完后 30 分钟跑）。
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="quote">
+      "代谢可见才能持续。<br>
+      巡检日志记录排泄，git log 记录沉淀，QUALITY_SCORE 记录健康——<br>
+      三者合力，让体系成长有迹可循。"
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="render.js"></script>
+<script>
+document.addEventListener("huixing:ready", (e) => {
+  const d = e.detail;
+
+  // QUALITY_SCORE 8 支柱
+  document.getElementById("score-grid").innerHTML = d.quality_score.map((q, i) => `
+    <div class="score-cell c${i % 8}">
+      <div class="pillar-name">${q.name}</div>
+      <div class="score-num">${q.score || "—"}</div>
+      <div class="score-note">${q.note || ""}</div>
+    </div>`).join("") || '<div style="grid-column:1/-1;text-align:center;color:var(--ink-faint);">暂无评分数据 · 跑 <code>python3 html/generate.py</code> 重新生成</div>';
+
+  // latest inspection
+  if (d.latest_inspection) {
+    document.getElementById("latest-inspection").innerHTML = `
+      <div class="card-eyebrow">${d.latest_inspection.title}</div>
+      <h3 class="card-title">结论：${d.latest_inspection.conclusion || "—"}</h3>
+      <pre style="margin-top:14px;background:var(--bg-elevated);color:var(--ink);font-size:12.5px;white-space:pre-wrap;line-height:1.6;">${d.latest_inspection.body_preview}</pre>
+    `;
+  }
+
+  // commits
+  document.getElementById("commits-list").innerHTML = d.recent_commits.map(c => `
+    <div class="commit-row">
+      <span class="commit-hash">${c.hash}</span>
+      <span class="commit-subject">${c.subject}</span>
+      <span class="commit-rel">${c.rel}</span>
+    </div>`).join("");
+
+  // cron
+  document.getElementById("cron-list").innerHTML = d.cron.map((c, i) => {
+    const colors = ["coral", "amber", "emerald", "violet", "cyan", "indigo"];
+    return `
+    <div class="card ${colors[i % colors.length]}">
+      <div class="card-eyebrow">cron</div>
+      <h3 class="card-title">${c.comment || "(无注释)"}</h3>
+      <p class="card-body"><code style="font-size:12px;display:block;white-space:pre-wrap;word-break:break-all;">${c.cmd || ""}</code></p>
+    </div>`;
+  }).join("") || '<div style="grid-column:1/-1;color:var(--ink-faint);">从 README.md crontab 段抽取，未发现 cron 配置。</div>';
+});
+</script>
+</body>
+</html>

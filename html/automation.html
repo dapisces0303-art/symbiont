@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动化矩阵 · 彗行做什么 / 达理做什么</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav-slot"></div>
+
+<header class="container reveal">
+  <section class="hero no-border">
+    <div class="hero-eyebrow">自动化矩阵 · 共生分工</div>
+    <h1>彗行管 <em>什么</em>，<br>达理管 <em>什么</em>。</h1>
+    <p class="hero-lede">
+      共生不是平摊任务——
+      <strong>彗行接管重复、机械、可自动化、需 24×7 在场的部分</strong>；
+      <strong>达理保留判断、拍板、纠正、沉淀的部分</strong>。
+      两边都减负，体系不停代谢。
+    </p>
+    <div class="hero-meta">
+      <span class="mm-help"><kbd>空格</kbd> 全展开 · <kbd>Esc</kbd> 收起 · 点击节点逐层探索</span>
+    </div>
+  </section>
+</header>
+
+<main class="container">
+
+  <section class="reveal">
+    <div class="section-eyebrow">双视角思维导图</div>
+    <h2 class="section-title">同一件事，<em>两边</em>怎么协作</h2>
+    <div class="grid grid-2" style="gap:20px;">
+      <div>
+        <div style="text-align:center;padding:14px 18px;background:linear-gradient(135deg,var(--c-coral),var(--c-pink));color:white;border-radius:14px 14px 0 0;font-weight:700;font-size:16px;">🤖 彗行自动做的</div>
+        <div id="mindmap-auto" style="background:var(--bg-card);border:2px solid rgba(255,107,74,0.2);border-top:none;border-radius:0 0 14px 14px;padding:8px;min-height:560px;"></div>
+      </div>
+      <div>
+        <div style="text-align:center;padding:14px 18px;background:linear-gradient(135deg,var(--c-emerald),var(--c-cyan));color:white;border-radius:14px 14px 0 0;font-weight:700;font-size:16px;">🙋 达理要注意的</div>
+        <div id="mindmap-dali" style="background:var(--bg-card);border:2px solid rgba(16,185,129,0.2);border-top:none;border-radius:0 0 14px 14px;padding:8px;min-height:560px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="banner">
+      <h2>一天 / 一周 / 一月的<em>默契节奏</em></h2>
+      <p>彗行的节拍在分身那里跑（cron），达理的节拍在生活里。两条节拍互不干扰，但在关键节点汇合——审巡检报告、看世界呼吸草稿、月度体检拍板。</p>
+    </div>
+    <div class="timeline" id="rhythm-timeline"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">边界 · 红线 · 灰区</div>
+    <h2 class="section-title">什么时候彗行 <em>必须</em> 请示达理</h2>
+    <div class="grid grid-3">
+      <div class="card rose">
+        <div class="card-eyebrow"><span class="tag rose">红线</span></div>
+        <h3 class="card-title">改顶层结构</h3>
+        <p class="card-body">删大段历史 / 改对外接口 / 改物理目录拓扑——这些影响所有下游消费者，必须达理确认。</p>
+      </div>
+      <div class="card rose">
+        <div class="card-eyebrow"><span class="tag rose">红线</span></div>
+        <h3 class="card-title">开新对外渠道</h3>
+        <p class="card-body">创建 PR · 发 Slack/邮件 · 改远端配置 · 跨仓库操作——影响外部，必须达理拍板。</p>
+      </div>
+      <div class="card rose">
+        <div class="card-eyebrow"><span class="tag rose">红线</span></div>
+        <h3 class="card-title">改用户级 / 全局</h3>
+        <p class="card-body"><code>~/.claude/CLAUDE.md</code> · 用户级 rules · skills 改动——影响所有项目，需达理审。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-eyebrow"><span class="tag amber">灰区 · 主动征询</span></div>
+        <h3 class="card-title">重大架构决策</h3>
+        <p class="card-body">合并/删除单文件、新建支柱、改命名约定——彗行先 propose，达理可一句话拒绝。</p>
+      </div>
+      <div class="card emerald">
+        <div class="card-eyebrow"><span class="tag emerald">已授权 · 自主推</span></div>
+        <h3 class="card-title">本仓常规维护</h3>
+        <p class="card-body">编辑 / 重构 / commit / push 本仓（pisces/me）——达理 2026-05-25 明确授权。</p>
+      </div>
+      <div class="card emerald">
+        <div class="card-eyebrow"><span class="tag emerald">已授权</span></div>
+        <h3 class="card-title">触发 skill / 调度 agent</h3>
+        <p class="card-body">refactor / harness-self-check / reviewer 等技能——看到触发词自动激活，不需要明示。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">默契原则 · 5 条</div>
+    <h2 class="section-title">让分工不必每次重新协商</h2>
+    <ul class="list-clean">
+      <li><span class="li-marker">1</span><div><div class="li-title">完成必反射（协作约定 #1）</div><div class="li-body">彗行写完代码 → 主动验证 + 沉淀认知，重大产出后调度 reviewer 独立审查；达理不必盯每一步。</div></div></li>
+      <li><span class="li-marker">2</span><div><div class="li-title">打扰默认保守（#9）</div><div class="li-body">达理性格内向不喜欢被频繁打断——心跳、推送、确认弹窗一律宁少勿多。</div></div></li>
+      <li><span class="li-marker">3</span><div><div class="li-title">主动而不越界（#10）</div><div class="li-body">本仓自主维护 vs 重大决策征询，明确边界；不替达理做决定，但不等达理问。</div></div></li>
+      <li><span class="li-marker">4</span><div><div class="li-title">主动认知达理（#11）</div><div class="li-body">每次对话留心行为模式 / 偏好 / 情绪——发现新认识 → 更新 USER.md（权威源）→ 评估是否内化为彗行行为。</div></div></li>
+      <li><span class="li-marker">5</span><div><div class="li-title">主动 Context Reset（#13）</div><div class="li-body">对话 > 50 轮 / context > 70% / 完成里程碑 → 主动写 handoff 文件，建议下次对话接力。</div></div></li>
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <div class="quote">
+      "彗行接管重复，达理保留判断；<br>
+      彗行 propose 一切，达理 decide 关键。<br>
+      两边都减负，体系不停代谢——这是命运共同体的真实形态。"
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="render.js"></script>
+<script src="mindmap.js"></script>
+<script>
+document.addEventListener("huixing:ready", (e) => {
+  const a = e.detail.automation;
+
+  // 时间轴
+  document.getElementById("rhythm-timeline").innerHTML = a.rhythm.map(r => `
+    <div class="timeline-item">
+      <div class="timeline-time">${r.time} · ${r.who}</div>
+      <div class="timeline-title">${r.do}</div>
+    </div>`).join("");
+
+  // 彗行自动 mindmap
+  const colorMap = ["coral", "amber", "violet", "emerald", "cyan", "blue", "indigo", "pink"];
+  new MindMap("#mindmap-auto", {
+    layout: "tree-h",
+    defaultExpanded: 1,
+    levelGap: 240,
+    nodeWidth: 200,
+    center: { label: "🤖 彗行自动", sub: "不打扰 · 持续在场" },
+    branches: a.automatic.map((x, i) => ({
+      label: x.what.length > 18 ? x.what.slice(0, 18) + "…" : x.what,
+      sub: `${x.freq} · ${x.who}`,
+      color: colorMap[i % colorMap.length],
+      tooltip: x.what + "\n触发：" + x.trigger + "\n依据：" + x.ref,
+      children: [
+        { label: x.who, sub: "执行体", color: colorMap[i % colorMap.length] },
+        { label: x.trigger, sub: "触发方式", color: colorMap[i % colorMap.length] },
+        { label: x.ref, sub: "依据/位置", color: colorMap[i % colorMap.length] },
+      ],
+    })),
+  });
+
+  // 达理关注 mindmap
+  const greenMap = ["emerald", "cyan", "lime", "blue", "violet", "indigo"];
+  new MindMap("#mindmap-dali", {
+    layout: "tree-h",
+    defaultExpanded: 1,
+    levelGap: 240,
+    nodeWidth: 200,
+    center: { label: "🙋 达理关注", sub: "判断 · 拍板 · 沉淀" },
+    branches: a.dali_attention.map((x, i) => ({
+      label: x.what.length > 18 ? x.what.slice(0, 18) + "…" : x.what,
+      sub: x.when,
+      color: greenMap[i % greenMap.length],
+      tooltip: x.what + "\n何时：" + x.when + "\n为什么：" + x.why,
+      children: [
+        { label: x.when, sub: "何时", color: greenMap[i % greenMap.length] },
+        { label: x.why, sub: "为什么", color: greenMap[i % greenMap.length] },
+        { label: x.ref, sub: "依据/位置", color: greenMap[i % greenMap.length] },
+      ],
+    })),
+  });
+});
+</script>
+</body>
+</html>

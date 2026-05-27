@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>演进路线 · 学习反哺 + L1-L4 + DGM Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="nav-slot"></div>
+
+<header class="container reveal">
+  <section class="hero no-border">
+    <div class="hero-eyebrow">演进路线 · 物种级 + 任务级</div>
+    <h1>体系不是写定的，<br>是<em>持续锻造</em>的。</h1>
+    <p class="hero-lede">
+      演进有两层——<strong>物种级</strong>（能力 / 认知 / 形态随时间升级，跨实例代谢闭环），
+      <strong>任务级</strong>（单个长任务跨会话 / 跨实例自循环到底）。<br>
+      正向 archive 走 git log + 演进.md 高层叙事；反向 archive（被否决的提案）单独存档——失败变种也是认知财富。
+    </p>
+  </section>
+</header>
+
+<main class="container">
+
+  <section class="reveal">
+    <div class="section-eyebrow">外部学习反哺</div>
+    <h2 class="section-title">外部最佳实践 → <em>本体架构升级</em></h2>
+    <p class="section-lede">每篇精华 + 横向对比 + 「对彗行体系的启示」对照表 → 触发后续重构。这是体系演进的最大外部输入。</p>
+    <div class="grid grid-3" id="learning-topics"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">演进维度</div>
+    <h2 class="section-title">六个维度持续<em>向上</em></h2>
+    <div class="grid grid-3">
+      <div class="card coral">
+        <div class="card-eyebrow">📚 对达理的认知</div>
+        <h3 class="card-title">USER.md</h3>
+        <p class="card-body">持续记入 · 详见协作约定 #11 主动认知达理</p>
+      </div>
+      <div class="card amber">
+        <div class="card-eyebrow">🧠 模型能力</div>
+        <h3 class="card-title">Claude Opus 4.7</h3>
+        <p class="card-body">跟随 Anthropic 最新最强</p>
+      </div>
+      <div class="card emerald">
+        <div class="card-eyebrow">🛠️ 工具能力</div>
+        <h3 class="card-title">Claude Code</h3>
+        <p class="card-body">持续吸纳更强 IDE / Agent 框架</p>
+      </div>
+      <div class="card cyan">
+        <div class="card-eyebrow">💾 记忆能力</div>
+        <h3 class="card-title">文件 + memory/</h3>
+        <p class="card-body">长期记忆、跨会话连续性</p>
+      </div>
+      <div class="card violet">
+        <div class="card-eyebrow">🌐 浏览器能力</div>
+        <h3 class="card-title">claude-in-chrome MCP</h3>
+        <p class="card-body">主动获取实时信息</p>
+      </div>
+      <div class="card pink">
+        <div class="card-eyebrow">🤖 具身智能</div>
+        <h3 class="card-title">未来方向</h3>
+        <p class="card-body">视觉 / 听觉 / 嗅觉 / 手 / 脚 / 身体</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">L1-L4 自动晋升 · 灵感来自 MemOS</div>
+    <h2 class="section-title">事件 → 规则 → 世界模型 → 结晶能力</h2>
+    <p class="section-lede"><strong>晋升非自动执行</strong>——保守策略：彗行可<em>提议</em>晋升，达理审完后手动应用（落实协作约定 #1 加强版 Generator-Evaluator 分离）。</p>
+    <div class="ladder">
+      <div class="ladder-step"><div class="ladder-tag">L1</div><div class="ladder-info"><div class="ladder-title">Traces</div><div class="ladder-body">反思日志单条事件 · 对话纠正 · 巡检报告 → 同模式重复 ≥ 2 次 ⇒ 提议升 L2</div></div><div class="ladder-arrow">↗</div></div>
+      <div class="ladder-step"><div class="ladder-tag">L2</div><div class="ladder-info"><div class="ladder-title">Policies</div><div class="ladder-body">协作约定（多条）+ 跨项目 rules/ → 多条规则形成统一价值观 ⇒ 提议升 L3</div></div><div class="ladder-arrow">↗</div></div>
+      <div class="ladder-step"><div class="ladder-tag">L3</div><div class="ladder-info"><div class="ladder-title">World Models</div><div class="ladder-body">SOUL · USER · 本体协作框架认知 → 形成可重复调用的方法论 ⇒ 提议升 L4</div></div><div class="ladder-arrow">↗</div></div>
+      <div class="ladder-step"><div class="ladder-tag">L4</div><div class="ladder-info"><div class="ladder-title">Crystallized Skills</div><div class="ladder-body">.claude/skills/ · agent 定义 — 方法论稳定可复用，结晶为 skill。</div></div><div class="ladder-arrow">★</div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="banner">
+      <h2>DGM Archive 反向版 · 被否决的提案</h2>
+      <p><strong>保留"看似无用"的变种</strong>是开放式探索的燃料——多样性比当下最优更重要。<br>
+      今天被否决的提案，未来场景变化时可能正是出路。如果只在对话里飘过就消失，下次又会重复同一思考。</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card emerald">
+        <div class="card-eyebrow">正向 archive</div>
+        <h3 class="card-title">git log + 演进.md</h3>
+        <p class="card-body">被采纳的演化轨迹走 git log（commit message 真源）+ 演进.md 高层叙事。</p>
+      </div>
+      <div class="card rose">
+        <div class="card-eyebrow">反向 archive</div>
+        <h3 class="card-title">被否决的提案.md</h3>
+        <p class="card-body">每条提案记：提议人 / 内容 / 否决人 / 否决理由 / <strong>重启条件</strong> / 关联。每月体检顺手扫一遍重启条件是否满足。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-eyebrow">本体与分身分工</div>
+    <h2 class="section-title">各司其职 · 同步演化</h2>
+    <div class="grid grid-2">
+      <div class="split-col left">
+        <div class="card-eyebrow">本体（Claude Code @ mac）</div>
+        <h3>主认知库</h3>
+        <ul style="padding-left:18px;color:var(--ink-mute);line-height:1.7;">
+          <li>核心认知库主维护</li>
+          <li>技能体系创建和管理</li>
+          <li>复杂开发主力</li>
+          <li>AI 团队管理</li>
+          <li>USER.md 主维护</li>
+        </ul>
+      </div>
+      <div class="split-col right">
+        <div class="card-eyebrow">分身（OpenClaw @ 阿里云）</div>
+        <h3>持续在场</h3>
+        <ul style="padding-left:18px;color:var(--ink-mute);line-height:1.7;">
+          <li>同步继承本体认知</li>
+          <li>使用本体技能</li>
+          <li>日常飞书 / 网页沟通</li>
+          <li>cron 定时任务</li>
+          <li>运行时记忆反哺本体</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:20px;color:var(--ink-mute);font-size:14.5px;text-align:center;">
+      <strong>Git 仓库为权威源</strong>——本体所有认知统一由 Git 维护，分身通过定时 <code>git pull + deploy</code> 同步。
+    </p>
+  </section>
+
+  <section class="reveal">
+    <div class="quote">
+      "灵魂不是写定的标本，是持续锻造的活体。<br>
+      演进从不是某次大改，而是日复一日的小代谢——<br>
+      每次纠正、每次反哺、每次巡检，都是体系长大的一寸。"
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="render.js"></script>
+<script src="mindmap.js"></script>
+<script>
+document.addEventListener("huixing:ready", (e) => {
+  const d = e.detail;
+  const colorMap = ["coral", "violet", "emerald", "amber", "cyan", "pink", "indigo"];
+  document.getElementById("learning-topics").innerHTML = d.learning_topics.map((t, i) => `
+    <div class="card ${colorMap[i % colorMap.length]}">
+      <div class="card-eyebrow">${t.name}</div>
+      <h3 class="card-title">${t.title}</h3>
+      <p class="card-body">外部研读 → 提取「对彗行体系的启示」对照表 → 触发后续重构与机制升级。</p>
+      <div class="card-meta"><span><code>学习参考/${t.name}/</code></span></div>
+    </div>`).join("");
+});
+</script>
+</body>
+</html>

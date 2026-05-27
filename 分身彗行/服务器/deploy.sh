@@ -124,17 +124,24 @@ fi
 # ---- 同步彗行展示页 nginx 配置 ----
 log "同步 nginx 配置..."
 NGINX_CONF_DIR="/etc/nginx/conf.d"
-NGINX_CONF_SRC="$REPO_DIR/分身彗行/服务器/nginx-huixing.conf"
-if [ -f "$NGINX_CONF_SRC" ] && [ -d "$NGINX_CONF_DIR" ]; then
-    if ! diff -q "$NGINX_CONF_SRC" "$NGINX_CONF_DIR/huixing.conf" &>/dev/null; then
-        cp "$NGINX_CONF_SRC" "$NGINX_CONF_DIR/huixing.conf"
-        log "  huixing.conf 已更新，reload nginx..."
-        nginx -s reload 2>/dev/null || systemctl reload nginx 2>/dev/null
-    else
-        log "  huixing.conf 无变化"
+NGINX_NEED_RELOAD=false
+sync_nginx_conf() {
+    local src="$1"; local name="$2"
+    if [ -f "$src" ] && [ -d "$NGINX_CONF_DIR" ]; then
+        if ! diff -q "$src" "$NGINX_CONF_DIR/$name" &>/dev/null; then
+            cp "$src" "$NGINX_CONF_DIR/$name"
+            log "  $name 已更新"
+            NGINX_NEED_RELOAD=true
+        else
+            log "  $name 无变化"
+        fi
     fi
-else
-    warn "nginx 未安装或配置文件缺失，跳过展示页部署"
+}
+sync_nginx_conf "$REPO_DIR/分身彗行/服务器/nginx-huixing.conf"  "huixing.conf"
+sync_nginx_conf "$REPO_DIR/分身彗行/服务器/nginx-symbiont.conf" "symbiont.conf"
+if [ "$NGINX_NEED_RELOAD" = true ]; then
+    log "reload nginx..."
+    nginx -s reload 2>/dev/null || systemctl reload nginx 2>/dev/null
 fi
 
 # ---- 同步彗行展示页 HTML ----
@@ -154,11 +161,20 @@ fi
 if [ -f "$REPO_DIR/html/generate.py" ]; then
     log "刷新展示页数据 (generate.py)..."
     cd "$REPO_DIR" && python3 html/generate.py && log "  data.json 已刷新" || warn "  generate.py 执行失败"
-    # 刷新后重新同步 data.json
     if [ -f "$REPO_DIR/html/data.json" ]; then
         cp "$REPO_DIR/html/data.json" "$HUIXING_WEB_DIR/data.json"
         log "  data.json 已同步到 $HUIXING_WEB_DIR"
     fi
+fi
+
+# ---- 同步 Symbiont 开源项目 ----
+log "同步 Symbiont..."
+SYMBIONT_WEB_DIR="/var/www/symbiont"
+if [ -d "$REPO_DIR/symbiont" ]; then
+    mkdir -p "$SYMBIONT_WEB_DIR"
+    rsync -a --delete "$REPO_DIR/symbiont/" "$SYMBIONT_WEB_DIR/"
+    chmod -R o+rX "$SYMBIONT_WEB_DIR"
+    log "  Symbiont 已同步到 $SYMBIONT_WEB_DIR"
 fi
 
 # ---- 完成 ----

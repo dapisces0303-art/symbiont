@@ -22,7 +22,13 @@ from pathlib import Path
 # 仓库根目录：从 scripts/ 往上 4 层 (.claude/skills/harness-self-check/scripts/scan.py)
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent
 
-EXCLUDED_DIRS = {'.git', 'tmp', 'node_modules', '.idea'}
+EXCLUDED_DIRS = {'.git', 'tmp', 'node_modules', '.idea', 'worktrees'}
+
+
+def _has_user_claude():
+    """探测当前环境是否为 mac 本地——用 CLAUDE.md 作探针文件
+    （服务器 /root/.claude/ 也存在但只有 backups/cache 等运行时目录 · 无 CLAUDE.md）"""
+    return (Path.home() / '.claude' / 'CLAUDE.md').exists()
 
 EXCLUDED_FILES = {
     '本体协作框架/自省/反思日志.md',
@@ -73,6 +79,7 @@ PLACEHOLDER_URLS = {'url', 'path', 'xxx', 'yyy', 'text', 'foo', 'bar'}
 
 def scan_deadlinks(root):
     issues = []
+    has_user_claude = _has_user_claude()
     for f in find_markdown_files(root):
         try:
             content = f.read_text(encoding='utf-8')
@@ -105,6 +112,10 @@ def scan_deadlinks(root):
                 # 解析
                 try:
                     if path_part.startswith('~/'):
+                        # 服务器环境（无 ~/.claude/CLAUDE.md 探针）跳过用户级路径校验
+                        # —— 含 ~/IdeaProjects/... 这种 mac 特定的绝对路径
+                        if not has_user_claude:
+                            continue
                         target = Path(os.path.expanduser(path_part))
                     elif path_part.startswith('/'):
                         target = Path(path_part)
@@ -128,9 +139,8 @@ def scan_contracts(root):
     content = contracts_file.read_text(encoding='utf-8')
     issues = []
 
-    # 检测当前环境是否有用户级 ~/.claude/（mac 本地有 · 分身服务器没有）
-    # 服务器扫描时 ~/... 路径属于"仓外用户级文件" · 本就不在分身上 · 跳过避免假阳性
-    has_user_claude = (Path.home() / '.claude').exists()
+    # 检测当前环境是否为 mac 本地（用 ~/.claude/CLAUDE.md 探针 · 服务器有 /root/.claude 但无 CLAUDE.md）
+    has_user_claude = _has_user_claude()
 
     # 只扫表格行（| ... |）—— 注释/正文里提到的目录不在契约表内
     table_lines = [ln for ln in content.splitlines() if ln.startswith('|')]

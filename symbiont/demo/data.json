@@ -1,172 +1,177 @@
 {
-  "generated_at": "2026-05-27 23:25:46",
-  "entities": [
-    {
-      "name": "Human",
-      "type": "Decision Maker",
-      "location": "Your Team",
-      "analogy": "The conductor"
-    },
-    {
-      "name": "AI Agent",
-      "type": "Autonomous Worker",
-      "location": "Your Infrastructure",
-      "analogy": "The orchestra"
-    },
-    {
-      "name": "Protocols",
-      "type": "Collaboration Rules",
-      "location": "config.yaml",
-      "analogy": "The sheet music"
-    },
-    {
-      "name": "Dashboard",
-      "type": "Live Status",
-      "location": "This page",
-      "analogy": "The stage"
-    }
-  ],
-  "pillars": [
-    {
-      "name": "Protocols",
-      "role": "Collaboration rules",
-      "key": "YAML + data.json"
-    },
-    {
-      "name": "Cognition",
-      "role": "L1-L4 layers",
-      "key": "Trace → Policy → Model → Crystallized"
-    },
-    {
-      "name": "MindMap",
-      "role": "Visualization",
-      "key": "4 layouts · SVG · progressive disclosure"
-    },
-    {
-      "name": "Live Data",
-      "role": "Auto-refresh",
-      "key": "generate.py → data.json → HTML"
-    },
-    {
-      "name": "Dashboard",
-      "role": "Health & status",
-      "key": "KPI grid · timeline · commit stream"
-    },
-    {
-      "name": "Evolution",
-      "role": "Learning archive",
-      "key": "Accepted + rejected proposals"
-    }
-  ],
-  "protocols": {
-    "count": 3,
-    "items": [
+  "generated_at": "2026-05-27 Symbiont v2",
+
+  "symbiosis": {
+    "thesis": "Your AI is not a tool. It's a symbiotic partner.",
+    "versus_harness": [
       {
-        "num": 1,
-        "title": "Verify before write",
-        "summary": "Any data written to persistent storage must have a verifiable source"
+        "dimension": "Rules",
+        "harness": "Static config files — set once, drift silently",
+        "symbiont": "Living protocols — ingest → digest → assimilate → excrete, just like metabolism"
       },
       {
-        "num": 2,
-        "title": "Reflect on completion",
-        "summary": "After every task: verify → capture insights → update docs"
+        "dimension": "Cognition",
+        "harness": "Flat memory — all context equal weight",
+        "symbiont": "Layered cognition — L1 Traces → L2 Policies → L3 Models → L4 Crystallized Skills"
       },
       {
-        "num": 3,
-        "title": "Escalate uncertainly",
-        "summary": "When confidence is low, flag for human review instead of guessing"
-      }
-    ],
-    "soul_pact": [
-      {
-        "title": "Obey",
-        "body": "Follow human instructions; object only with strong evidence"
+        "dimension": "Transparency",
+        "harness": "Only success paths visible — failures hidden",
+        "symbiont": "Full decision chain — accepted AND rejected proposals, with human reasoning"
       },
       {
-        "title": "Verify",
-        "body": "Never write unverified information to persistent storage"
+        "dimension": "Evolution",
+        "harness": "Manual updates — human edits config when something breaks",
+        "symbiont": "Self-evolving — system metabolizes experience, promotes insights to higher layers"
       }
     ]
   },
-  "quality_score": [
+
+  "metabolism": {
+    "steps": [
+      {
+        "step": "Ingest",
+        "icon": "📥",
+        "color": "coral",
+        "description": "Raw signals enter the system — conversations, errors, feedback, external research",
+        "example": "Human says: 'Stop auto-committing to main without asking me first'"
+      },
+      {
+        "step": "Digest",
+        "icon": "🔬",
+        "color": "amber",
+        "description": "Pattern recognition — is this signal noise, or a new rule trying to emerge?",
+        "example": "Pattern detected: this is the 3rd time human corrected commit behavior → not noise"
+      },
+      {
+        "step": "Assimilate",
+        "icon": "🧬",
+        "color": "emerald",
+        "description": "Promote to the right cognitive layer — rule? world model? crystallized skill?",
+        "example": "Promoted to L2 Policy: 'Never push to main without human confirmation'"
+      },
+      {
+        "step": "Excrete",
+        "icon": "🧹",
+        "color": "violet",
+        "description": "Prune the obsolete — stale rules, dead links, drifted assumptions",
+        "example": "Pruned: old 'auto-push allowed' rule replaced by new confirmation policy"
+      }
+    ]
+  },
+
+  "cognition_layers": [
     {
-      "name": "Protocols",
-      "complete": "✓",
-      "fresh": "✓",
-      "readable": "✓",
-      "feedback": "✓",
-      "cohesion": "✓",
-      "score": "5/5",
-      "note": ""
+      "layer": "L1",
+      "name": "Traces",
+      "subtitle": "Raw Interactions",
+      "color": "coral",
+      "analogy": "Footprints in sand",
+      "description": "Every conversation, correction, surprise — the unprocessed signals of collaboration",
+      "promote_rule": "Same pattern appears ≥ 2 times",
+      "examples": [
+        { "signal": "Human corrected AI's git push behavior", "type": "correction" },
+        { "signal": "AI fabricated a server IP from memory", "type": "error" },
+        { "signal": "Human said 'this is important, remember it'", "type": "explicit" }
+      ]
     },
     {
-      "name": "MindMap",
-      "complete": "✓",
-      "fresh": "✓",
-      "readable": "✓",
-      "feedback": "—",
-      "cohesion": "✓",
-      "score": "4/5",
-      "note": ""
+      "layer": "L2",
+      "name": "Policies",
+      "subtitle": "Behavioral Rules",
+      "color": "amber",
+      "analogy": "Laws of the land",
+      "description": "Concrete rules extracted from traces — what the AI must and must not do",
+      "promote_rule": "Multiple rules form a unified value system",
+      "examples": [
+        { "rule": "Never push to main without human confirmation", "origin": "L1 correction × 3" },
+        { "rule": "Always read config files before using parameters", "origin": "L1 error × 2" },
+        { "rule": "Schedule important consensus immediately, don't wait", "origin": "L1 explicit × 1" }
+      ]
     },
     {
-      "name": "Dashboard",
-      "complete": "◐",
-      "fresh": "✓",
-      "readable": "✓",
-      "feedback": "—",
-      "cohesion": "◐",
-      "score": "3/5",
-      "note": ""
+      "layer": "L3",
+      "name": "World Models",
+      "subtitle": "Deep Understanding",
+      "color": "emerald",
+      "analogy": "Mental maps",
+      "description": "The AI's model of how the world works — the human's preferences, risk tolerance, decision patterns",
+      "promote_rule": "Models crystallize into reusable methodologies",
+      "examples": [
+        { "model": "Human decides slowly but executes fast — give thinking space, don't rush", "from_rules": ["L2 × 5"] },
+        { "model": "This human values naturalness over custom layers — respect standard semantics", "from_rules": ["L2 × 3"] }
+      ]
+    },
+    {
+      "layer": "L4",
+      "name": "Crystallized",
+      "subtitle": "Encoded Skills",
+      "color": "cyan",
+      "analogy": "Muscle memory",
+      "description": "Stable methodologies encoded as executable skills — the AI doesn't think about these anymore, it just does them",
+      "promote_rule": "Methodology is stable and proven across projects",
+      "examples": [
+        { "skill": "knowledge-routing — automatically routes learning signals to the right layer", "from_model": "L3 cognition model" },
+        { "skill": "harness-self-check — automatically scans for decay without being asked", "from_model": "L3 metabolism model" }
+      ]
     }
   ],
-  "skills": [
-    {
-      "name": "mindmap",
-      "description": "SVG mind map with 4 layouts, progressive disclosure, and animations"
-    },
-    {
-      "name": "render",
-      "description": "Shared rendering: data.json loading, scroll reveal, data-bind, nav/footer injection"
-    },
-    {
-      "name": "generator",
-      "description": "Python framework to extract data from markdown, git, and frontmatter into data.json"
-    }
-  ],
-  "agents": [
-    {
-      "name": "Human",
-      "description": "Decision maker and rule author",
-      "model": "biological"
-    },
-    {
-      "name": "AI Agent",
-      "description": "Autonomous executor with protocol compliance",
-      "model": "configurable"
-    }
-  ],
-  "recent_commits": [
-    {
-      "hash": "a1b2c3d",
-      "subject": "feat: initial Symbiont framework",
-      "rel": "just now"
-    },
-    {
-      "hash": "e4f5g6h",
-      "subject": "feat: mindmap component with 4 layouts",
-      "rel": "2 hours ago"
-    },
-    {
-      "hash": "i7j8k9l",
-      "subject": "feat: data generator core utilities",
-      "rel": "1 day ago"
-    }
-  ],
-  "cron": [
-    {
-      "comment": "Refresh data snapshot daily",
-      "cmd": "0 3 * * * python3 generate.py"
-    }
+
+  "governance": {
+    "active_protocols": [
+      {
+        "id": 1, "title": "Verify before write", "status": "active",
+        "summary": "Any data written to persistent storage must have a verifiable source",
+        "impact": "Prevents AI from fabricating information into your knowledge base",
+        "toggle_effect_off": "AI can write unverified claims → knowledge base pollution → cascading errors"
+      },
+      {
+        "id": 2, "title": "Reflect on completion", "status": "active",
+        "summary": "After every task: verify → capture insights → update docs → then done",
+        "impact": "Every task leaves the system smarter than before",
+        "toggle_effect_off": "Tasks complete but no learning accumulates → same mistakes repeat"
+      },
+      {
+        "id": 3, "title": "Escalate uncertainly", "status": "active",
+        "summary": "When confidence < threshold, flag for human review instead of guessing",
+        "impact": "Prevents confident-sounding wrong answers from sneaking through",
+        "toggle_effect_off": "AI guesses when uncertain → hallucinations presented as facts"
+      },
+      {
+        "id": 4, "title": "Separate generator and evaluator", "status": "active",
+        "summary": "Major outputs get independent review — the builder can't grade their own work",
+        "impact": "Catches blind spots the creator can't see",
+        "toggle_effect_off": "Self-review bias → overconfidence in flawed outputs"
+      }
+    ],
+    "rejected_proposals": [
+      {
+        "proposal": "AI should auto-fix all issues found during inspection",
+        "rejected_by": "Human",
+        "reason": "Conservative strategy: AI produces reports, human decides what to fix. Auto-fix could cascade.",
+        "lesson": "Autonomy without oversight = risk. The boundary between 'can' and 'should' is a human decision."
+      },
+      {
+        "proposal": "Remove the rejected proposals archive — it's noise",
+        "rejected_by": "Human",
+        "reason": "Rejected proposals reveal decision costs. Without them, you only see successes — a distorted picture.",
+        "lesson": "Transparency includes failures. A system that only shows wins is hiding the truth."
+      },
+      {
+        "proposal": "Merge all cognitive layers into one flat memory store for simplicity",
+        "rejected_by": "Human",
+        "reason": "Flat memory is exactly the problem Symbiont solves. Without layers, everything has equal weight — noise and wisdom mixed.",
+        "lesson": "Structure isn't complexity — it's clarity. Flat is simpler but wrong."
+      }
+    ]
+  },
+
+  "pillars": [
+    {"name": "Metabolism", "role": "Living rules that evolve", "color": "coral"},
+    {"name": "Cognition", "role": "L1-L4 layered learning", "color": "emerald"},
+    {"name": "Transparency", "role": "Decisions including rejections", "color": "violet"},
+    {"name": "Evolution", "role": "Self-improving system", "color": "cyan"},
+    {"name": "Governance", "role": "Human in the loop", "color": "amber"},
+    {"name": "Crystallization", "role": "Wisdom → executable skill", "color": "indigo"}
   ]
 }

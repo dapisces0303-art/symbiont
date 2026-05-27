@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symbiont — Governance</title>
+<link rel="stylesheet" href="../src/style.css">
+<style>
+  .protocol-card {
+    padding: 24px 28px; border-radius: var(--radius-lg); background: var(--bg-card);
+    border: 2px solid var(--line); margin-bottom: 16px; transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .protocol-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--c-emerald); transition: all 0.4s; transform: scaleX(1); transform-origin: left;
+  }
+  .protocol-card.off::before { background: var(--c-rose); transform: scaleX(1); }
+  .protocol-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .protocol-card.off { opacity: 0.7; }
+
+  .protocol-header { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; }
+  .protocol-num {
+    font-family: var(--serif); font-size: 28px; font-weight: 800; min-width: 40px;
+    color: var(--c-emerald); transition: color 0.3s;
+  }
+  .protocol-card.off .protocol-num { color: var(--c-rose); }
+  .protocol-title { font-family: var(--serif); font-size: 20px; font-weight: 700; }
+  .protocol-status {
+    margin-left: auto; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.3s;
+  }
+  .protocol-status.active { background: rgba(16,185,129,0.15); color: var(--c-emerald); }
+  .protocol-status.off { background: rgba(244,63,94,0.15); color: var(--c-rose); }
+
+  .protocol-summary { color: var(--ink-mute); font-size: 14.5px; line-height: 1.55; margin-bottom: 8px; }
+  .protocol-impact { font-size: 13px; color: var(--c-emerald); margin-bottom: 0; transition: all 0.3s; }
+  .protocol-card.off .protocol-impact { color: var(--c-rose); }
+
+  .protocol-toggle {
+    display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
+  }
+  .toggle-switch {
+    width: 48px; height: 26px; border-radius: 13px; background: var(--c-emerald); position: relative;
+    cursor: pointer; transition: background 0.3s; flex-shrink: 0;
+  }
+  .toggle-switch.off { background: var(--c-rose); }
+  .toggle-switch::after {
+    content: ""; position: absolute; top: 3px; left: 25px; width: 20px; height: 20px;
+    border-radius: 50%; background: white; transition: left 0.3s; box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+  .toggle-switch.off::after { left: 3px; }
+  .toggle-label { font-size: 13px; color: var(--ink-faint); }
+
+  .rejection-card {
+    padding: 24px 28px; border-radius: var(--radius-lg); background: var(--bg-card);
+    border: 2px solid rgba(244,63,94,0.25); margin-bottom: 16px; position: relative; transition: all 0.3s;
+  }
+  .rejection-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .rejection-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(244,63,94,0.15); color: var(--c-rose); margin-bottom: 12px; letter-spacing: 0.05em;
+  }
+  .rejection-proposal { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 12px; text-decoration: line-through; text-decoration-color: var(--c-rose); }
+  .rejection-reason { font-size: 14px; color: var(--ink-mute); line-height: 1.6; margin-bottom: 12px; }
+  .rejection-lesson {
+    padding: 12px 16px; background: rgba(139,92,246,0.06); border-radius: var(--radius-sm);
+    font-size: 13.5px; color: var(--c-violet); line-height: 1.5;
+  }
+  .rejection-lesson::before { content: "💡 Lesson: "; font-weight: 700; }
+
+  .health-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 24px 0; }
+  .health-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--c-emerald), var(--c-cyan)); transition: width 0.6s ease; }
+  .health-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-faint); margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<div id="nav-slot"></div>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">Governance</div>
+    <h1>The human stays <em>in the loop</em></h1>
+    <p class="hero-lede">
+      Protocols aren't just config files — they're the membrane between AI autonomy and human control.
+      Toggle them off to see what breaks. And the proposals you rejected? They're not hidden — they're the most valuable data you have.
+    </p>
+  </div>
+</div>
+
+<section class="no-border">
+  <div class="container">
+    <div class="section-eyebrow">System Health</div>
+    <div class="health-label">
+      <span>Protocol compliance</span>
+      <span id="health-pct">4/4 active</span>
+    </div>
+    <div class="health-bar"><div class="health-fill" id="health-fill" style="width:100%"></div></div>
+  </div>
+</section>
+
+<section class="no-border" style="padding-top:0">
+  <div class="container">
+    <div class="section-eyebrow">Active Protocols</div>
+    <h2 class="section-title">Toggle to see <em>what breaks</em></h2>
+    <p class="section-lede">Each protocol is a membrane. Turn it off and watch the consequence. This is why governance matters.</p>
+    <div id="protocols-section" class="reveal"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Rejected Proposals</div>
+    <h2 class="section-title">Decisions <em>including failures</em></h2>
+    <p class="section-lede">Most systems only show what was accepted. Symbiont shows what was rejected and why — because the cost of decisions is as important as the decisions themselves.</p>
+    <div id="rejections-section" class="reveal"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">The Principle</div>
+    <div class="banner reveal">
+      <h2>Transparency > Simplicity</h2>
+      <p>A system that only shows successes is lying to you. Rejected proposals reveal decision costs. Governance isn't bureaucracy — it's the difference between an AI that serves you and an AI that surprises you.</p>
+    </div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="../src/render.js"></script>
+<script src="../src/mindmap.js"></script>
+<script>
+window.SYMBIONT_CONFIG = {
+  nav: {
+    brand: "Symbiont",
+    links: [
+      { label: "Home", href: "index.html" },
+      { label: "Cognition", href: "cognition.html" },
+      { label: "Governance", href: "governance.html" },
+    ]
+  },
+  footer: "Symbiont · Beyond Harness Engineering · MIT License"
+};
+
+let activeCount = 0;
+
+document.addEventListener("symbiont:ready", (e) => {
+  const data = e.detail;
+  activeCount = data.governance.active_protocols.length;
+
+  // Protocols
+  const protoSection = document.getElementById("protocols-section");
+  protoSection.innerHTML = data.governance.active_protocols.map(p => `
+    <div class="protocol-card" id="proto-${p.id}" data-id="${p.id}">
+      <div class="protocol-header">
+        <div class="protocol-num">${p.id}</div>
+        <div class="protocol-title">${p.title}</div>
+        <div class="protocol-status active" id="status-${p.id}">Active</div>
+      </div>
+      <div class="protocol-summary">${p.summary}</div>
+      <div class="protocol-impact" id="impact-${p.id}">✓ ${p.impact}</div>
+      <div class="protocol-toggle">
+        <div class="toggle-switch" id="toggle-${p.id}" onclick="toggleProtocol(${p.id})"></div>
+        <div class="toggle-label">Toggle this protocol</div>
+      </div>
+    </div>
+  `).join("");
+
+  // Rejections
+  const rejSection = document.getElementById("rejections-section");
+  rejSection.innerHTML = data.governance.rejected_proposals.map(r => `
+    <div class="rejection-card">
+      <div class="rejection-badge">Rejected by ${r.rejected_by}</div>
+      <div class="rejection-proposal">${r.proposal}</div>
+      <div class="rejection-reason"><strong>Reason:</strong> ${r.reason}</div>
+      <div class="rejection-lesson">${r.lesson}</div>
+    </div>
+  `).join("");
+});
+
+function toggleProtocol(id) {
+  const card = document.getElementById(`proto-${id}`);
+  const toggle = document.getElementById(`toggle-${id}`);
+  const status = document.getElementById(`status-${id}`);
+  const impact = document.getElementById(`impact-${id}`);
+  const isOff = card.classList.contains("off");
+
+  if (isOff) {
+    card.classList.remove("off");
+    toggle.classList.remove("off");
+    status.className = "protocol-status active";
+    status.textContent = "Active";
+    activeCount++;
+  } else {
+    card.classList.add("off");
+    toggle.classList.add("off");
+    status.className = "protocol-status off";
+    status.textContent = "Disabled";
+    activeCount--;
+  }
+
+  // Update impact text
+  const protocols = window.SYMBIONT_DATA.governance.active_protocols;
+  const p = protocols.find(x => x.id === id);
+  if (isOff) {
+    impact.textContent = "✓ " + p.impact;
+  } else {
+    impact.textContent = "✗ " + p.toggle_effect_off;
+  }
+
+  // Update health bar
+  const total = protocols.length;
+  const pct = (activeCount / total) * 100;
+  document.getElementById("health-fill").style.width = pct + "%";
+  document.getElementById("health-pct").textContent = activeCount + "/" + total + " active";
+
+  // Change health bar color
+  const fill = document.getElementById("health-fill");
+  if (pct < 50) {
+    fill.style.background = "linear-gradient(90deg, var(--c-rose), var(--c-amber))";
+  } else if (pct < 100) {
+    fill.style.background = "linear-gradient(90deg, var(--c-amber), var(--c-emerald))";
+  } else {
+    fill.style.background = "linear-gradient(90deg, var(--c-emerald), var(--c-cyan))";
+  }
+}
+</script>
+</body>
+</html>

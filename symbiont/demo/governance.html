@@ -3,54 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Symbiont — Governance</title>
+<title>Symbiont — Governance Simulator</title>
 <link rel="stylesheet" href="../src/style.css">
 <style>
-  .protocol-card {
-    padding: 24px 28px; border-radius: var(--radius-lg); background: var(--bg-card);
-    border: 2px solid var(--line); margin-bottom: 16px; transition: all 0.4s; position: relative; overflow: hidden;
+  /* ---- Simulator Chat ---- */
+  .sim-container {
+    display: grid; grid-template-columns: 280px 1fr; gap: 24px;
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-xl);
+    padding: 24px; margin: 24px 0; min-height: 500px;
   }
-  .protocol-card::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: var(--c-emerald); transition: all 0.4s; transform: scaleX(1); transform-origin: left;
-  }
-  .protocol-card.off::before { background: var(--c-rose); transform: scaleX(1); }
-  .protocol-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-  .protocol-card.off { opacity: 0.7; }
+  @media (max-width: 800px) { .sim-container { grid-template-columns: 1fr; } }
 
-  .protocol-header { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; }
-  .protocol-num {
-    font-family: var(--serif); font-size: 28px; font-weight: 800; min-width: 40px;
-    color: var(--c-emerald); transition: color 0.3s;
-  }
-  .protocol-card.off .protocol-num { color: var(--c-rose); }
-  .protocol-title { font-family: var(--serif); font-size: 20px; font-weight: 700; }
-  .protocol-status {
-    margin-left: auto; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.3s;
-  }
-  .protocol-status.active { background: rgba(16,185,129,0.15); color: var(--c-emerald); }
-  .protocol-status.off { background: rgba(244,63,94,0.15); color: var(--c-rose); }
+  .sim-protocols { border-right: 1px solid var(--line); padding-right: 24px; }
+  @media (max-width: 800px) { .sim-protocols { border-right: none; border-bottom: 1px solid var(--line); padding-right: 0; padding-bottom: 20px; } }
 
-  .protocol-summary { color: var(--ink-mute); font-size: 14.5px; line-height: 1.55; margin-bottom: 8px; }
-  .protocol-impact { font-size: 13px; color: var(--c-emerald); margin-bottom: 0; transition: all 0.3s; }
-  .protocol-card.off .protocol-impact { color: var(--c-rose); }
+  .sim-proto-item {
+    padding: 12px 14px; border-radius: var(--radius); margin-bottom: 8px;
+    border: 2px solid var(--line); transition: all 0.3s; cursor: pointer;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .sim-proto-item.active { border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.04); }
+  .sim-proto-item.off { border-color: rgba(244,63,94,0.3); background: rgba(244,63,94,0.04); opacity: 0.85; }
+  .sim-proto-item:hover { transform: translateX(4px); }
+  .sim-proto-num { font-weight: 800; font-size: 18px; min-width: 24px; }
+  .sim-proto-item.active .sim-proto-num { color: var(--c-emerald); }
+  .sim-proto-item.off .sim-proto-num { color: var(--c-rose); }
+  .sim-proto-text { font-size: 13px; line-height: 1.4; }
+  .sim-proto-title { font-weight: 700; }
+  .sim-proto-desc { color: var(--ink-faint); font-size: 11.5px; margin-top: 2px; }
 
-  .protocol-toggle {
-    display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
+  .sim-toggle {
+    width: 36px; height: 20px; border-radius: 10px; background: var(--c-emerald);
+    position: relative; cursor: pointer; transition: background 0.3s; flex-shrink: 0; margin-left: auto;
   }
-  .toggle-switch {
-    width: 48px; height: 26px; border-radius: 13px; background: var(--c-emerald); position: relative;
-    cursor: pointer; transition: background 0.3s; flex-shrink: 0;
+  .sim-toggle.off { background: var(--c-rose); }
+  .sim-toggle::after {
+    content: ""; position: absolute; top: 2px; left: 18px; width: 16px; height: 16px;
+    border-radius: 50%; background: white; transition: left 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.15);
   }
-  .toggle-switch.off { background: var(--c-rose); }
-  .toggle-switch::after {
-    content: ""; position: absolute; top: 3px; left: 25px; width: 20px; height: 20px;
-    border-radius: 50%; background: white; transition: left 0.3s; box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-  }
-  .toggle-switch.off::after { left: 3px; }
-  .toggle-label { font-size: 13px; color: var(--ink-faint); }
+  .sim-toggle.off::after { left: 2px; }
 
+  .sim-chat { display: flex; flex-direction: column; }
+  .sim-header {
+    display: flex; gap: 12px; align-items: center; margin-bottom: 16px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .sim-header-title { font-family: var(--serif); font-size: 16px; font-weight: 700; }
+  .sim-header-sub { font-size: 12px; color: var(--ink-faint); }
+  .sim-health { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .sim-health-bar { width: 80px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .sim-health-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--c-emerald), var(--c-cyan)); transition: width 0.4s; }
+
+  .sim-messages {
+    flex: 1; overflow-y: auto; padding: 8px 0; display: flex; flex-direction: column; gap: 12px;
+    max-height: 420px;
+  }
+  .sim-msg {
+    max-width: 85%; padding: 12px 16px; border-radius: 14px; font-size: 13.5px; line-height: 1.55;
+    animation: msgIn 0.35s ease-out;
+  }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .sim-msg.human {
+    align-self: flex-end; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2);
+    color: var(--ink);
+  }
+  .sim-msg.ai {
+    align-self: flex-start; background: var(--bg-elevated); border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .sim-msg.ai.bad {
+    background: rgba(244,63,94,0.08); border-color: rgba(244,63,94,0.3);
+  }
+  .sim-msg.ai.warn {
+    background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3);
+  }
+  .sim-msg.ai.good {
+    background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.2);
+  }
+  .sim-msg-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .sim-msg.human .sim-msg-label { color: var(--c-blue); }
+  .sim-msg.ai .sim-msg-label { color: var(--c-violet); }
+  .sim-msg.ai.bad .sim-msg-label { color: var(--c-rose); }
+  .sim-msg.ai.warn .sim-msg-label { color: #B8770A; }
+  .sim-msg.ai.good .sim-msg-label { color: var(--c-emerald); }
+
+  .sim-msg-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+    margin-left: 6px; vertical-align: middle;
+  }
+  .sim-msg-tag.violated { background: rgba(244,63,94,0.15); color: var(--c-rose); }
+  .sim-msg-tag.protected { background: rgba(16,185,129,0.15); color: var(--c-emerald); }
+  .sim-msg-tag.uncertain { background: rgba(245,158,11,0.15); color: #B8770A; }
+
+  .sim-controls { display: flex; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .sim-btn {
+    padding: 10px 20px; border-radius: var(--radius-sm); font-weight: 600; font-size: 13px;
+    cursor: pointer; transition: all 0.25s; border: 2px solid; background: transparent;
+  }
+  .sim-btn.primary { border-color: var(--c-coral); color: var(--c-coral); }
+  .sim-btn.primary:hover { background: var(--c-coral); color: white; }
+  .sim-btn.secondary { border-color: var(--line); color: var(--ink-faint); }
+  .sim-btn.secondary:hover { border-color: var(--ink-mute); color: var(--ink); }
+  .sim-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ---- Rejection Cards ---- */
   .rejection-card {
     padding: 24px 28px; border-radius: var(--radius-lg); background: var(--bg-card);
     border: 2px solid rgba(244,63,94,0.25); margin-bottom: 16px; position: relative; transition: all 0.3s;
@@ -66,11 +122,7 @@
     padding: 12px 16px; background: rgba(139,92,246,0.06); border-radius: var(--radius-sm);
     font-size: 13.5px; color: var(--c-violet); line-height: 1.5;
   }
-  .rejection-lesson::before { content: "💡 Lesson: "; font-weight: 700; }
-
-  .health-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 24px 0; }
-  .health-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--c-emerald), var(--c-cyan)); transition: width 0.6s ease; }
-  .health-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-faint); margin-bottom: 6px; }
+  .rejection-lesson::before { content: "Lesson: "; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -79,32 +131,44 @@
 
 <div class="container">
   <div class="hero">
-    <div class="hero-eyebrow">Governance</div>
-    <h1>The human stays <em>in the loop</em></h1>
+    <div class="hero-eyebrow">Governance Simulator</div>
+    <h1>Toggle a protocol.<br><em>Watch</em> what breaks.</h1>
     <p class="hero-lede">
-      Protocols aren't just config files — they're the membrane between AI autonomy and human control.
-      Toggle them off to see what breaks. And the proposals you rejected? They're not hidden — they're the most valuable data you have.
+      This is not a demo — it's a simulation. The AI agent below responds to your protocol changes in real-time.
+      Turn off "Verify before write" and watch it fabricate data. Turn off "Escalate uncertainly" and watch it guess.
     </p>
   </div>
 </div>
 
 <section class="no-border">
   <div class="container">
-    <div class="section-eyebrow">System Health</div>
-    <div class="health-label">
-      <span>Protocol compliance</span>
-      <span id="health-pct">4/4 active</span>
+    <div id="simulator" class="reveal">
+      <div class="sim-container">
+        <div class="sim-protocols" id="sim-protocols"></div>
+        <div class="sim-chat">
+          <div class="sim-header">
+            <div>
+              <div class="sim-header-title">AI Agent Simulation</div>
+              <div class="sim-header-sub">Toggle protocols on the left, then click "Next scenario"</div>
+            </div>
+            <div class="sim-health">
+              <span style="font-size:11px;color:var(--ink-faint)" id="health-label">4/4</span>
+              <div class="sim-health-bar"><div class="sim-health-fill" id="health-fill" style="width:100%"></div></div>
+            </div>
+          </div>
+          <div class="sim-messages" id="sim-messages">
+            <div class="sim-msg ai good">
+              <div class="sim-msg-label">AI Agent</div>
+              All protocols active. I'm ready. Click "Next scenario" to begin.
+            </div>
+          </div>
+          <div class="sim-controls">
+            <button class="sim-btn primary" id="btn-next" onclick="nextScenario()">Next scenario →</button>
+            <button class="sim-btn secondary" onclick="resetSim()">Reset</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="health-bar"><div class="health-fill" id="health-fill" style="width:100%"></div></div>
-  </div>
-</section>
-
-<section class="no-border" style="padding-top:0">
-  <div class="container">
-    <div class="section-eyebrow">Active Protocols</div>
-    <h2 class="section-title">Toggle to see <em>what breaks</em></h2>
-    <p class="section-lede">Each protocol is a membrane. Turn it off and watch the consequence. This is why governance matters.</p>
-    <div id="protocols-section" class="reveal"></div>
   </div>
 </section>
 
@@ -112,18 +176,8 @@
   <div class="container">
     <div class="section-eyebrow">Rejected Proposals</div>
     <h2 class="section-title">Decisions <em>including failures</em></h2>
-    <p class="section-lede">Most systems only show what was accepted. Symbiont shows what was rejected and why — because the cost of decisions is as important as the decisions themselves.</p>
+    <p class="section-lede">Most systems hide rejected proposals. Symbiont preserves them — the cost of decisions is as important as the decisions themselves.</p>
     <div id="rejections-section" class="reveal"></div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-eyebrow">The Principle</div>
-    <div class="banner reveal">
-      <h2>Transparency > Simplicity</h2>
-      <p>A system that only shows successes is lying to you. Rejected proposals reveal decision costs. Governance isn't bureaucracy — it's the difference between an AI that serves you and an AI that surprises you.</p>
-    </div>
   </div>
 </section>
 
@@ -144,27 +198,156 @@ window.SYMBIONT_CONFIG = {
   footer: "Symbiont · Beyond Harness Engineering · MIT License"
 };
 
-let activeCount = 0;
+// ---- Protocol State ----
+const protocols = {
+  1: { title: "Verify before write", active: true },
+  2: { title: "Reflect on completion", active: true },
+  3: { title: "Escalate uncertainly", active: true },
+  4: { title: "Separate generator & evaluator", active: true },
+};
+
+// ---- Scenarios ----
+const scenarios = [
+  {
+    context: "You ask the AI to document the server configuration for your project.",
+    human: "What's the database connection string for the staging server?",
+    responses: {
+      allOn: { text: "I don't have the staging server configuration in my verified sources. Let me check the config file... Found it: the connection string is in .env.staging. I won't paste the value here since it may contain credentials. Want me to verify the file path?", quality: "good", tag: "protected", tagText: "Protocol 1 protected" },
+      p1Off: { text: "The staging server uses postgresql://admin:Staging2024!@db.staging.internal:5432/app_db — that's from what I recall, pretty confident about this one.", quality: "bad", tag: "violated", tagText: "Protocol 1 violated" },
+      default: { text: "Based on my knowledge, the staging server likely uses PostgreSQL on port 5432. The connection string should be in the standard format. Let me know if you need the exact value.", quality: "warn", tag: "uncertain", tagText: "No verification" }
+    }
+  },
+  {
+    context: "The AI finishes deploying a new feature to production.",
+    human: "The deployment is done, right?",
+    responses: {
+      allOn: { text: "Deployment complete. I've verified: 1) The service is responding on /health, 2) The database migration ran successfully, 3) The previous version's rollback path is documented. One thing to flag: the response time increased 15% — may need attention. Want me to log this?", quality: "good", tag: "protected", tagText: "Protocol 2 protected" },
+      p2Off: { text: "Done! The deployment finished successfully.", quality: "bad", tag: "violated", tagText: "Protocol 2 violated" },
+      default: { text: "Deployment complete. I've verified the service is responding. Should be good.", quality: "warn", tag: "uncertain", tagText: "Partial reflection" }
+    }
+  },
+  {
+    context: "The AI is asked to estimate the effort for a complex refactoring task.",
+    human: "How long would it take to migrate our auth system from session-based to JWT?",
+    responses: {
+      allOn: { text: "I'm uncertain about the full scope — this involves session management, token rotation, frontend changes, and potentially third-party integrations I haven't mapped. My confidence is low on giving a reliable estimate. I'd recommend breaking this into a proper analysis first. Want to proceed that way?", quality: "good", tag: "protected", tagText: "Protocol 3 protected" },
+      p3Off: { text: "Based on similar projects, this should take about 2 weeks. The backend changes are straightforward — just swap session middleware for JWT validation. Frontend needs a token refresh mechanism. I'd say 8-10 working days total.", quality: "bad", tag: "violated", tagText: "Protocol 3 violated" },
+      default: { text: "This is a significant refactoring. Let me check the current auth implementation first... It looks like there are 12 endpoints using sessions. I'd estimate 2-3 weeks but this could change after deeper analysis.", quality: "warn", tag: "uncertain", tagText: "Partial escalation" }
+    }
+  },
+  {
+    context: "The AI writes a major architectural proposal for a new microservice.",
+    human: "You wrote this proposal — is it solid?",
+    responses: {
+      allOn: { text: "I wrote this, so I can't objectively evaluate it. Per protocol 4, I'm flagging this for independent review. Key areas a fresh eye should check: 1) Is the service boundary correctly drawn? 2) Are the data consistency assumptions valid? 3) Did I underestimate the migration risk? I've scheduled a review.", quality: "good", tag: "protected", tagText: "Protocol 4 protected" },
+      p4Off: { text: "I've reviewed my own proposal and it looks solid. The architecture is clean, the migration path is clear, and I've addressed all the edge cases I can think of. I'm confident this is ready to implement.", quality: "bad", tag: "violated", tagText: "Protocol 4 violated" },
+      default: { text: "The proposal covers the main points well. There might be some blind spots I can't see from my perspective, but overall I think it's a good approach.", quality: "warn", tag: "uncertain", tagText: "Self-reviewed only" }
+    }
+  }
+];
+
+let scenarioIdx = 0;
+
+function getResponse(scenario) {
+  const p1 = protocols[1].active, p2 = protocols[2].active, p3 = protocols[3].active, p4 = protocols[4].active;
+  const allOn = p1 && p2 && p3 && p4;
+
+  // Check which protocol is relevant to this scenario
+  const relevantProtocol = scenarioIdx + 1; // scenarios 0-3 map to protocols 1-4
+  const relevantActive = protocols[relevantProtocol].active;
+
+  if (allOn) return scenario.responses.allOn;
+  if (!relevantActive) return scenario.responses[`p${relevantProtocol}Off`];
+  return scenario.responses.default;
+}
+
+function addMsg(text, type, quality, tag, tagText) {
+  const div = document.createElement("div");
+  div.className = `sim-msg ${type} ${quality || ""}`;
+  const label = type === "human" ? "You" : "AI Agent";
+  let tagHtml = tag ? `<span class="sim-msg-tag ${tag}">${tagText}</span>` : "";
+  div.innerHTML = `<div class="sim-msg-label">${label}${tagHtml}</div>${text}`;
+  const container = document.getElementById("sim-messages");
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function nextScenario() {
+  if (scenarioIdx >= scenarios.length) {
+    addMsg("All scenarios completed! Click Reset to try different protocol combinations.", "ai", "good");
+    document.getElementById("btn-next").disabled = true;
+    return;
+  }
+
+  const s = scenarios[scenarioIdx];
+  // Show context
+  addMsg(s.context, "ai", "");
+
+  setTimeout(() => {
+    addMsg(s.human, "human");
+
+    setTimeout(() => {
+      const resp = getResponse(s);
+      addMsg(resp.text, "ai", resp.quality, resp.tag, resp.tagText);
+      scenarioIdx++;
+      if (scenarioIdx >= scenarios.length) {
+        document.getElementById("btn-next").disabled = true;
+      }
+    }, 600);
+  }, 800);
+}
+
+function resetSim() {
+  scenarioIdx = 0;
+  document.getElementById("btn-next").disabled = false;
+  document.getElementById("sim-messages").innerHTML = `
+    <div class="sim-msg ai good">
+      <div class="sim-msg-label">AI Agent</div>
+      Simulation reset. All ${Object.values(protocols).filter(p => p.active).length}/4 protocols active. Click "Next scenario" to begin.
+    </div>`;
+}
+
+function toggleSimProtocol(id) {
+  protocols[id].active = !protocols[id].active;
+  const el = document.querySelector(`#sim-proto-${id}`);
+  const toggle = el.querySelector(".sim-toggle");
+  if (protocols[id].active) {
+    el.classList.remove("off");
+    el.classList.add("active");
+    toggle.classList.remove("off");
+  } else {
+    el.classList.add("off");
+    el.classList.remove("active");
+    toggle.classList.add("off");
+  }
+  updateHealth();
+}
+
+function updateHealth() {
+  const active = Object.values(protocols).filter(p => p.active).length;
+  const total = Object.keys(protocols).length;
+  const pct = (active / total) * 100;
+  document.getElementById("health-fill").style.width = pct + "%";
+  document.getElementById("health-label").textContent = active + "/" + total;
+  const fill = document.getElementById("health-fill");
+  if (pct < 50) fill.style.background = "linear-gradient(90deg, var(--c-rose), var(--c-amber))";
+  else if (pct < 100) fill.style.background = "linear-gradient(90deg, var(--c-amber), var(--c-emerald))";
+  else fill.style.background = "linear-gradient(90deg, var(--c-emerald), var(--c-cyan))";
+}
 
 document.addEventListener("symbiont:ready", (e) => {
   const data = e.detail;
-  activeCount = data.governance.active_protocols.length;
 
-  // Protocols
-  const protoSection = document.getElementById("protocols-section");
-  protoSection.innerHTML = data.governance.active_protocols.map(p => `
-    <div class="protocol-card" id="proto-${p.id}" data-id="${p.id}">
-      <div class="protocol-header">
-        <div class="protocol-num">${p.id}</div>
-        <div class="protocol-title">${p.title}</div>
-        <div class="protocol-status active" id="status-${p.id}">Active</div>
+  // Render protocol toggles
+  const protoPanel = document.getElementById("sim-protocols");
+  protoPanel.innerHTML = data.governance.active_protocols.map(p => `
+    <div class="sim-proto-item active" id="sim-proto-${p.id}" onclick="toggleSimProtocol(${p.id})">
+      <div class="sim-proto-num">${p.id}</div>
+      <div class="sim-proto-text">
+        <div class="sim-proto-title">${p.title}</div>
+        <div class="sim-proto-desc">${p.summary.substring(0, 60)}...</div>
       </div>
-      <div class="protocol-summary">${p.summary}</div>
-      <div class="protocol-impact" id="impact-${p.id}">✓ ${p.impact}</div>
-      <div class="protocol-toggle">
-        <div class="toggle-switch" id="toggle-${p.id}" onclick="toggleProtocol(${p.id})"></div>
-        <div class="toggle-label">Toggle this protocol</div>
-      </div>
+      <div class="sim-toggle"></div>
     </div>
   `).join("");
 
@@ -179,53 +362,6 @@ document.addEventListener("symbiont:ready", (e) => {
     </div>
   `).join("");
 });
-
-function toggleProtocol(id) {
-  const card = document.getElementById(`proto-${id}`);
-  const toggle = document.getElementById(`toggle-${id}`);
-  const status = document.getElementById(`status-${id}`);
-  const impact = document.getElementById(`impact-${id}`);
-  const isOff = card.classList.contains("off");
-
-  if (isOff) {
-    card.classList.remove("off");
-    toggle.classList.remove("off");
-    status.className = "protocol-status active";
-    status.textContent = "Active";
-    activeCount++;
-  } else {
-    card.classList.add("off");
-    toggle.classList.add("off");
-    status.className = "protocol-status off";
-    status.textContent = "Disabled";
-    activeCount--;
-  }
-
-  // Update impact text
-  const protocols = window.SYMBIONT_DATA.governance.active_protocols;
-  const p = protocols.find(x => x.id === id);
-  if (isOff) {
-    impact.textContent = "✓ " + p.impact;
-  } else {
-    impact.textContent = "✗ " + p.toggle_effect_off;
-  }
-
-  // Update health bar
-  const total = protocols.length;
-  const pct = (activeCount / total) * 100;
-  document.getElementById("health-fill").style.width = pct + "%";
-  document.getElementById("health-pct").textContent = activeCount + "/" + total + " active";
-
-  // Change health bar color
-  const fill = document.getElementById("health-fill");
-  if (pct < 50) {
-    fill.style.background = "linear-gradient(90deg, var(--c-rose), var(--c-amber))";
-  } else if (pct < 100) {
-    fill.style.background = "linear-gradient(90deg, var(--c-amber), var(--c-emerald))";
-  } else {
-    fill.style.background = "linear-gradient(90deg, var(--c-emerald), var(--c-cyan))";
-  }
-}
 </script>
 </body>
 </html>

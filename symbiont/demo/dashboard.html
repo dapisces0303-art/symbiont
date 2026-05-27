@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symbiont — Dashboard Demo</title>
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+
+<div id="nav-slot"></div>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">Component Demo</div>
+    <h1>Status <em>Dashboard</em></h1>
+    <p class="hero-lede">KPI cards, quality score grid, commit stream, and cron schedule — all driven by data.json.</p>
+  </div>
+</div>
+
+<section class="no-border">
+  <div class="container">
+    <div class="section-eyebrow">Metrics</div>
+    <h2 class="section-title">Key <em>Indicators</em></h2>
+    <div class="kpi-row reveal">
+      <div class="kpi"><div class="kpi-num" data-bind="protocols.count"></div><div class="kpi-label">Protocols</div></div>
+      <div class="kpi"><div class="kpi-num" data-bind="pillars.length"></div><div class="kpi-label">Pillars</div></div>
+      <div class="kpi"><div class="kpi-num" data-bind="skills.length"></div><div class="kpi-label">Skills</div></div>
+      <div class="kpi"><div class="kpi-num" data-bind="agents.length"></div><div class="kpi-label">Agents</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Quality</div>
+    <h2 class="section-title">Score <em>Grid</em></h2>
+    <p class="section-lede">Multi-dimensional quality assessment for each pillar. Driven by <code>quality_score</code> in data.json.</p>
+    <div id="quality-grid" class="reveal"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Activity</div>
+    <h2 class="section-title">Recent <em>Commits</em></h2>
+    <div class="timeline reveal" id="commit-timeline"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Automation</div>
+    <h2 class="section-title">Cron <em>Schedule</em></h2>
+    <div id="cron-cards" class="grid grid-2 reveal"></div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="../src/render.js"></script>
+<script src="../src/mindmap.js"></script>
+<script>
+window.SYMBIONT_CONFIG = {
+  nav: {
+    brand: "Symbiont",
+    links: [
+      { label: "Overview", href: "index.html" },
+      { label: "MindMap", href: "mindmap-demo.html" },
+      { label: "Dashboard", href: "dashboard.html" },
+    ]
+  },
+  footer: "Symbiont · Human-AI Symbiosis Visualization Framework"
+};
+
+document.addEventListener("symbiont:ready", (e) => {
+  const data = e.detail;
+
+  // Quality grid
+  const grid = document.getElementById("quality-grid");
+  const dims = ["complete","fresh","readable","feedback","cohesion","score"];
+  let html = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">';
+  html += "<tr><th style='text-align:left;padding:8px'>Pillar</th>";
+  dims.forEach(d => { html += `<th style='padding:8px;text-align:center'>${d}</th>`; });
+  html += "</tr>";
+  data.quality_score.forEach(row => {
+    html += `<tr><td style='padding:8px;font-weight:600'>${row.name}</td>`;
+    dims.forEach(d => {
+      const v = row[d] || "—";
+      const bg = v === "✓" ? "rgba(16,185,129,0.15)" : v === "◐" ? "rgba(245,158,11,0.15)" : "";
+      html += `<td style='padding:8px;text-align:center;background:${bg}'>${v}</td>`;
+    });
+    html += "</tr>";
+  });
+  html += "</table></div>";
+  grid.innerHTML = html;
+
+  // Commit timeline
+  const tl = document.getElementById("commit-timeline");
+  tl.innerHTML = data.recent_commits.map(c => `
+    <div class="timeline-item">
+      <div class="timeline-time">${c.hash}</div>
+      <div class="timeline-title">${c.subject}</div>
+      <div class="timeline-body">${c.rel}</div>
+    </div>
+  `).join("");
+
+  // Cron cards
+  const cc = document.getElementById("cron-cards");
+  cc.innerHTML = data.cron.map(c => `
+    <div class="card amber">
+      <div class="card-eyebrow">Scheduled</div>
+      <div class="card-title">${c.comment}</div>
+      <div class="card-body"><code>${c.cmd}</code></div>
+    </div>
+  `).join("");
+});
+</script>
+</body>
+</html>

@@ -3,8 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Symbiont — Human-AI Symbiosis Visualization</title>
+<title>Symbiont — Beyond Harness Engineering</title>
 <link rel="stylesheet" href="../src/style.css">
+<style>
+  .versus-row { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; margin: 24px 0; align-items: stretch; }
+  .versus-vs { display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--ink-faint); font-size: 14px; }
+  .versus-card { padding: 24px 28px; border-radius: var(--radius-lg); border: 2px solid var(--line); position: relative; transition: all 0.3s; }
+  .versus-card.left { border-color: rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.04); }
+  .versus-card.right { border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.04); }
+  .versus-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .versus-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .versus-card.left .versus-label { color: var(--c-violet); }
+  .versus-card.right .versus-label { color: var(--c-emerald); }
+  .versus-dim { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .versus-desc { font-size: 13.5px; color: var(--ink-mute); line-height: 1.55; }
+  .versus-card.left .versus-desc { text-decoration: line-through; text-decoration-color: rgba(139, 92, 246, 0.3); }
+
+  .metabolism-flow { display: flex; gap: 0; margin: 32px 0; flex-wrap: wrap; justify-content: center; }
+  .meta-step { flex: 1; min-width: 200px; max-width: 280px; padding: 28px 24px; border-radius: var(--radius-lg); border: 2px solid var(--line); text-align: center; position: relative; transition: all 0.4s; cursor: pointer; }
+  .meta-step:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .meta-step.s-coral { border-color: var(--c-coral); }
+  .meta-step.s-amber { border-color: var(--c-amber); }
+  .meta-step.s-emerald { border-color: var(--c-emerald); }
+  .meta-step.s-violet { border-color: var(--c-violet); }
+  .meta-step .meta-icon { font-size: 36px; margin-bottom: 12px; }
+  .meta-step .meta-name { font-family: var(--serif); font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .meta-step.s-coral .meta-name { color: var(--c-coral); }
+  .meta-step.s-amber .meta-name { color: #B8770A; }
+  .meta-step.s-emerald .meta-name { color: var(--c-emerald); }
+  .meta-step.s-violet .meta-name { color: var(--c-violet); }
+  .meta-step .meta-desc { font-size: 13.5px; color: var(--ink-mute); line-height: 1.55; }
+  .meta-example { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--ink-faint); font-style: italic; }
+  .meta-arrow { display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--ink-faint); min-width: 40px; }
+
+  .cta { text-align: center; margin: 60px 0 20px; }
+  .cta-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: var(--radius); font-weight: 600; font-size: 15px; text-decoration: none; transition: all 0.3s; }
+  .cta-btn.primary { background: var(--brand-pulse); color: white; box-shadow: 0 4px 16px rgba(255,107,74,0.35); }
+  .cta-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,107,74,0.45); }
+  .cta-btn.secondary { background: var(--bg-card); color: var(--ink); border: 2px solid var(--line); }
+  .cta-btn.secondary:hover { border-color: var(--c-emerald); color: var(--c-emerald); transform: translateY(-2px); }
+
+  @media (max-width: 800px) {
+    .versus-row { grid-template-columns: 1fr; }
+    .versus-vs { padding: 8px 0; }
+    .metabolism-flow { flex-direction: column; align-items: center; }
+    .meta-arrow { transform: rotate(90deg); }
+  }
+</style>
 </head>
 <body>
 
@@ -12,81 +58,56 @@
 
 <div class="container">
   <div class="hero">
-    <div class="hero-eyebrow">Open Source Framework</div>
-    <h1>Human–AI<br><em>Symbiosis</em></h1>
+    <div class="hero-eyebrow">Beyond Harness Engineering</div>
+    <h1>Your AI is not a <em>tool</em>.<br>It's a <em>symbiont</em>.</h1>
     <p class="hero-lede">
-      Visualize collaboration rules, cognitive layers, and living knowledge systems —
-      with mind maps, progressive disclosure, and data that evolves with your project.
+      Harness engineering gives your AI a config file. Symbiont gives it a metabolism —
+      living rules that evolve, layered cognition that grows, and full transparency including the proposals you rejected.
     </p>
     <div class="hero-meta">
-      <span><strong>Zero dependencies</strong> · Vanilla JS + SVG</span>
-      <span><strong>4 layouts</strong> · radial · tree · cycle</span>
-      <span><strong>Live data</strong> · generate.py → data.json</span>
+      <span><strong>Metabolism</strong> — rules that ingest, digest, assimilate, excrete</span>
+      <span><strong>L1→L4</strong> — cognition that promotes traces into skills</span>
+      <span><strong>Transparency</strong> — decisions including rejections</span>
     </div>
   </div>
 </div>
 
 <section class="no-border">
   <div class="container">
+    <div class="section-eyebrow">The Gap</div>
+    <h2 class="section-title">Harness vs <em>Symbiont</em></h2>
+    <p class="section-lede">Harness engineering configures AI behavior. Symbiont makes AI a living collaborator. Here's the difference:</p>
+    <div id="versus-section" class="reveal"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Core Mechanism</div>
+    <h2 class="section-title">Living <em>Metabolism</em></h2>
+    <p class="section-lede">Your collaboration rules aren't static config — they metabolize. Raw signals enter, get digested into patterns, assimilated into rules, and obsolete ones get pruned. Just like a living organism.</p>
+    <div id="metabolism-section" class="reveal"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
     <div class="section-eyebrow">Architecture</div>
-    <h2 class="section-title">How it <em>works</em></h2>
-    <p class="section-lede">Source files → Python generator → data.json → HTML renders. Your system evolves, the visualization evolves with it.</p>
-
-    <div id="arch-mindmap"></div>
-    <div class="mm-help">Click nodes to expand/collapse · <kbd>Space</kbd> expand all · <kbd>Esc</kbd> collapse</div>
+    <h2 class="section-title">Symbiosis <em>Map</em></h2>
+    <p class="section-lede">The six pillars that make human-AI symbiosis work — not just coexist, but co-evolve.</p>
+    <div id="symbiosis-mindmap"></div>
+    <div class="mm-help">Click nodes to explore · <kbd>Space</kbd> expand all · <kbd>Esc</kbd> collapse</div>
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="section-eyebrow">Components</div>
-    <h2 class="section-title">What you <em>get</em></h2>
-    <div class="grid grid-3 reveal">
-      <div class="card coral">
-        <div class="card-eyebrow">Core</div>
-        <div class="card-title">MindMap</div>
-        <div class="card-body">SVG-based mind map with 4 layouts, progressive disclosure, and smooth animations. Zero dependencies.</div>
-      </div>
-      <div class="card violet">
-        <div class="card-eyebrow">Core</div>
-        <div class="card-title">Render Engine</div>
-        <div class="card-body">data.json loader, scroll reveal, data-bind injection, configurable nav and footer.</div>
-      </div>
-      <div class="card emerald">
-        <div class="card-eyebrow">Core</div>
-        <div class="card-title">Generator</div>
-        <div class="card-body">Python framework to extract data from markdown, git logs, and YAML frontmatter into a unified JSON snapshot.</div>
-      </div>
-      <div class="card cyan">
-        <div class="card-eyebrow">Component</div>
-        <div class="card-title">KPI Cards</div>
-        <div class="card-body">Animated metric cards with gradient numbers and hover effects.</div>
-      </div>
-      <div class="card amber">
-        <div class="card-eyebrow">Component</div>
-        <div class="card-title">Timeline</div>
-        <div class="card-body">Color-coded vertical timeline for events, decisions, and evolution records.</div>
-      </div>
-      <div class="card pink">
-        <div class="card-eyebrow">Component</div>
-        <div class="card-title">Dashboard Grid</div>
-        <div class="card-body">Status grid, quality scores, commit stream — all driven by data.json.</div>
-      </div>
-    </div>
+<div class="cta reveal">
+  <h2 style="font-family:var(--serif);font-size:32px;margin-bottom:12px">Ready to go <em style="font-style:italic;background:var(--brand-gradient);-webkit-background-clip:text;background-clip:text;color:transparent">beyond</em> the harness?</h2>
+  <p style="color:var(--ink-mute);max-width:520px;margin:0 auto 24px">See how cognition evolves layer by layer, and how governance keeps the human in the loop.</p>
+  <div class="cta-links">
+    <a href="cognition.html" class="cta-btn primary">Cognition Evolution →</a>
+    <a href="governance.html" class="cta-btn secondary">Governance Demo →</a>
   </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-eyebrow">Quick Start</div>
-    <h2 class="section-title">Up and <em>running</em></h2>
-    <pre><code># Clone and serve
-git clone https://github.com/yourname/symbiont.git
-cd symbiont/demo
-python3 -m http.server 8989
-# Open http://localhost:8989</code></pre>
-  </div>
-</section>
+</div>
 
 <div id="footer-slot"></div>
 
@@ -97,24 +118,61 @@ window.SYMBIONT_CONFIG = {
   nav: {
     brand: "Symbiont",
     links: [
-      { label: "Overview", href: "index.html" },
-      { label: "MindMap", href: "mindmap-demo.html" },
-      { label: "Dashboard", href: "dashboard.html" },
+      { label: "Home", href: "index.html" },
+      { label: "Cognition", href: "cognition.html" },
+      { label: "Governance", href: "governance.html" },
     ]
   },
-  footer: "Symbiont · Human-AI Symbiosis Visualization Framework"
+  footer: "Symbiont · Beyond Harness Engineering · MIT License"
 };
 
 document.addEventListener("symbiont:ready", (e) => {
   const data = e.detail;
-  new MindMap("#arch-mindmap", {
-    center: { label: "Symbiont", sub: "Data-driven visualization" },
+
+  // Versus section
+  const vs = document.getElementById("versus-section");
+  vs.innerHTML = data.symbiosis.versus_harness.map(v => `
+    <div class="versus-row">
+      <div class="versus-card left">
+        <div class="versus-label">Harness</div>
+        <div class="versus-dim">${v.dimension}</div>
+        <div class="versus-desc">${v.harness}</div>
+      </div>
+      <div class="versus-vs">vs</div>
+      <div class="versus-card right">
+        <div class="versus-label">Symbiont</div>
+        <div class="versus-dim">${v.dimension}</div>
+        <div class="versus-desc">${v.symbiont}</div>
+      </div>
+    </div>
+  `).join("");
+
+  // Metabolism flow
+  const meta = document.getElementById("metabolism-section");
+  const steps = data.metabolism.steps;
+  meta.innerHTML = '<div class="metabolism-flow">' + steps.map((s, i) => {
+    let html = `<div class="meta-step s-${s.color}">
+      <div class="meta-icon">${s.icon}</div>
+      <div class="meta-name">${s.step}</div>
+      <div class="meta-desc">${s.description}</div>
+      <div class="meta-example">"${s.example}"</div>
+    </div>`;
+    if (i < steps.length - 1) {
+      html += `<div class="meta-arrow">→</div>`;
+    }
+    return html;
+  }).join("") + '</div>';
+
+  // Symbiosis mindmap
+  const colors = ["coral","emerald","violet","cyan","amber","indigo"];
+  new MindMap("#symbiosis-mindmap", {
+    center: { label: "Symbiont", sub: "Human-AI Symbiosis" },
     branches: data.pillars.map((p, i) => ({
       label: p.name,
       sub: p.role,
-      color: ["coral","violet","emerald","cyan","amber","pink"][i % 6],
+      color: colors[i],
       children: [
-        { label: p.key, color: ["lime","indigo","blue"][i % 3] }
+        { label: p.role, color: ["lime","cyan","blue"][i % 3] }
       ]
     })),
     layout: "radial",

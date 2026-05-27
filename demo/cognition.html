@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symbiont — Cognition Evolution</title>
+<link rel="stylesheet" href="../src/style.css">
+<style>
+  .cog-ladder { display: flex; flex-direction: column-reverse; gap: 20px; max-width: 820px; margin: 0 auto; }
+  .cog-step {
+    padding: 28px 32px; border-radius: var(--radius-lg); background: var(--bg-card);
+    border: 2px solid var(--line); position: relative; transition: all 0.4s; cursor: pointer; overflow: hidden;
+  }
+  .cog-step::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    transition: transform 0.4s; transform: scaleX(0); transform-origin: left;
+  }
+  .cog-step:hover::before { transform: scaleX(1); }
+  .cog-step:hover { transform: translateX(12px); box-shadow: var(--shadow); }
+  .cog-step.l-coral { border-color: rgba(255,107,74,0.35); }
+  .cog-step.l-coral::before { background: var(--c-coral); }
+  .cog-step.l-amber { border-color: rgba(245,158,11,0.35); }
+  .cog-step.l-amber::before { background: var(--c-amber); }
+  .cog-step.l-emerald { border-color: rgba(16,185,129,0.35); }
+  .cog-step.l-emerald::before { background: var(--c-emerald); }
+  .cog-step.l-cyan { border-color: rgba(6,182,212,0.35); }
+  .cog-step.l-cyan::before { background: var(--c-cyan); }
+
+  .cog-header { display: flex; gap: 20px; align-items: center; margin-bottom: 10px; }
+  .cog-layer { font-family: var(--serif); font-size: 36px; font-weight: 800; min-width: 60px; }
+  .cog-step.l-coral .cog-layer { color: var(--c-coral); }
+  .cog-step.l-amber .cog-layer { color: #B8770A; }
+  .cog-step.l-emerald .cog-layer { color: var(--c-emerald); }
+  .cog-step.l-cyan .cog-layer { color: var(--c-cyan); }
+  .cog-title { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+  .cog-subtitle { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
+  .cog-analogy { font-size: 13px; color: var(--ink-faint); font-style: italic; margin-bottom: 10px; }
+
+  .cog-body { color: var(--ink-mute); font-size: 14.5px; line-height: 1.6; margin-bottom: 16px; }
+  .cog-promote { font-size: 12.5px; padding: 8px 14px; background: rgba(6,182,212,0.08); border-radius: var(--radius-sm); color: var(--c-cyan); display: inline-block; margin-bottom: 16px; }
+
+  .cog-examples { border-top: 1px dashed var(--line); padding-top: 16px; }
+  .cog-examples-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 10px; }
+  .cog-example-item { padding: 10px 14px; background: var(--bg-elevated); border-radius: var(--radius-sm); margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; transition: all 0.3s; }
+  .cog-example-item:hover { background: var(--bg-card); box-shadow: var(--shadow-sm); transform: translateX(4px); }
+  .cog-example-origin { font-size: 11.5px; color: var(--ink-faint); margin-top: 4px; }
+  .cog-origin-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
+  .cog-origin-tag.trace { background: rgba(255,107,74,0.12); color: var(--c-coral); }
+  .cog-origin-tag.policy { background: rgba(245,158,11,0.12); color: #B8770A; }
+  .cog-origin-tag.model { background: rgba(16,185,129,0.12); color: var(--c-emerald); }
+
+  .promote-animation { position: relative; height: 80px; margin: 32px auto; max-width: 600px; text-align: center; }
+  .promote-arrow { font-size: 40px; color: var(--c-emerald); animation: promoteUp 2s ease-in-out infinite; }
+  @keyframes promoteUp { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-20px); opacity: 1; } }
+
+  .flow-diagram { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 32px 0; flex-wrap: wrap; }
+  .flow-box { padding: 10px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; border: 2px solid; }
+  .flow-arrow { font-size: 20px; color: var(--ink-faint); }
+  .flow-box.f-l1 { border-color: var(--c-coral); color: var(--c-coral); background: rgba(255,107,74,0.08); }
+  .flow-box.f-l2 { border-color: #B8770A; color: #B8770A; background: rgba(245,158,11,0.08); }
+  .flow-box.f-l3 { border-color: var(--c-emerald); color: var(--c-emerald); background: rgba(16,185,129,0.08); }
+  .flow-box.f-l4 { border-color: var(--c-cyan); color: var(--c-cyan); background: rgba(6,182,212,0.08); }
+</style>
+</head>
+<body>
+
+<div id="nav-slot"></div>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">Cognition Evolution</div>
+    <h1>From <em>traces</em><br>to <em>skills</em></h1>
+    <p class="hero-lede">
+      Harness engineering treats all AI memory as flat. Symbiont layers it —
+      raw traces promote into policies, policies into world models, models into crystallized skills.
+      Click each layer to see what lives there.
+    </p>
+  </div>
+</div>
+
+<section class="no-border">
+  <div class="container">
+    <div class="section-eyebrow">Promotion Flow</div>
+    <h2 class="section-title">How cognition <em>evolves</em></h2>
+    <p class="section-lede">A single correction from a human can travel from a raw trace all the way to an automated skill. This is the mechanism harness engineering doesn't have.</p>
+    <div class="flow-diagram reveal">
+      <div class="flow-box f-l1">L1 Trace</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box f-l2">L2 Policy</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box f-l3">L3 Model</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box f-l4">L4 Skill</div>
+    </div>
+    <div class="promote-animation"><div class="promote-arrow">↑ promote ↑</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Layer by Layer</div>
+    <h2 class="section-title">The four <em>layers</em></h2>
+    <p class="section-lede">Each layer has its own promotion rule — signals don't float up randomly. They earn their way.</p>
+    <div id="cognition-ladder" class="cog-ladder reveal"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Why Layers Matter</div>
+    <h2 class="section-title">Flat memory is <em>broken</em></h2>
+    <div class="split reveal">
+      <div class="split-col left">
+        <h3>Flat Memory (Harness)</h3>
+        <ul class="list-clean">
+          <li><div><div class="li-title">Everything equal weight</div><div class="li-body">A one-time typo and a core rule sit next to each other</div></div></li>
+          <li><div><div class="li-title">No promotion path</div><div class="li-body">Insights stay buried in logs forever</div></div></li>
+          <li><div><div class="li-title">No pruning</div><div class="li-body">Stale rules persist until something breaks</div></div></li>
+        </ul>
+      </div>
+      <div class="split-col right">
+        <h3>Layered Cognition (Symbiont)</h3>
+        <ul class="list-clean">
+          <li><div><div class="li-title">Signals earn their way up</div><div class="li-body">Only repeated patterns promote to policies</div></div></li>
+          <li><div><div class="li-title">Clear promotion rules</div><div class="li-body">L1→L2: pattern ≥ 2 times. L2→L3: unified value. L3→L4: proven methodology.</div></div></li>
+          <li><div><div class="li-title">Metabolism prunes</div><div class="li-body">Obsolete rules get excreted in the 4-step cycle</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="../src/render.js"></script>
+<script src="../src/mindmap.js"></script>
+<script>
+window.SYMBIONT_CONFIG = {
+  nav: {
+    brand: "Symbiont",
+    links: [
+      { label: "Home", href: "index.html" },
+      { label: "Cognition", href: "cognition.html" },
+      { label: "Governance", href: "governance.html" },
+    ]
+  },
+  footer: "Symbiont · Beyond Harness Engineering · MIT License"
+};
+
+document.addEventListener("symbiont:ready", (e) => {
+  const data = e.detail;
+  const ladder = document.getElementById("cognition-ladder");
+
+  ladder.innerHTML = data.cognition_layers.map(layer => {
+    const colorClass = { coral: "l-coral", amber: "l-amber", emerald: "l-emerald", cyan: "l-cyan" }[layer.color] || "l-coral";
+
+    let examplesHtml = "";
+    if (layer.examples && layer.examples.length) {
+      const items = layer.examples.map(ex => {
+        if (ex.signal) {
+          const typeClass = ex.type || "trace";
+          return `<div class="cog-example-item">"${ex.signal}" <span class="cog-origin-tag ${typeClass}">${ex.type}</span></div>`;
+        } else if (ex.rule) {
+          return `<div class="cog-example-item">${ex.rule} <div class="cog-example-origin"><span class="cog-origin-tag policy">from ${ex.origin}</span></div></div>`;
+        } else if (ex.model) {
+          return `<div class="cog-example-item">${ex.model} <div class="cog-example-origin"><span class="cog-origin-tag model">from ${ex.from_rules}</span></div></div>`;
+        } else if (ex.skill) {
+          return `<div class="cog-example-item">${ex.skill} <div class="cog-example-origin"><span class="cog-origin-tag trace">from ${ex.from_model}</span></div></div>`;
+        }
+        return "";
+      }).join("");
+      examplesHtml = `<div class="cog-examples"><div class="cog-examples-title">Examples</div>${items}</div>`;
+    }
+
+    return `
+      <div class="cog-step ${colorClass}">
+        <div class="cog-header">
+          <div class="cog-layer">${layer.layer}</div>
+          <div>
+            <div class="cog-title">${layer.name}</div>
+            <div class="cog-subtitle">${layer.subtitle}</div>
+          </div>
+        </div>
+        <div class="cog-analogy">${layer.analogy}</div>
+        <div class="cog-body">${layer.description}</div>
+        <div class="cog-promote">Promote when: ${layer.promote_rule}</div>
+        ${examplesHtml}
+      </div>
+    `;
+  }).join("");
+});
+</script>
+</body>
+</html>

@@ -42,9 +42,10 @@ description: knowledge-routing 的彗行特化（继承基类）。补 8 行全�
 
 反思日志（事件层）↔ 协作约定（规则层）双件套闭环——见 [`~/IdeaProjects/pisces/me/本体协作框架/自省/index.md`](~/IdeaProjects/pisces/me/本体协作框架/自省/index.md)。
 
-## 彗行特有：沉淀日志（代谢轨迹）
+## 彗行特有：代谢轨迹 + 设计哲学认知
 
-体系本身的演化记录住 [`~/IdeaProjects/pisces/me/项目彗行/沉淀日志.md`](~/IdeaProjects/pisces/me/项目彗行/沉淀日志.md)——每次重要沉淀/重构加一行，便于回看近期累积。
+- **代谢轨迹**走 `git log`（commit message 是世界标准的轨迹真源 · 沉淀日志.md 于 2026-05-27 废弃）
+- **设计哲学/方法论沉淀** → [`~/IdeaProjects/pisces/me/项目彗行/经验沉淀/认知集.md`](~/IdeaProjects/pisces/me/项目彗行/经验沉淀/认知集.md)（按主题归类 · 不按日期 · 每条 = 核心命题 + Why + 适用场景）
 
 ## 子类继续扩展
 

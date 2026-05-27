@@ -25,7 +25,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent
 EXCLUDED_DIRS = {'.git', 'tmp', 'node_modules', '.idea'}
 
 EXCLUDED_FILES = {
-    '项目彗行/沉淀日志.md',
     '本体协作框架/自省/反思日志.md',
     '本体协作框架/巡检/巡检日志.md',
 }
@@ -36,14 +35,20 @@ CONCEPTS_EXCLUDED_FILES = {
     '本体协作框架/巡检/体检.md',  # 用旧术语作"内聚度差"反例
     '.claude/skills/harness-self-check/scripts/scan.py',  # 不会扫但保险
     '本体协作框架/演进.md',  # 注释里保留"自我升级"等合并溯源说明
+    '项目彗行/经验沉淀/认知集.md',  # 抢救历史认知 · 含旧术语作历史叙述合理
 }
+
+# 行级特征：含"已废弃"/"于...废弃"等明示废弃语义的行，认为是"说明型引用"，不计入腐烂
+# （让我们仍能在生效文档里坦然写"沉淀日志.md 于 2026-05-27 废弃"这类说明）
+CONCEPTS_LINE_PATTERNS = ('已废弃', '于 2026-', '于2026-', '废弃于', '废弃 ·')
 
 # 废弃术语清单（每次重构后更新）
 DEPRECATED_TERMS = [
-    {'old': '自觉性.md',         'new': '元规则索引.md', 'since': '2026-05-26'},
-    {'old': '自省自我沉淀',       'new': '自省',         'since': '2026-05-26'},
-    {'old': '自我升级.md',        'new': '演进.md',      'since': '2026-05-26'},
-    {'old': '长程自主迭代.md',    'new': '演进.md',      'since': '2026-05-26'},
+    {'old': '自觉性.md',         'new': '元规则索引.md',                                       'since': '2026-05-26'},
+    {'old': '自省自我沉淀',       'new': '自省',                                                'since': '2026-05-26'},
+    {'old': '自我升级.md',        'new': '演进.md',                                             'since': '2026-05-26'},
+    {'old': '长程自主迭代.md',    'new': '演进.md',                                             'since': '2026-05-26'},
+    {'old': '沉淀日志',           'new': 'git log（轨迹）+ 经验沉淀/认知集.md（设计哲学）',     'since': '2026-05-27'},
 ]
 
 
@@ -215,6 +220,9 @@ def scan_concepts(root):
         except Exception:
             continue
         for line_idx, line in enumerate(content.splitlines(), 1):
+            # 含明示废弃语义的行视作"说明型引用"，跳过
+            if any(pat in line for pat in CONCEPTS_LINE_PATTERNS):
+                continue
             for term in DEPRECATED_TERMS:
                 if term['old'] in line:
                     issues.append((rel, line_idx, f"废弃术语 '{term['old']}' → 应改用 '{term['new']}'（废弃于 {term['since']}）"))
@@ -225,7 +233,6 @@ def scan_concepts(root):
 
 CORE_DIRS = ['彗行', '达理', '本体协作框架', '项目彗行', '分身彗行', '彗行的AI 团队', '学习参考']
 FRESHNESS_EXCLUDE = {
-    '项目彗行/沉淀日志.md',
     '本体协作框架/自省/反思日志.md',
     '本体协作框架/巡检/巡检日志.md',
 }
@@ -308,7 +315,7 @@ def cmd_all(root):
 
     header = (
         f"### {now} · 自动巡检（防腐）\n\n"
-        f"**扫描范围**：全仓 .md（排除 tmp/ 沉淀日志.md 反思日志.md 巡检日志.md）\n"
+        f"**扫描范围**：全仓 .md（排除 tmp/ 反思日志.md 巡检日志.md）\n"
         f"**结论**：🔴 {totals['🔴']} 项 / 🟠 {totals['🟠']} 项 / 🟢 {totals['🟢']} 项"
     )
     if has_scan_error:

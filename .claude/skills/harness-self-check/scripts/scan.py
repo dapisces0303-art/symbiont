@@ -77,6 +77,9 @@ LINK_PATTERN = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 BACKTICK_PATTERN = re.compile(r'`[^`]*`')
 PLACEHOLDER_URLS = {'url', 'path', 'xxx', 'yyy', 'text', 'foo', 'bar'}
 
+# gitignore 敏感文件扩展名：文档中合理引用但不在版本库中，死链扫描跳过
+GITIGNORED_EXTENSIONS = {'.env', '.pem', '.key'}
+
 def scan_deadlinks(root):
     issues = []
     has_user_claude = _has_user_claude()
@@ -108,6 +111,9 @@ def scan_deadlinks(root):
                     continue
                 # 排除占位符（教学示例 [text](url) 之类）
                 if path_part.lower() in PLACEHOLDER_URLS:
+                    continue
+                # 排除 gitignore 敏感文件（文档合理引用但不在版本库中）
+                if Path(path_part).suffix in GITIGNORED_EXTENSIONS:
                     continue
                 # 解析
                 try:

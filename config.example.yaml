@@ -1,0 +1,63 @@
+# Symbiont Configuration Example
+# Copy to config.yaml and customize for your project.
+
+# Navigation bar
+nav:
+  brand: "My Project"
+  links:
+    - label: "Overview"
+      href: "index.html"
+    - label: "Dashboard"
+      href: "dashboard.html"
+
+# Footer
+footer: "Powered by Symbiont"
+
+# Data sources — used by your generate.py
+data_sources:
+
+  # Extract protocols/rules from a markdown file
+  protocols:
+    source: "docs/rules.md"
+    title_pattern: "## (\\d+) rules"
+    item_pattern: "### (\\d+)\\. (.+?)\\n\\n(.+?)"
+
+  # Scan a directory for SKILL.md files with YAML frontmatter
+  skills:
+    dir: ".claude/skills/"
+    name_field: "name"
+    desc_field: "description"
+
+  # Scan a directory for agent definition files
+  agents:
+    dir: ".claude/agents/"
+    name_field: "name"
+    desc_field: "description"
+    extra_fields:
+      - model
+
+  # Git log
+  recent_commits: 10
+
+  # Quality score table from a markdown file
+  quality_score:
+    source: "docs/quality.md"
+
+# Static data — defined here instead of extracted from files
+static:
+  entities:
+    - name: "Human"
+      type: "Decision Maker"
+      location: "Your Team"
+      analogy: "The conductor"
+    - name: "AI Agent"
+      type: "Autonomous Worker"
+      location: "Your Infra"
+      analogy: "The orchestra"
+  pillars:
+    - name: "Rules"
+      role: "Collaboration protocols"
+      key: "YAML + data.json"
+    - name: "MindMap"
+      role: "Visualization"
+      key: "4 layouts · SVG"

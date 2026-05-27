@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symbiont — MindMap Demo</title>
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+
+<div id="nav-slot"></div>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">Component Demo</div>
+    <h1>MindMap <em>Layouts</em></h1>
+    <p class="hero-lede">Four layout modes — tree-h, tree-v, radial, cycle — each with progressive disclosure and smooth animations.</p>
+  </div>
+</div>
+
+<section class="no-border">
+  <div class="container">
+    <div class="section-eyebrow">Layout 1</div>
+    <h2 class="section-title">Radial</h2>
+    <div id="mm-radial"></div>
+    <div class="mm-help">Click nodes to expand/collapse · <kbd>Space</kbd> expand all · <kbd>Esc</kbd> collapse</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Layout 2</div>
+    <h2 class="section-title">Tree (horizontal)</h2>
+    <div id="mm-tree-h"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Layout 3</div>
+    <h2 class="section-title">Tree (vertical)</h2>
+    <div id="mm-tree-v"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Layout 4</div>
+    <h2 class="section-title">Cycle</h2>
+    <div id="mm-cycle"></div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="../src/render.js"></script>
+<script src="../src/mindmap.js"></script>
+<script>
+window.SYMBIONT_CONFIG = {
+  nav: {
+    brand: "Symbiont",
+    links: [
+      { label: "Overview", href: "index.html" },
+      { label: "MindMap", href: "mindmap-demo.html" },
+      { label: "Dashboard", href: "dashboard.html" },
+    ]
+  },
+  footer: "Symbiont · Human-AI Symbiosis Visualization Framework"
+};
+
+const sampleData = {
+  center: { label: "Human-AI\nSymbiosis", sub: "Collaboration Framework" },
+  branches: [
+    { label: "Protocols", sub: "Collaboration rules", color: "coral",
+      children: [
+        { label: "Verify before write", color: "coral" },
+        { label: "Reflect on completion", color: "coral" },
+        { label: "Escalate uncertainly", color: "coral" },
+      ]
+    },
+    { label: "Cognition", sub: "L1 → L4 layers", color: "violet",
+      children: [
+        { label: "L1 Traces", sub: "Raw interactions", color: "violet" },
+        { label: "L2 Policies", sub: "Behavior rules", color: "indigo" },
+        { label: "L3 Models", sub: "World models", color: "blue" },
+        { label: "L4 Crystallized", sub: "Encoded skills", color: "cyan" },
+      ]
+    },
+    { label: "Visualization", sub: "Living display", color: "emerald",
+      children: [
+        { label: "MindMap", sub: "4 layouts", color: "emerald" },
+        { label: "Dashboard", sub: "Status grid", color: "lime" },
+        { label: "Timeline", sub: "Evolution", color: "cyan" },
+      ]
+    },
+    { label: "Evolution", sub: "Continuous improvement", color: "amber",
+      children: [
+        { label: "Accepted proposals", color: "amber" },
+        { label: "Rejected proposals", color: "rose" },
+        { label: "Learning archive", color: "lime" },
+      ]
+    },
+  ]
+};
+
+new MindMap("#mm-radial", { ...sampleData, layout: "radial", defaultExpanded: 2 });
+new MindMap("#mm-tree-h", { ...sampleData, layout: "tree-h", defaultExpanded: 2 });
+new MindMap("#mm-tree-v", { ...sampleData, layout: "tree-v", defaultExpanded: 2 });
+
+const cycleData = {
+  center: { label: "Metabolism", sub: "4-step cycle" },
+  branches: [
+    { label: "Intake", sub: "Observation", color: "coral" },
+    { label: "Digest", sub: "Analysis", color: "amber" },
+    { label: "Assimilate", sub: "Integration", color: "emerald" },
+    { label: "Excrete", sub: "Pruning", color: "violet" },
+  ]
+};
+new MindMap("#mm-cycle", { ...cycleData, layout: "cycle", defaultExpanded: 1 });
+</script>
+</body>
+</html>

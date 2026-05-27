@@ -91,5 +91,5 @@ OpenAI 反复强调：在低吞吐量人工时代不合理的做法（最少化�
 
 - 渐进披露元规则：`~/.claude/rules/progressive-disclosure.md`
 - 分层继承约定：`~/.claude/rules/inheritance-by-convention.md`
-- 协作约定 12 条：`本体协作框架/自省/协作约定.md`
+- 协作约定：`本体协作框架/自省/协作约定.md`
 - 本体长程自主迭代：`本体协作框架/演进.md`

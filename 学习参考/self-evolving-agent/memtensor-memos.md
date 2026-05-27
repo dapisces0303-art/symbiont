@@ -47,7 +47,7 @@ L4 结晶 skill 可在不同 agent 任务间复用。本地插件版支持 **mul
 | MemOS | 彗行实例 | 物理位置 |
 |---|---|---|
 | L1 Traces | 单条事件 / 对话纠正 / 巡检报告 | [`反思日志.md`](../../本体协作框架/自省/反思日志.md) |
-| L2 Policies | 协作约定 14 条 + rules/ | [`协作约定.md`](../../本体协作框架/自省/协作约定.md) + `~/.claude/rules/` |
+| L2 Policies | 协作约定 + rules/ | [`协作约定.md`](../../本体协作框架/自省/协作约定.md) + `~/.claude/rules/` |
 | L3 World Models | SOUL + USER + 本体协作框架认知 | [`SOUL.md`](../../彗行/SOUL.md) + [`USER.md`](../../达理/USER.md) |
 | L4 Crystallized Skills | skills / agents | [`.claude/skills/`](../../.claude/skills/) + [`.claude/agents/`](../../.claude/agents/) |
 

@@ -8,9 +8,9 @@
 
 - `~/IdeaProjects/pisces/me/彗行/` — 彗行身份·不变内核（锻造出口 = `SOUL.md`）
 - `~/IdeaProjects/pisces/me/达理/` — 用户画像 `USER.md` / 事实细节（自传 / 现状 / 性格 / 健康 …扁平子文件）
-- `~/IdeaProjects/pisces/me/本体协作框架/` — 彗行自我管理（认知达理 / 元规则索引 / 自省 / 重构 / 演进 / 名词解释 / 框架约定）
+- `~/IdeaProjects/pisces/me/本体协作框架/` — 彗行自我管理（元规则索引 / 自省 / 重构 / 演进 / 名词解释 / 框架约定）
 - `~/IdeaProjects/pisces/me/项目彗行/` — 本体在业务项目里的化身（项目上下文 + 协作机制）
-- `~/IdeaProjects/pisces/me/彗行的AI 团队/` — AI 团队（含 7 角色索引；真源在本目录 `agents/`）
+- `~/IdeaProjects/pisces/me/彗行的AI团队/` — AI 团队（含 7 角色索引；真源在本目录 `agents/`）
 - `~/IdeaProjects/pisces/me/分身彗行/` — 分身实现（OpenClaw）
 
 ## 触发型契约（本体专属）
@@ -22,7 +22,7 @@
 
 ## Claude Code 工具特定（仅本目录）
 
-- `agents/` — 7 角色 agent 定义（Claude Code 调度真源；接口在 [`../彗行的AI 团队/团队.md`](../彗行的AI 团队/团队.md)）
+- `agents/` — 7 角色 agent 定义（Claude Code 调度真源；接口在 [`../彗行的AI团队/团队.md`](../彗行的AI团队/团队.md)）
 - `skills/` — 跨场景技能（claudecode / openclaw / server-proxy / refactor-pisces-me 本体子类 ...）
 - `memory/` — Claude Code 跨会话自动加载层。**仅放实现层快照**（如 `user_profile.md`）；权威源在体系层（SOUL / USER / 协作约定 / 沉淀契约），不在 memory 重复
 - `settings.json` / `settings.local.json` — Claude Code 配置

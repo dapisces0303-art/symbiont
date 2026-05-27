@@ -3,6 +3,13 @@
 > 分身（接口层 = [`../index.md`](../index.md)）的一种实现。换平台时只新增同级 `<新实现>/`，接口层（人格/身份/服务器）不动。
 > **参数权威源**：[本体 `.claude/skills/openclaw/config.json`](../../.claude/skills/openclaw/config.json)。**运维 SOP 单一真源**：openclaw 技能。本文件只做实现总览，不重复命令。
 
+## 物理目录
+
+| 子目录 | 性质 | 装什么 |
+|---|---|---|
+| `网关/` | **运行实体**（非文档目录） | `openclaw.service`（systemd unit）+ `openclaw.json[.template]`（运行时配置 · gitignored 含密钥）+ `proxy-manage.sh`（代理脚本） |
+| `核心机制/` | **平台知识库**（认知文档） | 能力体系 / 定时任务 / 心跳机制 / 多 Agent 协作 |
+
 ## 模型（以 config.json `models` 为准）
 
 | 用途 | 模型 | 备注 |

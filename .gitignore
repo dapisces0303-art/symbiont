@@ -32,3 +32,7 @@ tmp/
 
 # === 二进制文件 ===
 *.xmind
+
+# === Python ===
+__pycache__/
+*.pyc

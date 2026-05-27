@@ -7,6 +7,7 @@
 #
 # 依赖：python3 / git（含远端 push 权限的 credential）
 # 错误处理：单步失败不致命，记入日志，下次 cron 重试
+# 本地调试：REPO_ROOT=~/IdeaProjects/pisces/me bash 巡检.sh
 
 set -uo pipefail
 

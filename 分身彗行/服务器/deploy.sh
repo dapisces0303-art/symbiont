@@ -121,9 +121,50 @@ if [ "$NEED_RELOAD" = true ]; then
     systemctl daemon-reload
 fi
 
+# ---- 同步彗行展示页 nginx 配置 ----
+log "同步 nginx 配置..."
+NGINX_CONF_DIR="/etc/nginx/conf.d"
+NGINX_CONF_SRC="$REPO_DIR/分身彗行/服务器/nginx-huixing.conf"
+if [ -f "$NGINX_CONF_SRC" ] && [ -d "$NGINX_CONF_DIR" ]; then
+    if ! diff -q "$NGINX_CONF_SRC" "$NGINX_CONF_DIR/huixing.conf" &>/dev/null; then
+        cp "$NGINX_CONF_SRC" "$NGINX_CONF_DIR/huixing.conf"
+        log "  huixing.conf 已更新，reload nginx..."
+        nginx -s reload 2>/dev/null || systemctl reload nginx 2>/dev/null
+    else
+        log "  huixing.conf 无变化"
+    fi
+else
+    warn "nginx 未安装或配置文件缺失，跳过展示页部署"
+fi
+
+# ---- 同步彗行展示页 HTML ----
+log "同步彗行展示页 HTML..."
+HUIXING_WEB_DIR="/var/www/huixing"
+if [ -d "$REPO_DIR/html" ]; then
+    mkdir -p "$HUIXING_WEB_DIR"
+    # rsync 只传变化文件，保持 nginx 用户可读
+    rsync -a --delete "$REPO_DIR/html/" "$HUIXING_WEB_DIR/"
+    chmod -R o+rX "$HUIXING_WEB_DIR"
+    log "  HTML 文件已同步到 $HUIXING_WEB_DIR"
+else
+    warn "html/ 目录不存在，跳过展示页同步"
+fi
+
+# ---- 刷新展示页数据 ----
+if [ -f "$REPO_DIR/html/generate.py" ]; then
+    log "刷新展示页数据 (generate.py)..."
+    cd "$REPO_DIR" && python3 html/generate.py && log "  data.json 已刷新" || warn "  generate.py 执行失败"
+    # 刷新后重新同步 data.json
+    if [ -f "$REPO_DIR/html/data.json" ]; then
+        cp "$REPO_DIR/html/data.json" "$HUIXING_WEB_DIR/data.json"
+        log "  data.json 已同步到 $HUIXING_WEB_DIR"
+    fi
+fi
+
 # ---- 完成 ----
 echo ""
 log "部署完成！"
 echo ""
 log "如需重启服务："
 log "  systemctl restart openclaw"
+log "  nginx -s reload  (展示页)"

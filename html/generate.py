@@ -20,7 +20,7 @@ OUT = Path(__file__).resolve().parent / "data.json"
 
 def run(cmd, cwd=ROOT):
     try:
-        return subprocess.check_output(cmd, shell=True, cwd=cwd, text=True).strip()
+        return subprocess.check_output(cmd, shell=True, cwd=cwd, universal_newlines=True).strip()
     except subprocess.CalledProcessError:
         return ""
 

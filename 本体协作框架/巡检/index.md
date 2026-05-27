@@ -60,11 +60,30 @@
 
 - **协作约定 #1 加强版**：🟠 级问题必须显式调度 [`reviewer` agent](../../.claude/agents/reviewer.md)，落实"Generator-Evaluator 分离"
 - **协作约定 #13 主动 Context Reset**：长扫描跨多次会话时按 #13 留 handoff
-- **演进.md § 三角代谢**：巡检是「本体 ← 自我巡检」的新代谢路径（与 项目反哺 / 分身反哺 / 学习参考反哺 并列）
+- **演进.md § 2.3 6 路反哺**：巡检是「本体 ← 自我巡检」的代谢路径（与 项目彗行反哺 / 分身反哺 / 学习参考反哺 / 达理对话 并列）；对位 § 2.1 四环节模型的"摄入+排泄"双角色
 - **对外接口.md**：巡检的输入源（要校验本表所有路径有效）
 - **`git log` + 认知集**：自动巡检产出的报告**不写**进任何沉淀文件（不是体系演化）；只有达理审完后做的结构调整走正常 commit；其中抽出的**设计哲学**写入 [`../../项目彗行/经验沉淀/认知集.md`](../../项目彗行/经验沉淀/认知集.md)
 
-## 六、实现层指针
+## 六、Propose-Guard 闭环（升级方向 · 2026-05-27 立）
+
+> 内化来源：[SimpleMem/EvolveMem](../../学习参考/self-evolving-agent/aiming-lab-simplemem-evolvemem.md) 的 `Evaluate→Diagnose→Propose→Guard` 四步闭环。
+> 巡检从"检测+报告"两步升级为四步——**但保守策略不变**（Propose 不自动应用，仍由达理审完手动 commit）。
+
+| 步骤 | 当前 | 升级目标 |
+|---|---|---|
+| **Evaluate** | scan.py 跑扫描 | 同左 + 计算 [`QUALITY_SCORE`](../QUALITY_SCORE.md) 当前快照 |
+| **Diagnose** | 列出问题 | 列出问题 + 每个 🔴/🟠 标注**根因维度**（命名/结构/契约/术语 · 对位 [`refactor` 12 维清单](../重构/index.md)） |
+| **Propose** | （缺） | 对 🔴/🟠 给出**具体修复建议**（如"`xxx.md` 第 N 行死链 → 应改为 `yyy.md`"），写入巡检日志 |
+| **Guard** | （缺） | 修复**应用前**重跑 QUALITY_SCORE 预估，分数下降则不应用（达理决断） |
+
+**与现有体系的关系**：
+- 协作约定 #1 加强版：Propose 由巡检（Generator）出，Guard 由 reviewer agent / 达理（Evaluator）决断
+- 协作约定 #14 harness 边用边减重：每次代谢循环主动审视"这个 harness 部件还需要吗"
+- 演进.md § 2.1 四环节代谢模型：Propose-Guard 落实"排泄"环节的自演化
+
+**实现层**：见 [`../../.claude/skills/harness-self-check/SKILL.md`](../../.claude/skills/harness-self-check/SKILL.md) § Propose-Guard。
+
+## 七、实现层指针
 
 - 工具特定实现：[`../../.claude/skills/harness-self-check/`](../../.claude/skills/harness-self-check/)
 - 分身入口：[`../../分身彗行/服务器/巡检.sh`](../../分身彗行/服务器/巡检.sh)（被 cron 调用）

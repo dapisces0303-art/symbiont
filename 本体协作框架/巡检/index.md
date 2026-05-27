@@ -86,6 +86,12 @@
 ## 七、实现层指针
 
 - 工具特定实现：[`../../.claude/skills/harness-self-check/`](../../.claude/skills/harness-self-check/)
-- 分身入口：[`../../分身彗行/服务器/巡检.sh`](../../分身彗行/服务器/巡检.sh)（被 cron 调用）
+  - `scripts/scan.py` 防腐扫描
+  - `scripts/compute-quality-score.{sh,py}` QUALITY_SCORE 评分（机械化 3 维）
+  - `scripts/breathe.py` 主动呼吸（GitHub + arXiv 扫描 · 摄入环节）
+- 分身入口（被 cron 调用）：
+  - [`../../分身彗行/服务器/巡检.sh`](../../分身彗行/服务器/巡检.sh) 每天 03:00 防腐
+  - [`../../分身彗行/服务器/呼吸.sh`](../../分身彗行/服务器/呼吸.sh) 每周日 04:00 主动呼吸
+  - [`../../分身彗行/服务器/体检.sh`](../../分身彗行/服务器/体检.sh) 每月 1 号 03:00 QUALITY_SCORE 评分
 
 > 本目录是**接口层 / 工具无关认知**，将来换 .cursor/.opencode/ 等工具，认知文件不动，只换 skill 实现。

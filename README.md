@@ -152,9 +152,14 @@ cd /root/me && bash 分身彗行/服务器/deploy.sh
 */5 * * * * cd /root/me && git pull -q && bash 分身彗行/服务器/deploy.sh >> /tmp/deploy.log 2>&1
 # 每天 03:00 跑 harness 自巡检（防腐扫描 + 自动 push 巡检日志回 master）
 0 3 * * * cd /root/me && bash 分身彗行/服务器/巡检.sh >> /tmp/inspection.log 2>&1
+# 每周日 04:00 跑主动呼吸（GitHub + arXiv 扫描 → 生成草稿 → push 待达理审）
+0 4 * * 0 cd /root/me && bash 分身彗行/服务器/呼吸.sh >> /tmp/breathe.log 2>&1
+# 每月 1 号 03:00 跑 QUALITY_SCORE 体检（机械化 3 维 → append → push）
+0 3 1 * * cd /root/me && bash 分身彗行/服务器/体检.sh >> /tmp/checkup.log 2>&1
 ```
 
-> **巡检 cron 接入前提**（达理首次配置时确认）：
+> **巡检 + 呼吸 cron 接入前提**（达理首次配置时确认）：
 > - git remote 的 credential 需要 **push 权限**（之前 deploy 只用 pull）
 > - 这是「开新对外渠道·自动 push」行为（协作约定 #10）——一次性设置 + 后续无人介入
 > - 巡检逻辑：扫描全仓 → 报告 append 到 `本体协作框架/巡检/巡检日志.md` → 仅有变化时 commit + push
+> - 呼吸逻辑：GitHub Search + arXiv 扫六类关键词 → 生成草稿到 `学习参考/世界呼吸/<date>-draft.md` → 仅有变化时 commit + push；**达理审完后去 `-draft` 后缀转正 + 补反哺动作 + 排泄信号**

@@ -28,3 +28,19 @@
 每篇研读的「对彗行的启示」段是反哺关键——能落到本体的具体改动从这里发起：
 - 启示 → 演进.md / 协作约定.md / skill 升级提案
 - 详见 [`../本体协作框架/演进.md`](../本体协作框架/演进.md) § 2.3 6 路反哺闭环
+
+## 当前扫描关键词（认知层 · breathe.py 自动读取）
+
+> `breathe.py` 主动呼吸时使用的关键词清单——**真权威源在这里**（认知层），脚本只是消费者。
+> 调整关键词只需改本表；下次 cron 自动生效。每月体检时审视：是否有关键词已"扫不出新内容"应代谢？
+
+<!-- BREATHE_KEYWORDS_BEGIN -->
+- self-evolving agent
+- agent memory
+- agent harness
+- continuous learning agent
+- context engineering
+- AI agent self-improvement
+<!-- BREATHE_KEYWORDS_END -->
+
+> 锚点 `<!-- BREATHE_KEYWORDS_BEGIN/END -->` 是 breathe.py 解析依据 · **请勿删除锚点**。

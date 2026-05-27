@@ -128,6 +128,10 @@ def scan_contracts(root):
     content = contracts_file.read_text(encoding='utf-8')
     issues = []
 
+    # 检测当前环境是否有用户级 ~/.claude/（mac 本地有 · 分身服务器没有）
+    # 服务器扫描时 ~/... 路径属于"仓外用户级文件" · 本就不在分身上 · 跳过避免假阳性
+    has_user_claude = (Path.home() / '.claude').exists()
+
     # 只扫表格行（| ... |）—— 注释/正文里提到的目录不在契约表内
     table_lines = [ln for ln in content.splitlines() if ln.startswith('|')]
     candidates = set()
@@ -146,6 +150,9 @@ def scan_contracts(root):
             raw = raw[1:]
         try:
             if raw.startswith('~/'):
+                # 服务器环境（无 ~/.claude/）跳过用户级路径校验（仓外文件不归服务器管）
+                if not has_user_claude:
+                    continue
                 target = Path(os.path.expanduser(raw))
             elif raw.startswith('/'):
                 target = Path(raw)

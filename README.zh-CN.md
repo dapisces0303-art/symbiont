@@ -46,9 +46,13 @@ Symbiont 可视化的是 **你和模型之间的规则**：
 
 ## 快速开始
 
+最快的方式：**直接打开 [在线 demo](http://39.98.60.193:8989/governance.html)**。
+
+本地运行（GitHub 独立仓库即将上线，目前住在父仓库里）：
+
 ```bash
-git clone https://github.com/dapisces/symbiont.git
-cd symbiont
+git clone https://gitee.com/dapisces/me.git
+cd me/symbiont
 python3 -m http.server 8989
 open http://localhost:8989/demo/governance.html
 ```

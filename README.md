@@ -46,9 +46,13 @@ That's the whole pitch. *No copy required.*
 
 ## Quick start
 
+The fastest way: **just open the [live demo](http://39.98.60.193:8989/governance.html)**.
+
+To run locally (GitHub mirror coming soon — currently lives in a parent monorepo):
+
 ```bash
-git clone https://github.com/dapisces/symbiont.git
-cd symbiont
+git clone https://gitee.com/dapisces/me.git
+cd me/symbiont
 python3 -m http.server 8989
 open http://localhost:8989/demo/governance.html
 ```

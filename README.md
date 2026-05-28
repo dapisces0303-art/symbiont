@@ -1,93 +1,152 @@
 # Symbiont
 
-> Human-AI Symbiosis Visualization Framework
+> **Toggle a protocol. Watch your AI break.**
+>
+> A live simulator + visualization framework for **human–AI collaboration governance**.
 
-Visualize collaboration rules, cognitive layers, and living knowledge systems — with mind maps, progressive disclosure, and data that evolves with your project.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Zero dependencies](https://img.shields.io/badge/deps-zero-brightgreen.svg)](#tech-stack)
+[![中文](https://img.shields.io/badge/lang-中文-red.svg)](README.zh-CN.md)
 
-**Zero dependencies** · Pure HTML5 + Vanilla JS + SVG + Python
+🎬 **[Live demo →](http://39.98.60.193:8989/governance.html)** · Toggle the four protocols on the left, click *Next scenario*, watch the AI's response change in real time.
 
-## Why Symbiont?
+![Symbiont Governance Simulator](docs/img/governance-simulator.gif)
 
-Most AI visualization tools focus on technical capabilities (code graphs, model metrics). Symbiont focuses on the **collaboration layer** — the rules, protocols, and cognitive structures that govern how humans and AI agents work together.
+---
 
-- **Protocols as first-class citizens** — Make collaboration rules visible, auditable, and adjustable
-- **Cognitive layering (L1-L4)** — From raw traces to crystallized skills
-- **Rejected proposals** — Track decisions, not just successes
-- **Living data** — Source files → generator → data.json → pages. System evolves, visualization evolves.
+## What is this?
 
-## Quick Start
+Most AI tools visualize **what the model does** — code graphs, token flows, model metrics.
+
+Symbiont visualizes **the rules between you and the model**:
+
+- 🛡 **Protocols** — first-class, toggleable, auditable
+- 🧠 **Cognitive layers (L1→L4)** — from raw traces to crystallized skills
+- 🚫 **Rejected proposals** — track what was decided *against*, not just what shipped
+- 📊 **Living data** — your repo (markdown, git, YAML) → `data.json` → pages, evolves with the project
+
+If you build with Claude Code, Cursor, Aider, or any agent harness — Symbiont is the *governance layer* sitting above the harness, not inside it.
+
+## The killer interaction
+
+Open `demo/governance.html`. You'll see:
+
+| Left panel | Right panel |
+|---|---|
+| 4 protocol toggles (Verify before write · Reflect on completion · Escalate uncertainty · Separate generator & evaluator) | A live AI agent simulation |
+
+**Try this**:
+
+1. Click *Next scenario* with all 4 protocols **on** → agent verifies, refuses to fabricate, escalates uncertainty, asks for independent review.
+2. Switch **off** "Verify before write" → reset → run scenario 1 again → **agent fabricates a database connection string**, complete with a fake password.
+3. Switch off "Escalate uncertainly" → run scenario 3 → **agent confidently gives a wrong effort estimate** for an auth migration.
+4. Switch off "Separate generator & evaluator" → run scenario 4 → **agent reviews its own proposal and declares it "solid"**.
+
+That's the whole pitch. *No copy required.*
+
+## Quick start
 
 ```bash
-# Serve the demo (from project root)
+git clone https://github.com/dapisces/symbiont.git
 cd symbiont
 python3 -m http.server 8989
-# Open http://localhost:8989/demo/
+open http://localhost:8989/demo/governance.html
 ```
+
+Zero dependencies. Pure HTML5 + Vanilla JS + SVG. The Python part is stdlib-only (data generator).
 
 ## Architecture
 
 ```
-Source files (.md / YAML / git)
-       ↓
-generate.py  (Python · stdlib only)
-       ↓
-data.json  (unified snapshot)
-       ↓ fetch
-HTML pages  (render.js + mindmap.js)
+Source files (.md · YAML · git log)
+         │
+         ▼
+   generate.py        ← Python, stdlib only
+         │
+         ▼
+     data.json        ← unified snapshot
+         │  fetch
+         ▼
+   HTML pages         ← render.js + mindmap.js
 ```
 
-## What's Inside
+Three observable surfaces:
 
-### `src/mindmap.js` — Mind Map Component
+| Page | What it shows |
+|---|---|
+| `demo/index.html` | Architecture overview — radial mind map of the whole framework |
+| `demo/cognition.html` | The L1→L4 cognitive ladder + recent traces |
+| `demo/governance.html` | **The simulator** + rejected proposals |
+
+## What's inside `src/`
+
+### `mindmap.js` — Mind Map Component
 
 - 4 layouts: `radial` · `tree-h` · `tree-v` · `cycle`
 - Progressive disclosure (click to expand/collapse)
-- SVG-based with smooth animations
-- Keyboard controls: `Space` expand all, `Esc` collapse
+- SVG-based, smooth animations
+- Keyboard: `Space` expand all, `Esc` collapse
 
-### `src/style.css` — Design System
+### `style.css` — Design System
 
-- 10-color palette with warm neutrals
-- Cards, KPIs, timelines, ladders, cycle diagrams
-- Rebrand via CSS variable overrides (`--brand-gradient`, `--accent`, etc.)
+- 10-color warm-neutral palette
+- Cards · KPIs · timelines · ladders · cycle diagrams
+- Rebrand by overriding CSS variables (`--brand-gradient`, `--accent`, …)
 - Fully responsive
 
-### `src/render.js` — Render Engine
+### `render.js` — Render Engine
 
-- `data.json` loader with custom event (`symbiont:ready`)
-- Scroll reveal via IntersectionObserver
+- Loads `data.json`, fires `symbiont:ready` custom event
+- Scroll reveal via `IntersectionObserver`
 - `data-bind` attribute for declarative data injection
-- Configurable nav/footer via `window.SYMBIONT_CONFIG`
+- Nav/footer configurable via `window.SYMBIONT_CONFIG`
 
-### `src/generator/` — Data Generator Framework
+### `generator/` — Data Generator Framework
 
-- `core.py` — Generic extraction: git log, frontmatter, markdown, directory scanning
-- `schema.py` — data.json field definitions
-- Write your own `generate.py` using these building blocks
+- `core.py` — git log parsing, markdown frontmatter, directory scanning
+- `schema.py` — `data.json` field definitions
+- Bring your own `generate.py` using these building blocks
 
-## Customization
+## Use it in your own project
 
-See [docs/customization.md](docs/customization.md) for:
-- Rebranding (CSS variables)
-- Building your own `generate.py`
-- Configuring navigation and footer
-- MindMap data structure and API
+1. Copy `src/` into your project.
+2. Write a `generate.py` that produces `data.json` matching `src/generator/schema.py`.
+3. Drop the demo HTML pages next to it, edit copy, override `window.SYMBIONT_CONFIG`.
+4. Run `python3 -m http.server` and your governance dashboard is live.
 
-## Demo Pages
+See [docs/customization.md](docs/customization.md) for rebranding, custom generators, navigation config, and the MindMap data structure.
 
-| Page | Shows |
-|------|-------|
-| `demo/index.html` | Architecture overview with radial mind map |
-| `demo/mindmap-demo.html` | All 4 layouts side by side |
-| `demo/dashboard.html` | KPI cards, quality grid, timeline, cron schedule |
+## Why "Symbiont"?
 
-## Tech Stack
+A symbiont is an organism in obligate symbiosis with another — neither side functions alone.
 
-- **Frontend**: Vanilla HTML5 + CSS + JS (no build step)
-- **Visualization**: SVG + JS (MindMap component)
+Today's "AI harness" (Claude Code, Cursor, Aider, …) treats the model as a *tool*. Symbiont treats the relationship as a *living system* with its own metabolism (sense → decide → act → reflect), cognition (L1 traces → L4 crystallized skills), and governance (protocols you can audit and toggle).
+
+It's not anti-harness. It sits **above** the harness: the harness handles tool calls, Symbiont handles the rules of engagement.
+
+## Tech stack
+
+- **Frontend**: Vanilla HTML5 + CSS + JS (no build step, no bundler)
+- **Visualization**: SVG + JS (MindMap component, ~12 KB)
 - **Data pipeline**: Python 3.6+ (stdlib only)
-- **Fonts**: Google Fonts (Source Serif 4, Inter, JetBrains Mono)
+- **Fonts**: Source Serif 4 · Inter · JetBrains Mono (Google Fonts)
+
+## Roadmap
+
+- [ ] More simulator scenarios (multi-protocol interactions)
+- [ ] CLI: `symbiont init` to scaffold into an existing repo
+- [ ] Editable protocols in-browser (export back to YAML)
+- [ ] Per-trace replay (L1 traces → animation)
+
+PRs welcome. Issues triaged within 48h.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <sub>Built with the metabolism: sense → decide → act → reflect.</sub><br>
+  <sub><a href="README.zh-CN.md">中文</a> · <a href="http://39.98.60.193:8989/">Live demo</a></sub>
+</p>

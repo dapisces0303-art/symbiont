@@ -50,11 +50,11 @@ That's the whole pitch. *No copy required.*
 
 The fastest way: **just open the [live demo](http://39.98.60.193:8989/governance.html)**.
 
-To run locally (GitHub mirror coming soon — currently lives in a parent monorepo):
+To run locally:
 
 ```bash
-git clone https://gitee.com/dapisces/me.git
-cd me/symbiont
+git clone https://github.com/dapisces0303-art/symbiont.git
+cd symbiont
 python3 -m http.server 8989
 open http://localhost:8989/demo/governance.html
 ```
@@ -145,7 +145,7 @@ It's not anti-harness. It sits **above** the harness: the harness handles tool c
 - [ ] Editable protocols in-browser (export back to YAML)
 - [ ] Per-trace replay (L1 traces → animation)
 
-PRs welcome. (Issue tracking will move to the GitHub mirror once it goes live — until then, file under [gitee.com/dapisces/me](https://gitee.com/dapisces/me/issues).)
+PRs welcome. Issues: [github.com/dapisces0303-art/symbiont/issues](https://github.com/dapisces0303-art/symbiont/issues).
 
 ## License
 

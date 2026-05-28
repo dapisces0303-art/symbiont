@@ -50,11 +50,11 @@ Symbiont 可视化的是 **你和模型之间的规则**：
 
 最快的方式：**直接打开 [在线 demo](http://39.98.60.193:8989/governance.html)**。
 
-本地运行（GitHub 独立仓库即将上线，目前住在父仓库里）：
+本地运行：
 
 ```bash
-git clone https://gitee.com/dapisces/me.git
-cd me/symbiont
+git clone https://github.com/dapisces0303-art/symbiont.git
+cd symbiont
 python3 -m http.server 8989
 open http://localhost:8989/demo/governance.html
 ```
@@ -145,7 +145,7 @@ Symbiont 是「共生体」——两个生物互为彼此生存的必要条件�
 - [ ] 浏览器内可编辑协议（导回 YAML）
 - [ ] 单条轨迹回放（L1 轨迹 → 动画）
 
-欢迎 PR。（独立 GitHub mirror 上线前，Issue 走 [gitee.com/dapisces/me](https://gitee.com/dapisces/me/issues)。）
+欢迎 PR。Issues：[github.com/dapisces0303-art/symbiont/issues](https://github.com/dapisces0303-art/symbiont/issues)。
 
 ## License
 

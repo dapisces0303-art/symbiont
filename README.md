@@ -44,6 +44,8 @@ Open `demo/governance.html`. You'll see:
 
 That's the whole pitch. *No copy required.*
 
+> *Today this is an interactive **visualization** of governance protocols — toggling them shapes the demo agent's responses, not your real IDE. Harness integration is on the [Roadmap](#roadmap).*
+
 ## Quick start
 
 The fastest way: **just open the [live demo](http://39.98.60.193:8989/governance.html)**.
@@ -137,6 +139,7 @@ It's not anti-harness. It sits **above** the harness: the harness handles tool c
 
 ## Roadmap
 
+- [ ] **Real harness hooks** — Claude Code / Cursor / Aider hooks that consume `data.json` protocols (turn this from a visualization into instrumentation)
 - [ ] More simulator scenarios (multi-protocol interactions)
 - [ ] CLI: `symbiont init` to scaffold into an existing repo
 - [ ] Editable protocols in-browser (export back to YAML)

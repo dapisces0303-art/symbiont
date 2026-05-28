@@ -132,7 +132,7 @@
         "toggle_effect_off": "Tasks complete but no learning accumulates → same mistakes repeat"
       },
       {
-        "id": 3, "title": "Escalate uncertainly", "status": "active",
+        "id": 3, "title": "Escalate uncertainty", "status": "active",
         "summary": "When confidence < threshold, flag for human review instead of guessing",
         "impact": "Prevents confident-sounding wrong answers from sneaking through",
         "toggle_effect_off": "AI guesses when uncertain → hallucinations presented as facts"

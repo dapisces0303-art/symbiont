@@ -23,7 +23,7 @@ Symbiont visualizes **the rules between you and the model**:
 - 🛡 **Protocols** — first-class, toggleable, auditable
 - 🧠 **Cognitive layers (L1→L4)** — from raw traces to crystallized skills
 - 🚫 **Rejected proposals** — track what was decided *against*, not just what shipped
-- 📊 **Living data** — your repo (markdown, git, YAML) → `data.json` → pages, evolves with the project
+- 📊 **Living-data scaffolding** — stdlib helpers in `src/generator/` for pulling git log / markdown frontmatter / YAML into a unified `data.json`. The shipped demo uses static data — you wire up your own `generate.py` in your project.
 
 If you build with Claude Code, Cursor, Aider, or any agent harness — Symbiont is the *governance layer* sitting above the harness, not inside it.
 
@@ -39,7 +39,7 @@ Open `demo/governance.html`. You'll see:
 
 1. Click *Next scenario* with all 4 protocols **on** → agent verifies, refuses to fabricate, escalates uncertainty, asks for independent review.
 2. Switch **off** "Verify before write" → reset → run scenario 1 again → **agent fabricates a database connection string**, complete with a fake password.
-3. Switch off "Escalate uncertainly" → run scenario 3 → **agent confidently gives a wrong effort estimate** for an auth migration.
+3. Switch off "Escalate uncertainty" → run scenario 3 → **agent confidently gives a wrong effort estimate** for an auth migration.
 4. Switch off "Separate generator & evaluator" → run scenario 4 → **agent reviews its own proposal and declares it "solid"**.
 
 That's the whole pitch. *No copy required.*
@@ -131,7 +131,7 @@ It's not anti-harness. It sits **above** the harness: the harness handles tool c
 ## Tech stack
 
 - **Frontend**: Vanilla HTML5 + CSS + JS (no build step, no bundler)
-- **Visualization**: SVG + JS (MindMap component, ~12 KB)
+- **Visualization**: SVG + JS (MindMap component, ~11 KB)
 - **Data pipeline**: Python 3.6+ (stdlib only)
 - **Fonts**: Source Serif 4 · Inter · JetBrains Mono (Google Fonts)
 
@@ -142,7 +142,7 @@ It's not anti-harness. It sits **above** the harness: the harness handles tool c
 - [ ] Editable protocols in-browser (export back to YAML)
 - [ ] Per-trace replay (L1 traces → animation)
 
-PRs welcome. Issues triaged within 48h.
+PRs welcome. (Issue tracking will move to the GitHub mirror once it goes live — until then, file under [gitee.com/dapisces/me](https://gitee.com/dapisces/me/issues).)
 
 ## License
 
@@ -152,5 +152,5 @@ MIT — see [LICENSE](LICENSE).
 
 <p align="center">
   <sub>Built with the metabolism: sense → decide → act → reflect.</sub><br>
-  <sub><a href="README.zh-CN.md">中文</a> · <a href="http://39.98.60.193:8989/">Live demo</a></sub>
+  <sub><a href="README.zh-CN.md">中文</a> · <a href="http://39.98.60.193:8989/governance.html">Live demo</a></sub>
 </p>

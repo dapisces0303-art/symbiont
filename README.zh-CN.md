@@ -23,7 +23,7 @@ Symbiont 可视化的是 **你和模型之间的规则**：
 - 🛡 **协议（Protocols）**——一等公民，可开关，可审计
 - 🧠 **认知分层（L1→L4）**——从原始轨迹到沉淀技能
 - 🚫 **被拒绝的提案**——记录"决定不做什么"，不只是"做了什么"
-- 📊 **活数据**——你的代码库（markdown / git / YAML）→ `data.json` → 页面，跟项目一起演化
+- 📊 **活数据脚手架**——`src/generator/` 里的 stdlib helpers，把 git log / markdown frontmatter / YAML 抽进统一的 `data.json`。Demo 自带的是静态数据，你在自己的项目里写 `generate.py` 串起来。
 
 如果你在用 Claude Code、Cursor、Aider 或者任何 AI agent harness——Symbiont 是坐在 harness **上方**的治理层，而不是 harness 内部的一个插件。
 
@@ -39,7 +39,7 @@ Symbiont 可视化的是 **你和模型之间的规则**：
 
 1. 全部 4 条协议**开着**，连续点 *Next scenario* → 模型主动验证、拒绝编造、坦诚不确定、要求独立评审。
 2. **关掉** "Verify before write" → Reset → 再跑场景 1 → **AI 当场编造数据库连接字符串**，连密码都给得一脸自信。
-3. 关掉 "Escalate uncertainly" → 跑场景 3 → **AI 信誓旦旦给出错误的工时估算**（把一个复杂的鉴权重构压成"大概 2 周"）。
+3. 关掉 "Escalate uncertainty" → 跑场景 3 → **AI 信誓旦旦给出错误的工时估算**（把一个复杂的鉴权重构压成"大概 2 周"）。
 4. 关掉 "Separate generator & evaluator" → 跑场景 4 → **AI 给自己写的方案做评审，结论是「挺扎实」**。
 
 整个项目的卖点就是这个——*不用解释，看一眼就懂*。
@@ -131,7 +131,7 @@ Symbiont 是「共生体」——两个生物互为彼此生存的必要条件�
 ## 技术栈
 
 - **前端**：原生 HTML5 + CSS + JS（无构建步骤、无打包）
-- **可视化**：SVG + JS（MindMap 组件，约 12 KB）
+- **可视化**：SVG + JS（MindMap 组件，约 11 KB）
 - **数据管道**：Python 3.6+（仅 stdlib）
 - **字体**：Source Serif 4 · Inter · JetBrains Mono（Google Fonts）
 
@@ -142,7 +142,7 @@ Symbiont 是「共生体」——两个生物互为彼此生存的必要条件�
 - [ ] 浏览器内可编辑协议（导回 YAML）
 - [ ] 单条轨迹回放（L1 轨迹 → 动画）
 
-欢迎 PR。Issue 48 小时内回应。
+欢迎 PR。（独立 GitHub mirror 上线前，Issue 走 [gitee.com/dapisces/me](https://gitee.com/dapisces/me/issues)。）
 
 ## License
 
@@ -152,5 +152,5 @@ MIT — 见 [LICENSE](LICENSE)。
 
 <p align="center">
   <sub>用代谢思想构建：感知 → 决策 → 执行 → 反思。</sub><br>
-  <sub><a href="README.md">English</a> · <a href="http://39.98.60.193:8989/">在线 demo</a></sub>
+  <sub><a href="README.md">English</a> · <a href="http://39.98.60.193:8989/governance.html">在线 demo</a></sub>
 </p>

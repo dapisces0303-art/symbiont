@@ -17,10 +17,13 @@ Override CSS variables in your page's `<style>`:
 
 ## Your Own Data
 
-1. Create `generate.py` using `symbiont.generator.core` helpers
-2. Point it at your source files (markdown, YAML frontmatter, git log)
-3. Output `data.json` in the same directory as your HTML
-4. HTML pages automatically load it via `render.js`
+1. Copy `src/generator/core.py` into your project (or add `src/` to your `PYTHONPATH`)
+2. Create a `generate.py` that imports its helpers (`run`, `read`, `parse_frontmatter`, …)
+3. Point it at your source files (markdown, YAML frontmatter, git log)
+4. Output `data.json` matching the field shape in `src/generator/schema.py` (mirrors `demo/data.json`)
+5. HTML pages automatically load it via `render.js`
+
+> The shipped `demo/generate_demo.py` only refreshes the timestamp — the demo's `data.json` is hand-authored static content. Use it as a reference for the JSON shape, not as a generator template.
 
 ## Navigation & Footer
 
